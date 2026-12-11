@@ -1,0 +1,157 @@
+{
+  "source_type": "synthetic authored kinematic motion",
+  "seed": 231,
+  "comparisons": {
+    "normal_rise-stand": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.781201752824602,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "normal_rise-walk": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.387178778315481,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "normal_rise-turn": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.7747972776862992,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "controlled_return-stand": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.9681515635719853,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "controlled_return-walk": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.5740468113252772,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "controlled_return-turn": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.9621188623242967,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "sideways_fall-stand": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.7259207569669015,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "sideways_fall-walk": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 0.9711111111111111,
+      "in_frame_joint_fraction_minimum": 0.8666666666666667,
+      "mean_camera_to_pelvis_m": 2.355026128786081,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    },
+    "sideways_fall-turn": {
+      "frames": 60,
+      "camera_rate_hz": 16.666666666666654,
+      "in_frame_joint_fraction_mean": 1.0,
+      "in_frame_joint_fraction_minimum": 1.0,
+      "mean_camera_to_pelvis_m": 2.709298617194554,
+      "fixed_camera_gate_passed": true,
+      "camera_position_delta_between_actions_m": 0.0,
+      "camera_orientation_delta_between_actions_rad": 4.2146848510894035e-08,
+      "maximum_human_center_error_m": 1.183269393578712e-07
+    }
+  },
+  "geometry": {
+    "normal_rise": {
+      "samples": 721,
+      "minimum_clearance_m": {
+        "seat": 5.551115123125783e-17,
+        "back": 0.2599999999999999,
+        "left_arm": 0.1039548366239321,
+        "right_arm": 0.1039548366239321,
+        "wall": 2.5799999999999996,
+        "side_wall": 3.2714925634689735,
+        "leg_left_front": 0.14592913924813766,
+        "leg_left_rear": 0.3297436360270269,
+        "leg_right_front": 0.14592913924813766,
+        "leg_right_rear": 0.3297436360270269,
+        "floor": 0.0
+      }
+    },
+    "controlled_return": {
+      "samples": 721,
+      "minimum_clearance_m": {
+        "seat": 5.551115123125783e-17,
+        "back": 0.2599999999999999,
+        "left_arm": 0.10395515134248973,
+        "right_arm": 0.10395515134248973,
+        "wall": 2.5799999999999996,
+        "side_wall": 3.2714925634689735,
+        "leg_left_front": 0.14592913924813766,
+        "leg_left_rear": 0.3297436360270269,
+        "leg_right_front": 0.14592913924813766,
+        "leg_right_rear": 0.3297436360270269,
+        "floor": 0.0
+      }
+    },
+    "sideways_fall": {
+      "samples": 721,
+      "minimum_clearance_m": {
+        "seat": 5.551115123125783e-17,
+        "back": 0.2599999999999999,
+        "left_arm": 0.10395561875865578,
+        "right_arm": 0.10395561875865578,
+        "wall": 2.5799999999999996,
+        "side_wall": 1.999671453572246,
+        "leg_left_front": 0.14592913924813766,
+        "leg_left_rear": 0.3297436360270269,
+        "leg_right_front": 0.14592913924813766,
+        "leg_right_rear": 0.3297436360270269,
+        "floor": 0.0
+      }
+    }
+  },
+  "maximum_torso_reconstruction_error": 3.581126009066793e-07,
+  "maximum_joint_reconstruction_error_rad": 0.0
+}

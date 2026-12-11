@@ -1,0 +1,31 @@
+{
+  "observer": "scripted integration input",
+  "policy": "conservative",
+  "events": [
+    {
+      "event": "observation",
+      "time_s": 1.9000000000000001,
+      "activity": "possible_fall",
+      "confidence": 0.6,
+      "robot_planar_speed_m_s": 0.3074468837362623,
+      "sensors_valid": true,
+      "decision": "request_stop"
+    },
+    {
+      "event": "stop_requested",
+      "time_s": 1.9000000000000001,
+      "state": "confirmation_pending"
+    },
+    {
+      "event": "measured_stop_confirmed",
+      "time_s": 2.56,
+      "state": "confirmed"
+    },
+    {
+      "event": "trial_metrics",
+      "time_s": 3.6,
+      "stop_path_length_m": 0.06645307332648726,
+      "minimum_link_to_human_capsule_center_proxy_m": 1.7169661803938727
+    }
+  ]
+}

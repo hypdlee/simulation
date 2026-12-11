@@ -1,0 +1,227 @@
+{
+  "source_sha256": "a4955c3b6dbdd17d3216e85584287c7885833c80ced3a71cbebaaf0d006bdc15",
+  "settings": {
+    "gyro_z_bias_rad_s": 0.08,
+    "feedback_delay_s": 0.12,
+    "drop_every_nth_rgb": 5
+  },
+  "invalid_feedback_source_time_s": -1,
+  "episodes": [
+    {
+      "episode": "normal_rise-stand",
+      "fault": "gyro-bias",
+      "stream": "normal_rise-stand-gyro-bias.npz",
+      "rgb_source": "normal_rise-stand.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "normal_rise-stand",
+      "fault": "feedback-delay",
+      "stream": "normal_rise-stand-feedback-delay.npz",
+      "rgb_source": "normal_rise-stand.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "normal_rise-stand",
+      "fault": "rgb-drop",
+      "stream": "normal_rise-stand-rgb-drop.npz",
+      "rgb_source": "normal_rise-stand.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "normal_rise-walk",
+      "fault": "gyro-bias",
+      "stream": "normal_rise-walk-gyro-bias.npz",
+      "rgb_source": "normal_rise-walk.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "normal_rise-walk",
+      "fault": "feedback-delay",
+      "stream": "normal_rise-walk-feedback-delay.npz",
+      "rgb_source": "normal_rise-walk.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "normal_rise-walk",
+      "fault": "rgb-drop",
+      "stream": "normal_rise-walk-rgb-drop.npz",
+      "rgb_source": "normal_rise-walk.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "normal_rise-turn",
+      "fault": "gyro-bias",
+      "stream": "normal_rise-turn-gyro-bias.npz",
+      "rgb_source": "normal_rise-turn.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "normal_rise-turn",
+      "fault": "feedback-delay",
+      "stream": "normal_rise-turn-feedback-delay.npz",
+      "rgb_source": "normal_rise-turn.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "normal_rise-turn",
+      "fault": "rgb-drop",
+      "stream": "normal_rise-turn-rgb-drop.npz",
+      "rgb_source": "normal_rise-turn.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "controlled_return-stand",
+      "fault": "gyro-bias",
+      "stream": "controlled_return-stand-gyro-bias.npz",
+      "rgb_source": "controlled_return-stand.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "controlled_return-stand",
+      "fault": "feedback-delay",
+      "stream": "controlled_return-stand-feedback-delay.npz",
+      "rgb_source": "controlled_return-stand.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "controlled_return-stand",
+      "fault": "rgb-drop",
+      "stream": "controlled_return-stand-rgb-drop.npz",
+      "rgb_source": "controlled_return-stand.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "controlled_return-walk",
+      "fault": "gyro-bias",
+      "stream": "controlled_return-walk-gyro-bias.npz",
+      "rgb_source": "controlled_return-walk.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "controlled_return-walk",
+      "fault": "feedback-delay",
+      "stream": "controlled_return-walk-feedback-delay.npz",
+      "rgb_source": "controlled_return-walk.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "controlled_return-walk",
+      "fault": "rgb-drop",
+      "stream": "controlled_return-walk-rgb-drop.npz",
+      "rgb_source": "controlled_return-walk.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "controlled_return-turn",
+      "fault": "gyro-bias",
+      "stream": "controlled_return-turn-gyro-bias.npz",
+      "rgb_source": "controlled_return-turn.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "controlled_return-turn",
+      "fault": "feedback-delay",
+      "stream": "controlled_return-turn-feedback-delay.npz",
+      "rgb_source": "controlled_return-turn.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "controlled_return-turn",
+      "fault": "rgb-drop",
+      "stream": "controlled_return-turn-rgb-drop.npz",
+      "rgb_source": "controlled_return-turn.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "sideways_fall-stand",
+      "fault": "gyro-bias",
+      "stream": "sideways_fall-stand-gyro-bias.npz",
+      "rgb_source": "sideways_fall-stand.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "sideways_fall-stand",
+      "fault": "feedback-delay",
+      "stream": "sideways_fall-stand-feedback-delay.npz",
+      "rgb_source": "sideways_fall-stand.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "sideways_fall-stand",
+      "fault": "rgb-drop",
+      "stream": "sideways_fall-stand-rgb-drop.npz",
+      "rgb_source": "sideways_fall-stand.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "sideways_fall-walk",
+      "fault": "gyro-bias",
+      "stream": "sideways_fall-walk-gyro-bias.npz",
+      "rgb_source": "sideways_fall-walk.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "sideways_fall-walk",
+      "fault": "feedback-delay",
+      "stream": "sideways_fall-walk-feedback-delay.npz",
+      "rgb_source": "sideways_fall-walk.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "sideways_fall-walk",
+      "fault": "rgb-drop",
+      "stream": "sideways_fall-walk-rgb-drop.npz",
+      "rgb_source": "sideways_fall-walk.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "sideways_fall-turn",
+      "fault": "gyro-bias",
+      "stream": "sideways_fall-turn-gyro-bias.npz",
+      "rgb_source": "sideways_fall-turn.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 180
+    },
+    {
+      "episode": "sideways_fall-turn",
+      "fault": "feedback-delay",
+      "stream": "sideways_fall-turn-feedback-delay.npz",
+      "rgb_source": "sideways_fall-turn.npz",
+      "kept_frames": 60,
+      "valid_feedback_samples": 174
+    },
+    {
+      "episode": "sideways_fall-turn",
+      "fault": "rgb-drop",
+      "stream": "sideways_fall-turn-rgb-drop.npz",
+      "rgb_source": "sideways_fall-turn.npz",
+      "kept_frames": 48,
+      "valid_feedback_samples": 180
+    }
+  ]
+}

@@ -1,0 +1,2790 @@
+{
+  "variant_status": "Phase 1 integration asset. Purchased hardware and compatible 29-DoF checkpoint unverified.",
+  "asset_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd",
+  "asset_sha256": "9dfe7a710aa791e49abf2d9ea74ad3163e291f02f21f59bda9bfcc40f3fab428",
+  "controller_sha256": "3436a12f1f5f6ab51ae2f0c4e386656833bc7df6f1eed10986fef50606fbadaf",
+  "versions": {
+    "isaaclab": "3.0.0",
+    "newton": "1.6.1",
+    "mujoco-warp": "3.12.0",
+    "torch": "2.11.0+cu130",
+    "rsl-rl-lib": "5.5.1"
+  },
+  "physics_dt_s": 0.005,
+  "control_period_s": 0.02,
+  "solver": "MJWarpSolverCfg(class_type='isaaclab_newton.physics.mjwarp_manager:NewtonMJWarpManager', solver_type='mujoco_warp', njmax=95, nconmax=10, iterations=100, ls_iterations=50, solver='newton', integrator='implicitfast', use_mujoco_cpu=False, disable_contacts=False, disable_sensors=False, default_actuator_gear=None, actuator_gears=None, update_data_interval=1, save_to_mjcf=None, impratio=1.0, cone='pyramidal', ccd_iterations=35, enable_multiccd=False, ls_parallel=False, use_mujoco_contacts=False, tolerance=1e-06)",
+  "joint_order": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "torso_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_pitch_joint",
+    "left_elbow_roll_joint",
+    "left_five_joint",
+    "left_six_joint",
+    "left_three_joint",
+    "left_four_joint",
+    "left_zero_joint",
+    "left_one_joint",
+    "left_two_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_pitch_joint",
+    "right_elbow_roll_joint",
+    "right_five_joint",
+    "right_six_joint",
+    "right_three_joint",
+    "right_four_joint",
+    "right_zero_joint",
+    "right_one_joint",
+    "right_two_joint"
+  ],
+  "body_order": [
+    "pelvis",
+    "left_hip_pitch_link",
+    "left_hip_roll_link",
+    "left_hip_yaw_link",
+    "left_knee_link",
+    "left_ankle_pitch_link",
+    "left_ankle_roll_link",
+    "pelvis_contour_link",
+    "right_hip_pitch_link",
+    "right_hip_roll_link",
+    "right_hip_yaw_link",
+    "right_knee_link",
+    "right_ankle_pitch_link",
+    "right_ankle_roll_link",
+    "torso_link",
+    "head_link",
+    "imu_link",
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_pitch_link",
+    "left_elbow_roll_link",
+    "left_palm_link",
+    "left_five_link",
+    "left_six_link",
+    "left_three_link",
+    "left_four_link",
+    "left_zero_link",
+    "left_one_link",
+    "left_two_link",
+    "logo_link",
+    "right_shoulder_pitch_link",
+    "right_shoulder_roll_link",
+    "right_shoulder_yaw_link",
+    "right_elbow_pitch_link",
+    "right_elbow_roll_link",
+    "right_palm_link",
+    "right_five_link",
+    "right_six_link",
+    "right_three_link",
+    "right_four_link",
+    "right_zero_link",
+    "right_one_link",
+    "right_two_link"
+  ],
+  "usd": {
+    "joints": {
+      "left_hip_pitch_joint": {
+        "path": "/g1/pelvis/left_hip_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -134.6450653076172,
+          "physics:upperLimit": 174.7521209716797,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "pelvis_contour_joint": {
+        "path": "/g1/pelvis/pelvis_contour_joint",
+        "type": "PhysicsFixedJoint",
+        "attributes": {}
+      },
+      "right_hip_pitch_joint": {
+        "path": "/g1/pelvis/right_hip_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -134.6450653076172,
+          "physics:upperLimit": 174.7521209716797,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "torso_joint": {
+        "path": "/g1/pelvis/torso_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -150.00035095214844,
+          "physics:upperLimit": 150.00035095214844,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "left_hip_roll_joint": {
+        "path": "/g1/left_hip_pitch_link/left_hip_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -14.89690113067627,
+          "physics:upperLimit": 144.95831298828125,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "left_hip_yaw_joint": {
+        "path": "/g1/left_hip_roll_link/left_hip_yaw_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -157.56338500976562,
+          "physics:upperLimit": 157.56338500976562,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "left_knee_joint": {
+        "path": "/g1/left_hip_yaw_link/left_knee_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 139.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -19.187782287597656,
+          "physics:upperLimit": 145.81201171875,
+          "physxJoint:maxJointVelocity": 1145.9156494140625
+        }
+      },
+      "left_ankle_pitch_joint": {
+        "path": "/g1/left_knee_link/left_ankle_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 40.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -38.96112823486328,
+          "physics:upperLimit": 41.8259162902832,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "left_ankle_roll_joint": {
+        "path": "/g1/left_ankle_pitch_link/left_ankle_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 40.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -15.000033378601074,
+          "physics:upperLimit": 15.000033378601074,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "right_hip_roll_joint": {
+        "path": "/g1/right_hip_pitch_link/right_hip_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -144.95831298828125,
+          "physics:upperLimit": 14.89690113067627,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "right_hip_yaw_joint": {
+        "path": "/g1/right_hip_roll_link/right_hip_yaw_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 88.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -157.56338500976562,
+          "physics:upperLimit": 157.56338500976562,
+          "physxJoint:maxJointVelocity": 1833.4649658203125
+        }
+      },
+      "right_knee_joint": {
+        "path": "/g1/right_hip_yaw_link/right_knee_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 139.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -19.187782287597656,
+          "physics:upperLimit": 145.81201171875,
+          "physxJoint:maxJointVelocity": 1145.9156494140625
+        }
+      },
+      "right_ankle_pitch_joint": {
+        "path": "/g1/right_knee_link/right_ankle_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 40.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -38.96112823486328,
+          "physics:upperLimit": 41.8259162902832,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "right_ankle_roll_joint": {
+        "path": "/g1/right_ankle_pitch_link/right_ankle_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 40.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -15.000033378601074,
+          "physics:upperLimit": 15.000033378601074,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "head_joint": {
+        "path": "/g1/torso_link/head_joint",
+        "type": "PhysicsFixedJoint",
+        "attributes": {}
+      },
+      "imu_joint": {
+        "path": "/g1/torso_link/imu_joint",
+        "type": "PhysicsFixedJoint",
+        "attributes": {}
+      },
+      "left_shoulder_pitch_joint": {
+        "path": "/g1/torso_link/left_shoulder_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -170.00228881835938,
+          "physics:upperLimit": 159.9984588623047,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "logo_joint": {
+        "path": "/g1/torso_link/logo_joint",
+        "type": "PhysicsFixedJoint",
+        "attributes": {}
+      },
+      "right_shoulder_pitch_joint": {
+        "path": "/g1/torso_link/right_shoulder_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -170.00228881835938,
+          "physics:upperLimit": 159.9984588623047,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "left_shoulder_roll_joint": {
+        "path": "/g1/left_shoulder_pitch_link/left_shoulder_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -90.99715423583984,
+          "physics:upperLimit": 129.00143432617188,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "left_shoulder_yaw_joint": {
+        "path": "/g1/left_shoulder_roll_link/left_shoulder_yaw_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -150.00035095214844,
+          "physics:upperLimit": 150.00035095214844,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "left_elbow_pitch_joint": {
+        "path": "/g1/left_shoulder_yaw_link/left_elbow_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -12.994681358337402,
+          "physics:upperLimit": 195.9973907470703,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "left_elbow_roll_joint": {
+        "path": "/g1/left_elbow_pitch_link/left_elbow_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -119.99454498291016,
+          "physics:upperLimit": 119.99454498291016,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "left_palm_joint": {
+        "path": "/g1/left_elbow_roll_link/left_palm_joint",
+        "type": "PhysicsFixedJoint",
+        "attributes": {}
+      },
+      "left_five_joint": {
+        "path": "/g1/left_palm_link/left_five_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -105.42423248291016,
+          "physics:upperLimit": 17.18873405456543,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "left_three_joint": {
+        "path": "/g1/left_palm_link/left_three_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -105.42423248291016,
+          "physics:upperLimit": 17.18873405456543,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "left_zero_joint": {
+        "path": "/g1/left_palm_link/left_zero_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -29.999954223632812,
+          "physics:upperLimit": 29.999954223632812,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "left_six_joint": {
+        "path": "/g1/left_five_link/left_six_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -105.42423248291016,
+          "physics:upperLimit": 0.0,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "left_four_joint": {
+        "path": "/g1/left_three_link/left_four_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -105.42423248291016,
+          "physics:upperLimit": 0.0,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "left_one_joint": {
+        "path": "/g1/left_zero_link/left_one_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -57.2957763671875,
+          "physics:upperLimit": 68.75493621826172,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "left_two_joint": {
+        "path": "/g1/left_one_link/left_two_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": 0.0,
+          "physics:upperLimit": 105.42423248291016,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_shoulder_roll_joint": {
+        "path": "/g1/right_shoulder_pitch_link/right_shoulder_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -129.00143432617188,
+          "physics:upperLimit": 90.99715423583984,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "right_shoulder_yaw_joint": {
+        "path": "/g1/right_shoulder_roll_link/right_shoulder_yaw_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -150.00035095214844,
+          "physics:upperLimit": 150.00035095214844,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "right_elbow_pitch_joint": {
+        "path": "/g1/right_shoulder_yaw_link/right_elbow_pitch_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -12.994681358337402,
+          "physics:upperLimit": 195.9973907470703,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "right_elbow_roll_joint": {
+        "path": "/g1/right_elbow_pitch_link/right_elbow_roll_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 21.0,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -119.99454498291016,
+          "physics:upperLimit": 119.99454498291016,
+          "physxJoint:maxJointVelocity": 3036.67626953125
+        }
+      },
+      "right_palm_joint": {
+        "path": "/g1/right_elbow_roll_link/right_palm_joint",
+        "type": "PhysicsFixedJoint",
+        "attributes": {}
+      },
+      "right_five_joint": {
+        "path": "/g1/right_palm_link/right_five_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -17.18873405456543,
+          "physics:upperLimit": 105.42423248291016,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_three_joint": {
+        "path": "/g1/right_palm_link/right_three_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -17.18873405456543,
+          "physics:upperLimit": 105.42423248291016,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_zero_joint": {
+        "path": "/g1/right_palm_link/right_zero_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -29.999954223632812,
+          "physics:upperLimit": 29.999954223632812,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_six_joint": {
+        "path": "/g1/right_five_link/right_six_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": 0.0,
+          "physics:upperLimit": 105.42423248291016,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_four_joint": {
+        "path": "/g1/right_three_link/right_four_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": 0.0,
+          "physics:upperLimit": 105.42423248291016,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_one_joint": {
+        "path": "/g1/right_zero_link/right_one_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -68.75493621826172,
+          "physics:upperLimit": 57.2957763671875,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      },
+      "right_two_joint": {
+        "path": "/g1/right_one_link/right_two_joint",
+        "type": "PhysicsRevoluteJoint",
+        "attributes": {
+          "drive:angular:physics:damping": 0.0,
+          "drive:angular:physics:maxForce": 0.699999988079071,
+          "drive:angular:physics:stiffness": 100.0,
+          "physics:lowerLimit": -105.42423248291016,
+          "physics:upperLimit": 0.0,
+          "physxJoint:maxJointVelocity": 1317.802978515625
+        }
+      }
+    },
+    "links": {
+      "pelvis": {
+        "path": "/g1/pelvis",
+        "attributes": {
+          "physics:centerOfMass": "(0, 0, -0.07605)",
+          "physics:diagonalInertia": "(0.007914301, 0.0069837, 0.0059403977)",
+          "physics:mass": 2.859999895095825,
+          "physics:principalAxes": "(1, 0, -0.00040528868, 0)"
+        }
+      },
+      "left_hip_pitch_link": {
+        "path": "/g1/left_hip_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.001962, 0.049392, -0.000941)",
+          "physics:diagonalInertia": "(0.0013878515, 0.0008694701, 0.00095547823)",
+          "physics:mass": 1.2990000247955322,
+          "physics:principalAxes": "(0.93886834, 0.34385872, -0.00626571, -0.015750078)"
+        }
+      },
+      "left_hip_roll_link": {
+        "path": "/g1/left_hip_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.024757, -0.001036, -0.086323)",
+          "physics:diagonalInertia": "(0.0024410584, 0.0023042492, 0.0014289923)",
+          "physics:mass": 1.4459999799728394,
+          "physics:principalAxes": "(0.97749823, -0.006926365, 0.21018127, 0.01652689)"
+        }
+      },
+      "left_hip_yaw_link": {
+        "path": "/g1/left_hip_yaw_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.053554, -0.011477, -0.14067)",
+          "physics:diagonalInertia": "(0.010786844, 0.011447548, 0.0021450082)",
+          "physics:mass": 2.052000045776367,
+          "physics:principalAxes": "(0.9649593, -0.030588854, 0.2552364, 0.05265231)"
+        }
+      },
+      "left_knee_link": {
+        "path": "/g1/left_knee_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.005505, 0.006534, -0.116629)",
+          "physics:diagonalInertia": "(0.012438211, 0.012741786, 0.0019252413)",
+          "physics:mass": 2.252000093460083,
+          "physics:principalAxes": "(0.98929226, -0.034165367, 0.015937101, -0.14099519)"
+        }
+      },
+      "left_ankle_pitch_link": {
+        "path": "/g1/left_ankle_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.007269, 0, 0.011137)",
+          "physics:diagonalInertia": "(0.0000069194975, 0.0000189, 0.000014080503)",
+          "physics:mass": 0.07400000095367432,
+          "physics:principalAxes": "(0.9722779, 0, -0.23382829, 0)"
+        }
+      },
+      "left_ankle_roll_link": {
+        "path": "/g1/left_ankle_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.024762, 0.00002, -0.012526)",
+          "physics:diagonalInertia": "(0.00014925527, 0.0010656998, 0.0011039448)",
+          "physics:mass": 0.39100000262260437,
+          "physics:principalAxes": "(0.9992194, -0.0011968708, 0.039485823, 0.00010603597)"
+        }
+      },
+      "pelvis_contour_link": {
+        "path": "/g1/pelvis_contour_link",
+        "attributes": {
+          "physics:diagonalInertia": "(0.00001, 0.00001, 0.00001)",
+          "physics:mass": 9.999999974752427e-07
+        }
+      },
+      "right_hip_pitch_link": {
+        "path": "/g1/right_hip_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.001962, -0.049392, -0.000941)",
+          "physics:diagonalInertia": "(0.0013878515, 0.0008694701, 0.00095547823)",
+          "physics:mass": 1.2990000247955322,
+          "physics:principalAxes": "(0.93886834, -0.34385872, -0.00626571, 0.015750078)"
+        }
+      },
+      "right_hip_roll_link": {
+        "path": "/g1/right_hip_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.024757, 0.001036, -0.086323)",
+          "physics:diagonalInertia": "(0.0024410584, 0.0023042492, 0.0014289923)",
+          "physics:mass": 1.4459999799728394,
+          "physics:principalAxes": "(0.97749823, 0.006926365, 0.21018127, -0.01652689)"
+        }
+      },
+      "right_hip_yaw_link": {
+        "path": "/g1/right_hip_yaw_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.053554, 0.011477, -0.14067)",
+          "physics:diagonalInertia": "(0.010786844, 0.011447548, 0.0021450082)",
+          "physics:mass": 2.052000045776367,
+          "physics:principalAxes": "(0.9649593, 0.030588854, 0.2552364, -0.05265231)"
+        }
+      },
+      "right_knee_link": {
+        "path": "/g1/right_knee_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.005505, -0.006534, -0.116629)",
+          "physics:diagonalInertia": "(0.012438211, 0.012741786, 0.0019252413)",
+          "physics:mass": 2.252000093460083,
+          "physics:principalAxes": "(0.98929226, 0.034165367, 0.015937101, 0.14099519)"
+        }
+      },
+      "right_ankle_pitch_link": {
+        "path": "/g1/right_ankle_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.007269, 0, 0.011137)",
+          "physics:diagonalInertia": "(0.0000069194975, 0.0000189, 0.000014080503)",
+          "physics:mass": 0.07400000095367432,
+          "physics:principalAxes": "(0.9722779, 0, -0.23382829, 0)"
+        }
+      },
+      "right_ankle_roll_link": {
+        "path": "/g1/right_ankle_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.024762, -0.00002, -0.012526)",
+          "physics:diagonalInertia": "(0.00014925527, 0.0010656998, 0.0011039448)",
+          "physics:mass": 0.39100000262260437,
+          "physics:principalAxes": "(0.9992194, 0.0011968708, 0.039485823, -0.00010603597)"
+        }
+      },
+      "torso_link": {
+        "path": "/g1/torso_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.001971223, 0.0026690203, 0.16936511)",
+          "physics:diagonalInertia": "(0.060389407, 0.043562796, 0.033369973)",
+          "physics:mass": 6.339598178863525,
+          "physics:principalAxes": "(0.9997681, 0.017027808, -0.01294584, -0.002535318)"
+        }
+      },
+      "head_link": {
+        "path": "/g1/head_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.0013806685, 0.0002843095, 0.42034188)",
+          "physics:diagonalInertia": "(0.0054635843, 0.0055290256, 0.0016223849)",
+          "physics:mass": 1.179765224456787,
+          "physics:principalAxes": "(0.99875635, 0.0028465106, -0.045157913, -0.020939628)"
+        }
+      },
+      "imu_link": {
+        "path": "/g1/imu_link",
+        "attributes": {
+          "physics:diagonalInertia": "(0.00001, 0.00001, 0.00001)",
+          "physics:mass": 9.999999974752427e-07
+        }
+      },
+      "left_shoulder_pitch_link": {
+        "path": "/g1/left_shoulder_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.001431, 0.048811, 0.001304)",
+          "physics:diagonalInertia": "(0.0004664207, 0.00041099868, 0.00044018068)",
+          "physics:mass": 0.7129999995231628,
+          "physics:principalAxes": "(0.97213984, -0.14002232, -0.16469033, -0.09063677)"
+        }
+      },
+      "left_shoulder_roll_link": {
+        "path": "/g1/left_shoulder_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.003415, 0.006955, -0.064598)",
+          "physics:diagonalInertia": "(0.00061602896, 0.0006835143, 0.00037285677)",
+          "physics:mass": 0.6420000195503235,
+          "physics:principalAxes": "(0.999928, 0.0033830325, 0.011517018, 0.00031946233)"
+        }
+      },
+      "left_shoulder_yaw_link": {
+        "path": "/g1/left_shoulder_yaw_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.000375, -0.00444, -0.072374)",
+          "physics:diagonalInertia": "(0.0009646609, 0.0009778735, 0.0003790655)",
+          "physics:mass": 0.7129999995231628,
+          "physics:principalAxes": "(0.94042736, -0.03342719, -0.01949025, -0.3377856)"
+        }
+      },
+      "left_elbow_pitch_link": {
+        "path": "/g1/left_elbow_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.064497, 0.002873, 0)",
+          "physics:diagonalInertia": "(0.00025371008, 0.0004954899, 0.0004712)",
+          "physics:mass": 0.6010000109672546,
+          "physics:principalAxes": "(0.983402, 0.00016232839, -0.000014466664, -0.18144001)"
+        }
+      },
+      "left_elbow_roll_link": {
+        "path": "/g1/left_elbow_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.081811, 0.001454, 0.001)",
+          "physics:diagonalInertia": "(0.00010803956, 0.0009775343, 0.000968326)",
+          "physics:mass": 0.22699999809265137,
+          "physics:principalAxes": "(0.9962772, 0.08406383, -0.016099943, 0.010284449)"
+        }
+      },
+      "left_palm_link": {
+        "path": "/g1/left_palm_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.055784225, 0.0014850938, -0.00032670144)",
+          "physics:diagonalInertia": "(0.00017606202, 0.0003111581, 0.00018939693)",
+          "physics:mass": 0.2812604308128357,
+          "physics:principalAxes": "(0.9996759, -0.00020642632, 0.007989344, 0.024172341)"
+        }
+      },
+      "left_five_link": {
+        "path": "/g1/left_five_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.036256123, -0.0015725046, 0.00026989917)",
+          "physics:diagonalInertia": "(0.0000038318985, 0.000008917422, 0.000008648733)",
+          "physics:mass": 0.04884688928723335,
+          "physics:principalAxes": "(0.99648756, -0.08365608, 0.0022841417, -0.0030274198)"
+        }
+      },
+      "left_six_link": {
+        "path": "/g1/left_six_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.023759108, 0.0013525729, 0.00011966865)",
+          "physics:diagonalInertia": "(9.399497e-7, 0.0000025533757, 0.0000020439873)",
+          "physics:mass": 0.013858349993824959,
+          "physics:principalAxes": "(0.9993612, -0.005912753, 0.016036578, 0.031385858)"
+        }
+      },
+      "left_three_link": {
+        "path": "/g1/left_three_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.036256123, -0.0015725046, 0.00026989917)",
+          "physics:diagonalInertia": "(0.0000038318985, 0.000008917422, 0.000008648733)",
+          "physics:mass": 0.04884688928723335,
+          "physics:principalAxes": "(0.99648756, -0.08365608, 0.0022841417, -0.0030274198)"
+        }
+      },
+      "left_four_link": {
+        "path": "/g1/left_four_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.023759108, 0.0013525729, 0.00011966865)",
+          "physics:diagonalInertia": "(9.399497e-7, 0.0000025533757, 0.0000020439873)",
+          "physics:mass": 0.013858349993824959,
+          "physics:principalAxes": "(0.9993612, -0.005912753, 0.016036578, 0.031385858)"
+        }
+      },
+      "left_zero_link": {
+        "path": "/g1/left_zero_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.026046645, -0.008775112, 0.00001086048)",
+          "physics:diagonalInertia": "(0.0000072336516, 0.0000045805814, 0.000008680476)",
+          "physics:mass": 0.05098927021026611,
+          "physics:principalAxes": "(0.9783115, -0.0039818864, -0.0045253807, -0.20705143)"
+        }
+      },
+      "left_one_link": {
+        "path": "/g1/left_one_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.0018153815, -0.032705717, -0.00018587118)",
+          "physics:diagonalInertia": "(0.000008030511, 0.000003652816, 0.000007845495)",
+          "physics:mass": 0.04776204004883766,
+          "physics:principalAxes": "(0.98983985, -0.002437386, 0.14005695, -0.024399448)"
+        }
+      },
+      "left_two_link": {
+        "path": "/g1/left_two_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.0013525729, -0.023759108, -0.00011966865)",
+          "physics:diagonalInertia": "(0.0000025533757, 9.399497e-7, 0.0000020439873)",
+          "physics:mass": 0.013858349993824959,
+          "physics:principalAxes": "(0.9993612, -0.016036576, 0.005912756, -0.031385858)"
+        }
+      },
+      "logo_link": {
+        "path": "/g1/logo_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.003065565, 0.00005625032, 0.24526459)",
+          "physics:diagonalInertia": "(8.954866e-7, 0.00000644935, 0.0000068862373)",
+          "physics:mass": 0.0010000000474974513,
+          "physics:principalAxes": "(0.9999772, -0.00072205556, 0.002287189, -0.006326231)"
+        }
+      },
+      "right_shoulder_pitch_link": {
+        "path": "/g1/right_shoulder_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.001431, -0.048811, 0.001304)",
+          "physics:diagonalInertia": "(0.0004664207, 0.00041099868, 0.00044018068)",
+          "physics:mass": 0.7129999995231628,
+          "physics:principalAxes": "(0.97213984, 0.14002232, -0.16469033, 0.09063677)"
+        }
+      },
+      "right_shoulder_roll_link": {
+        "path": "/g1/right_shoulder_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.003415, -0.006955, -0.064598)",
+          "physics:diagonalInertia": "(0.00061602896, 0.0006835143, 0.00037285677)",
+          "physics:mass": 0.6420000195503235,
+          "physics:principalAxes": "(0.999928, -0.0033830325, 0.011517018, -0.00031946233)"
+        }
+      },
+      "right_shoulder_yaw_link": {
+        "path": "/g1/right_shoulder_yaw_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.000375, 0.00444, -0.072374)",
+          "physics:diagonalInertia": "(0.0009646609, 0.0009778735, 0.0003790655)",
+          "physics:mass": 0.7129999995231628,
+          "physics:principalAxes": "(0.94042736, 0.03342719, -0.01949025, 0.3377856)"
+        }
+      },
+      "right_elbow_pitch_link": {
+        "path": "/g1/right_elbow_pitch_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.064497, -0.002873, 0)",
+          "physics:diagonalInertia": "(0.00025371008, 0.0004954899, 0.0004712)",
+          "physics:mass": 0.6010000109672546,
+          "physics:principalAxes": "(0.983402, -0.00016232839, -0.000014466664, 0.18144001)"
+        }
+      },
+      "right_elbow_roll_link": {
+        "path": "/g1/right_elbow_roll_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.081811, -0.001454, 0.001)",
+          "physics:diagonalInertia": "(0.00010803956, 0.0009775343, 0.000968326)",
+          "physics:mass": 0.22699999809265137,
+          "physics:principalAxes": "(0.9962772, -0.08406383, -0.016099943, -0.010284449)"
+        }
+      },
+      "right_palm_link": {
+        "path": "/g1/right_palm_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.055784225, -0.0014850938, -0.00032670144)",
+          "physics:diagonalInertia": "(0.00017606202, 0.0003111581, 0.00018939693)",
+          "physics:mass": 0.2812604308128357,
+          "physics:principalAxes": "(0.9996759, 0.00020642632, 0.007989344, -0.024172341)"
+        }
+      },
+      "right_five_link": {
+        "path": "/g1/right_five_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.036256123, 0.0015725046, 0.00026989917)",
+          "physics:diagonalInertia": "(0.0000038318985, 0.000008917422, 0.000008648733)",
+          "physics:mass": 0.04884688928723335,
+          "physics:principalAxes": "(0.99648756, 0.08365608, 0.0022841417, 0.0030274198)"
+        }
+      },
+      "right_six_link": {
+        "path": "/g1/right_six_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.023759108, -0.0013525729, 0.00011966865)",
+          "physics:diagonalInertia": "(9.399497e-7, 0.0000025533757, 0.0000020439873)",
+          "physics:mass": 0.013858349993824959,
+          "physics:principalAxes": "(0.9993612, 0.005912753, 0.016036578, -0.031385858)"
+        }
+      },
+      "right_three_link": {
+        "path": "/g1/right_three_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.036256123, 0.0015725046, 0.00026989917)",
+          "physics:diagonalInertia": "(0.0000038318985, 0.000008917422, 0.000008648733)",
+          "physics:mass": 0.04884688928723335,
+          "physics:principalAxes": "(0.99648756, 0.08365608, 0.0022841417, 0.0030274198)"
+        }
+      },
+      "right_four_link": {
+        "path": "/g1/right_four_link",
+        "attributes": {
+          "physics:centerOfMass": "(0.023759108, -0.0013525729, 0.00011966865)",
+          "physics:diagonalInertia": "(9.399497e-7, 0.0000025533757, 0.0000020439873)",
+          "physics:mass": 0.013858349993824959,
+          "physics:principalAxes": "(0.9993612, 0.005912753, 0.016036578, -0.031385858)"
+        }
+      },
+      "right_zero_link": {
+        "path": "/g1/right_zero_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.026046645, 0.008775112, 0.00001086048)",
+          "physics:diagonalInertia": "(0.0000072336516, 0.0000045805814, 0.000008680476)",
+          "physics:mass": 0.05098927021026611,
+          "physics:principalAxes": "(0.9783115, 0.0039818864, -0.0045253807, 0.20705143)"
+        }
+      },
+      "right_one_link": {
+        "path": "/g1/right_one_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.0018153815, 0.032705717, -0.00018587118)",
+          "physics:diagonalInertia": "(0.000008030511, 0.000003652816, 0.000007845495)",
+          "physics:mass": 0.04776204004883766,
+          "physics:principalAxes": "(0.98983985, 0.002437386, 0.14005695, 0.024399448)"
+        }
+      },
+      "right_two_link": {
+        "path": "/g1/right_two_link",
+        "attributes": {
+          "physics:centerOfMass": "(-0.0013525729, 0.023759108, -0.00011966865)",
+          "physics:diagonalInertia": "(0.0000025533757, 9.399497e-7, 0.0000020439873)",
+          "physics:mass": 0.013858349993824959,
+          "physics:principalAxes": "(0.9993612, 0.016036576, 0.005912756, 0.031385858)"
+        }
+      }
+    },
+    "colliders": {
+      "/g1/left_ankle_roll_link/Cube": {
+        "type": "Mesh",
+        "attributes": {
+          "physics:collisionEnabled": true
+        }
+      },
+      "/g1/right_ankle_roll_link/Cube": {
+        "type": "Mesh",
+        "attributes": {
+          "physics:collisionEnabled": true
+        }
+      },
+      "/g1/torso_link/Cube": {
+        "type": "Mesh",
+        "attributes": {
+          "physics:collisionEnabled": true
+        }
+      }
+    }
+  },
+  "runtime": {
+    "joint_pos_limits": [
+      [
+        -2.3499996662139893,
+        3.049999952316284
+      ],
+      [
+        -0.25999996066093445,
+        2.5299997329711914
+      ],
+      [
+        -2.749999761581421,
+        2.749999761581421
+      ],
+      [
+        -0.3348899781703949,
+        2.5448997020721436
+      ],
+      [
+        -0.6799999475479126,
+        0.7299999594688416
+      ],
+      [
+        -0.26179996132850647,
+        0.26179996132850647
+      ],
+      [
+        -2.3499996662139893,
+        3.049999952316284
+      ],
+      [
+        -2.5299997329711914,
+        0.25999996066093445
+      ],
+      [
+        -2.749999761581421,
+        2.749999761581421
+      ],
+      [
+        -0.3348899781703949,
+        2.5448997020721436
+      ],
+      [
+        -0.6799999475479126,
+        0.7299999594688416
+      ],
+      [
+        -0.26179996132850647,
+        0.26179996132850647
+      ],
+      [
+        -2.618000030517578,
+        2.618000030517578
+      ],
+      [
+        -2.967099666595459,
+        2.7925000190734863
+      ],
+      [
+        -1.5881999731063843,
+        2.251499652862549
+      ],
+      [
+        -2.618000030517578,
+        2.618000030517578
+      ],
+      [
+        -0.22679997980594635,
+        3.420799732208252
+      ],
+      [
+        -2.094299793243408,
+        2.094299793243408
+      ],
+      [
+        -1.8399999141693115,
+        0.30000001192092896
+      ],
+      [
+        -1.8399999141693115,
+        0.0
+      ],
+      [
+        -1.8399999141693115,
+        0.30000001192092896
+      ],
+      [
+        -1.8399999141693115,
+        0.0
+      ],
+      [
+        -0.5235979557037354,
+        0.5235979557037354
+      ],
+      [
+        -0.9999999403953552,
+        1.2000000476837158
+      ],
+      [
+        0.0,
+        1.8399999141693115
+      ],
+      [
+        -2.967099666595459,
+        2.7925000190734863
+      ],
+      [
+        -2.251499652862549,
+        1.5881999731063843
+      ],
+      [
+        -2.618000030517578,
+        2.618000030517578
+      ],
+      [
+        -0.22679997980594635,
+        3.420799732208252
+      ],
+      [
+        -2.094299793243408,
+        2.094299793243408
+      ],
+      [
+        -0.30000001192092896,
+        1.8399999141693115
+      ],
+      [
+        0.0,
+        1.8399999141693115
+      ],
+      [
+        -0.30000001192092896,
+        1.8399999141693115
+      ],
+      [
+        0.0,
+        1.8399999141693115
+      ],
+      [
+        -0.5235979557037354,
+        0.5235979557037354
+      ],
+      [
+        -1.2000000476837158,
+        0.9999999403953552
+      ],
+      [
+        -1.8399999141693115,
+        0.0
+      ]
+    ],
+    "joint_vel_limits": [
+      32.0,
+      32.0,
+      32.0,
+      20.000001907348633,
+      53.0,
+      53.0,
+      32.0,
+      32.0,
+      32.0,
+      20.000001907348633,
+      53.0,
+      53.0,
+      32.0,
+      53.0,
+      53.0,
+      53.0,
+      53.0,
+      53.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      53.0,
+      53.0,
+      53.0,
+      53.0,
+      53.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0,
+      23.0
+    ],
+    "joint_effort_limits": [
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      20.0,
+      20.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      20.0,
+      20.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0,
+      300.0
+    ],
+    "body_mass": [
+      2.859999895095825,
+      1.2990000247955322,
+      1.4459999799728394,
+      2.052000045776367,
+      2.252000093460083,
+      0.07400000095367432,
+      0.39100000262260437,
+      9.999999974752427e-07,
+      1.2990000247955322,
+      1.4459999799728394,
+      2.052000045776367,
+      2.252000093460083,
+      0.07400000095367432,
+      0.39100000262260437,
+      6.198592185974121,
+      1.179765224456787,
+      9.999999974752427e-07,
+      0.7129999995231628,
+      0.6420000195503235,
+      0.7129999995231628,
+      0.6010000109672546,
+      0.22699999809265137,
+      0.2812604308128357,
+      0.04884688928723335,
+      0.013858349993824959,
+      0.04884688928723335,
+      0.013858349993824959,
+      0.05098927021026611,
+      0.04776204004883766,
+      0.013858349993824959,
+      0.0010000000474974513,
+      0.7129999995231628,
+      0.6420000195503235,
+      0.7129999995231628,
+      0.6010000109672546,
+      0.22699999809265137,
+      0.2812604308128357,
+      0.04884688928723335,
+      0.013858349993824959,
+      0.04884688928723335,
+      0.013858349993824959,
+      0.05098927021026611,
+      0.04776204004883766,
+      0.013858349993824959
+    ],
+    "body_inertia": [
+      [
+        0.007914304733276367,
+        0.0,
+        1.6000012692529708e-06,
+        0.0,
+        0.00698370486497879,
+        0.0,
+        1.6000012692529708e-06,
+        0.0,
+        0.0059404028579592705
+      ],
+      [
+        0.0013873009011149406,
+        -1.630001497687772e-05,
+        -1.0000136398957693e-06,
+        -1.630001497687772e-05,
+        0.0009059004951268435,
+        -4.2400104575790465e-05,
+        -1.0000131851484184e-06,
+        -4.240013731759973e-05,
+        0.0009196006576530635
+      ],
+      [
+        0.0022702007554471493,
+        -3.7000190786784515e-06,
+        -0.00037889997474849224,
+        -3.7000140764575917e-06,
+        0.0023040007799863815,
+        -1.7999995179707184e-05,
+        -0.00037890009116381407,
+        -1.799999881768599e-05,
+        0.001600100309588015
+      ],
+      [
+        0.008726402185857296,
+        -0.00044020020868629217,
+        -0.003667599754408002,
+        -0.00044020009227097034,
+        0.011374003253877163,
+        -0.0006654001190327108,
+        -0.0036675992887467146,
+        -0.0006654001190327108,
+        0.004279000218957663
+      ],
+      [
+        0.012443839572370052,
+        5.349612911231816e-05,
+        -0.0004376410797704011,
+        5.3496009059017524e-05,
+        0.01267490815371275,
+        -0.0006824993179179728,
+        -0.0004376410797704011,
+        -0.0006824993179179728,
+        0.001986501971259713
+      ],
+      [
+        8.39999847812578e-06,
+        0.0,
+        -2.8999991172895534e-06,
+        0.0,
+        1.8899996575783007e-05,
+        0.0,
+        -2.899999344663229e-06,
+        0.0,
+        1.2599999536178075e-05
+      ],
+      [
+        0.00015519997396040708,
+        -1.0000002959031917e-07,
+        7.509985152864829e-05,
+        -1.0000001537946446e-07,
+        0.0010657001985237002,
+        9.999968142437865e-08,
+        7.50998588046059e-05,
+        9.999965300266922e-08,
+        0.0010979999788105488
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        0.0013873009011149406,
+        1.630001497687772e-05,
+        -1.0000136398957693e-06,
+        1.630001497687772e-05,
+        0.0009059004951268435,
+        4.2400104575790465e-05,
+        -1.0000131851484184e-06,
+        4.240013731759973e-05,
+        0.0009196006576530635
+      ],
+      [
+        0.0022702007554471493,
+        3.7000190786784515e-06,
+        -0.00037889997474849224,
+        3.7000140764575917e-06,
+        0.0023040007799863815,
+        1.7999995179707184e-05,
+        -0.00037890009116381407,
+        1.799999881768599e-05,
+        0.001600100309588015
+      ],
+      [
+        0.008726402185857296,
+        0.00044020020868629217,
+        -0.003667599754408002,
+        0.00044020009227097034,
+        0.011374003253877163,
+        0.0006654001190327108,
+        -0.0036675992887467146,
+        0.0006654001190327108,
+        0.004279000218957663
+      ],
+      [
+        0.012443839572370052,
+        -5.349612911231816e-05,
+        -0.0004376410797704011,
+        -5.3496009059017524e-05,
+        0.01267490815371275,
+        0.0006824993179179728,
+        -0.0004376410797704011,
+        0.0006824993179179728,
+        0.001986501971259713
+      ],
+      [
+        8.39999847812578e-06,
+        0.0,
+        -2.8999991172895534e-06,
+        0.0,
+        1.8899996575783007e-05,
+        0.0,
+        -2.899999344663229e-06,
+        0.0,
+        1.2599999536178075e-05
+      ],
+      [
+        0.00015519997396040708,
+        1.0000002959031917e-07,
+        7.509985152864829e-05,
+        1.0000001537946446e-07,
+        0.0010657001985237002,
+        -9.999968142437865e-08,
+        7.50998588046059e-05,
+        -9.999965300266922e-08,
+        0.0010979999788105488
+      ],
+      [
+        0.059028033167123795,
+        -9.942233737092465e-05,
+        0.000682914920616895,
+        -9.942233737092465e-05,
+        0.04258285090327263,
+        0.00033602031180635095,
+        0.0006829150370322168,
+        0.00033602031180635095,
+        0.03265693038702011
+      ],
+      [
+        0.005432361736893654,
+        1.4013619420438772e-06,
+        0.00034554756712168455,
+        1.4013515965416445e-06,
+        0.005528854206204414,
+        1.5012165022199042e-05,
+        0.00034554756712168455,
+        1.501216866017785e-05,
+        0.0016537816263735294
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        0.0004614001081790775,
+        -9.300021702074446e-06,
+        1.0000025213230401e-05,
+        -9.300014426116832e-06,
+        0.00041460004285909235,
+        5.4999973144731484e-06,
+        1.0000010661315173e-05,
+        5.500010047398973e-06,
+        0.00044160004472360015
+      ],
+      [
+        0.0006158998585306108,
+        -9.737531419216905e-14,
+        -5.600001259153942e-06,
+        -6.700710272018393e-14,
+        0.0006834999658167362,
+        2.100000074278796e-06,
+        -5.600001259153942e-06,
+        2.100000074278796e-06,
+        0.00037299987161532044
+      ],
+      [
+        0.0009698999347165227,
+        7.099942195054609e-06,
+        7.800002094882075e-06,
+        7.099942195054609e-06,
+        0.0009690999868325889,
+        -4.489998900680803e-05,
+        7.800002094882075e-06,
+        -4.489998900680803e-05,
+        0.0003826000029221177
+      ],
+      [
+        0.00028450001263991,
+        8.060000982368365e-05,
+        8.999990086522303e-09,
+        8.060001709964126e-05,
+        0.0004647000750992447,
+        5.000003966415534e-09,
+        8.999994527414401e-09,
+        5.000013292288941e-09,
+        0.0004712000663857907
+      ],
+      [
+        0.00010930001008091494,
+        -1.550000160932541e-05,
+        -2.9100003303028643e-05,
+        -1.5499999790336005e-05,
+        0.0009769999887794256,
+        9.999768053603475e-07,
+        -2.910000148403924e-05,
+        9.999760095524834e-07,
+        0.0009676000336185098
+      ],
+      [
+        0.00017638110148254782,
+        -6.521706836792873e-06,
+        2.13017870009935e-07,
+        -6.521706836792873e-06,
+        0.0003108427335973829,
+        7.080033004314146e-09,
+        2.1301792685335386e-07,
+        7.080027231154418e-09,
+        0.00018939364235848188
+      ],
+      [
+        3.8321863939927425e-06,
+        3.239986057224087e-08,
+        1.9233791448414195e-08,
+        3.239985701952719e-08,
+        8.90975115908077e-06,
+        -4.4297816970129134e-08,
+        1.9233793224771034e-08,
+        -4.4297898682543746e-08,
+        8.656130376039073e-06
+      ],
+      [
+        9.474457556279958e-07,
+        -1.0086311874601961e-07,
+        3.605469700573849e-08,
+        -1.0086311164059225e-07,
+        2.5469814772804966e-06,
+        -3.2570972585688196e-09,
+        3.605470055845217e-08,
+        -3.2570974806134245e-09,
+        2.042886762865237e-06
+      ],
+      [
+        3.8321863939927425e-06,
+        3.239986057224087e-08,
+        1.9233791448414195e-08,
+        3.239985701952719e-08,
+        8.90975115908077e-06,
+        -4.4297816970129134e-08,
+        1.9233793224771034e-08,
+        -4.4297898682543746e-08,
+        8.656130376039073e-06
+      ],
+      [
+        9.474457556279958e-07,
+        -1.0086311874601961e-07,
+        3.605469700573849e-08,
+        -1.0086311164059225e-07,
+        2.5469814772804966e-06,
+        -3.2570972585688196e-09,
+        3.605470055845217e-08,
+        -3.2570974806134245e-09,
+        2.042886762865237e-06
+      ],
+      [
+        6.79821732774144e-06,
+        -9.8281475402473e-07,
+        -4.064072633980231e-09,
+        -9.8281475402473e-07,
+        5.016317572881235e-06,
+        2.833450452044417e-08,
+        -4.06407618669391e-09,
+        2.833450629680101e-08,
+        8.680171958985738e-06
+      ],
+      [
+        8.006352800293826e-06,
+        -2.0811359036088106e-07,
+        -4.687619536980492e-08,
+        -2.0811359036088106e-07,
+        3.663340066850651e-06,
+        5.13391320566825e-08,
+        -4.6876209580659634e-08,
+        5.13391320566825e-08,
+        7.859141078370158e-06
+      ],
+      [
+        2.5469814772804966e-06,
+        -1.0086311164059225e-07,
+        -3.2571010333271033e-09,
+        -1.0086311164059225e-07,
+        9.474457556279958e-07,
+        3.605469345302481e-08,
+        -3.257101921505523e-09,
+        3.605469700573849e-08,
+        2.042886762865237e-06
+      ],
+      [
+        8.965014330897247e-07,
+        7.028327786429145e-08,
+        2.7354277065683164e-08,
+        7.028327786429145e-08,
+        6.448464773711748e-06,
+        2.9738025930647893e-10,
+        2.7354273512969485e-08,
+        2.97380398084357e-10,
+        6.886114533699583e-06
+      ],
+      [
+        0.0004614001081790775,
+        9.300021702074446e-06,
+        1.0000025213230401e-05,
+        9.300014426116832e-06,
+        0.00041460004285909235,
+        -5.4999973144731484e-06,
+        1.0000010661315173e-05,
+        -5.500010047398973e-06,
+        0.00044160004472360015
+      ],
+      [
+        0.0006158998585306108,
+        9.737531419216905e-14,
+        -5.600001259153942e-06,
+        6.700710272018393e-14,
+        0.0006834999658167362,
+        -2.100000074278796e-06,
+        -5.600001259153942e-06,
+        -2.100000074278796e-06,
+        0.00037299987161532044
+      ],
+      [
+        0.0009698999347165227,
+        -7.099942195054609e-06,
+        7.800002094882075e-06,
+        -7.099942195054609e-06,
+        0.0009690999868325889,
+        4.489998900680803e-05,
+        7.800002094882075e-06,
+        4.489998900680803e-05,
+        0.0003826000029221177
+      ],
+      [
+        0.00028450001263991,
+        -8.060000982368365e-05,
+        8.999990086522303e-09,
+        -8.060001709964126e-05,
+        0.0004647000750992447,
+        -5.000003966415534e-09,
+        8.999994527414401e-09,
+        -5.000013292288941e-09,
+        0.0004712000663857907
+      ],
+      [
+        0.00010930001008091494,
+        1.550000160932541e-05,
+        -2.9100003303028643e-05,
+        1.5499999790336005e-05,
+        0.0009769999887794256,
+        -9.999768053603475e-07,
+        -2.910000148403924e-05,
+        -9.999760095524834e-07,
+        0.0009676000336185098
+      ],
+      [
+        0.00017638110148254782,
+        6.521706836792873e-06,
+        2.13017870009935e-07,
+        6.521706836792873e-06,
+        0.0003108427335973829,
+        -7.080033004314146e-09,
+        2.1301792685335386e-07,
+        -7.080027231154418e-09,
+        0.00018939364235848188
+      ],
+      [
+        3.8321863939927425e-06,
+        -3.239986057224087e-08,
+        1.9233791448414195e-08,
+        -3.239985701952719e-08,
+        8.90975115908077e-06,
+        4.4297816970129134e-08,
+        1.9233793224771034e-08,
+        4.4297898682543746e-08,
+        8.656130376039073e-06
+      ],
+      [
+        9.474457556279958e-07,
+        1.0086311874601961e-07,
+        3.605469700573849e-08,
+        1.0086311164059225e-07,
+        2.5469814772804966e-06,
+        3.2570972585688196e-09,
+        3.605470055845217e-08,
+        3.2570974806134245e-09,
+        2.042886762865237e-06
+      ],
+      [
+        3.8321863939927425e-06,
+        -3.239986057224087e-08,
+        1.9233791448414195e-08,
+        -3.239985701952719e-08,
+        8.90975115908077e-06,
+        4.4297816970129134e-08,
+        1.9233793224771034e-08,
+        4.4297898682543746e-08,
+        8.656130376039073e-06
+      ],
+      [
+        9.474457556279958e-07,
+        1.0086311874601961e-07,
+        3.605469700573849e-08,
+        1.0086311164059225e-07,
+        2.5469814772804966e-06,
+        3.2570972585688196e-09,
+        3.605470055845217e-08,
+        3.2570974806134245e-09,
+        2.042886762865237e-06
+      ],
+      [
+        6.79821732774144e-06,
+        9.8281475402473e-07,
+        -4.064072633980231e-09,
+        9.8281475402473e-07,
+        5.016317572881235e-06,
+        -2.833450452044417e-08,
+        -4.06407618669391e-09,
+        -2.833450629680101e-08,
+        8.680171958985738e-06
+      ],
+      [
+        8.006352800293826e-06,
+        2.0811359036088106e-07,
+        -4.687619536980492e-08,
+        2.0811359036088106e-07,
+        3.663340066850651e-06,
+        -5.13391320566825e-08,
+        -4.6876209580659634e-08,
+        -5.13391320566825e-08,
+        7.859141078370158e-06
+      ],
+      [
+        2.5469814772804966e-06,
+        1.0086311164059225e-07,
+        -3.2571010333271033e-09,
+        1.0086311164059225e-07,
+        9.474457556279958e-07,
+        -3.605469345302481e-08,
+        -3.257101921505523e-09,
+        -3.605469700573849e-08,
+        2.042886762865237e-06
+      ]
+    ]
+  },
+  "joint_comparison": {
+    "left_hip_pitch_joint": {
+      "usd_position_rad": [
+        -2.3499997111807116,
+        3.049999885799243
+      ],
+      "newton_position_rad": [
+        -2.3499996662139893,
+        3.049999952316284
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_hip_roll_joint": {
+      "usd_position_rad": [
+        -0.25999997307436695,
+        2.529999839781968
+      ],
+      "newton_position_rad": [
+        -0.25999996066093445,
+        2.5299997329711914
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_hip_yaw_joint": {
+      "usd_position_rad": [
+        -2.749999849007888,
+        2.749999849007888
+      ],
+      "newton_position_rad": [
+        -2.749999761581421,
+        2.749999761581421
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_knee_joint": {
+      "usd_position_rad": [
+        -0.33488997707442864,
+        2.5448996934487433
+      ],
+      "newton_position_rad": [
+        -0.3348899781703949,
+        2.5448997020721436
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 20.000001907348633,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_ankle_pitch_joint": {
+      "usd_position_rad": [
+        -0.6799999679900909,
+        0.7299999519289743
+      ],
+      "newton_position_rad": [
+        -0.6799999475479126,
+        0.7299999594688416
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 20.0,
+      "locked_runtime_range": false
+    },
+    "left_ankle_roll_joint": {
+      "usd_position_rad": [
+        -0.2617999703656379,
+        0.2617999703656379
+      ],
+      "newton_position_rad": [
+        -0.26179996132850647,
+        0.26179996132850647
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 20.0,
+      "locked_runtime_range": false
+    },
+    "right_hip_pitch_joint": {
+      "usd_position_rad": [
+        -2.3499997111807116,
+        3.049999885799243
+      ],
+      "newton_position_rad": [
+        -2.3499996662139893,
+        3.049999952316284
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_hip_roll_joint": {
+      "usd_position_rad": [
+        -2.529999839781968,
+        0.25999997307436695
+      ],
+      "newton_position_rad": [
+        -2.5299997329711914,
+        0.25999996066093445
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_hip_yaw_joint": {
+      "usd_position_rad": [
+        -2.749999849007888,
+        2.749999849007888
+      ],
+      "newton_position_rad": [
+        -2.749999761581421,
+        2.749999761581421
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_knee_joint": {
+      "usd_position_rad": [
+        -0.33488997707442864,
+        2.5448996934487433
+      ],
+      "newton_position_rad": [
+        -0.3348899781703949,
+        2.5448997020721436
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 20.000001907348633,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_ankle_pitch_joint": {
+      "usd_position_rad": [
+        -0.6799999679900909,
+        0.7299999519289743
+      ],
+      "newton_position_rad": [
+        -0.6799999475479126,
+        0.7299999594688416
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 20.0,
+      "locked_runtime_range": false
+    },
+    "right_ankle_roll_joint": {
+      "usd_position_rad": [
+        -0.2617999703656379,
+        0.2617999703656379
+      ],
+      "newton_position_rad": [
+        -0.26179996132850647,
+        0.26179996132850647
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 20.0,
+      "locked_runtime_range": false
+    },
+    "torso_joint": {
+      "usd_position_rad": [
+        -2.6180000032620017,
+        2.6180000032620017
+      ],
+      "newton_position_rad": [
+        -2.618000030517578,
+        2.618000030517578
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 32.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_shoulder_pitch_joint": {
+      "usd_position_rad": [
+        -2.9670996758067116,
+        2.7924999052639174
+      ],
+      "newton_position_rad": [
+        -2.967099666595459,
+        2.7925000190734863
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_shoulder_roll_joint": {
+      "usd_position_rad": [
+        -1.5881999513605098,
+        2.251499768786932
+      ],
+      "newton_position_rad": [
+        -1.5881999731063843,
+        2.251499652862549
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_shoulder_yaw_joint": {
+      "usd_position_rad": [
+        -2.6180000032620017,
+        2.6180000032620017
+      ],
+      "newton_position_rad": [
+        -2.618000030517578,
+        2.618000030517578
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_elbow_pitch_joint": {
+      "usd_position_rad": [
+        -0.22679997495051676,
+        3.4207997938542456
+      ],
+      "newton_position_rad": [
+        -0.22679997980594635,
+        3.420799732208252
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_elbow_roll_joint": {
+      "usd_position_rad": [
+        -2.0942998943842253,
+        2.0942998943842253
+      ],
+      "newton_position_rad": [
+        -2.094299793243408,
+        2.094299793243408
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_five_joint": {
+      "usd_position_rad": [
+        -1.8399999682147388,
+        0.3000000035018414
+      ],
+      "newton_position_rad": [
+        -1.8399999141693115,
+        0.30000001192092896
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_six_joint": {
+      "usd_position_rad": [
+        -1.8399999682147388,
+        0.0
+      ],
+      "newton_position_rad": [
+        -1.8399999141693115,
+        0.0
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_three_joint": {
+      "usd_position_rad": [
+        -1.8399999682147388,
+        0.3000000035018414
+      ],
+      "newton_position_rad": [
+        -1.8399999141693115,
+        0.30000001192092896
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_four_joint": {
+      "usd_position_rad": [
+        -1.8399999682147388,
+        0.0
+      ],
+      "newton_position_rad": [
+        -1.8399999141693115,
+        0.0
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_zero_joint": {
+      "usd_position_rad": [
+        -0.5235979766499719,
+        0.5235979766499719
+      ],
+      "newton_position_rad": [
+        -0.5235979557037354,
+        0.5235979557037354
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_one_joint": {
+      "usd_position_rad": [
+        -0.9999999450937774,
+        1.2000000140073657
+      ],
+      "newton_position_rad": [
+        -0.9999999403953552,
+        1.2000000476837158
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "left_two_joint": {
+      "usd_position_rad": [
+        0.0,
+        1.8399999682147388
+      ],
+      "newton_position_rad": [
+        0.0,
+        1.8399999141693115
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_shoulder_pitch_joint": {
+      "usd_position_rad": [
+        -2.9670996758067116,
+        2.7924999052639174
+      ],
+      "newton_position_rad": [
+        -2.967099666595459,
+        2.7925000190734863
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_shoulder_roll_joint": {
+      "usd_position_rad": [
+        -2.251499768786932,
+        1.5881999513605098
+      ],
+      "newton_position_rad": [
+        -2.251499652862549,
+        1.5881999731063843
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_shoulder_yaw_joint": {
+      "usd_position_rad": [
+        -2.6180000032620017,
+        2.6180000032620017
+      ],
+      "newton_position_rad": [
+        -2.618000030517578,
+        2.618000030517578
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_elbow_pitch_joint": {
+      "usd_position_rad": [
+        -0.22679997495051676,
+        3.4207997938542456
+      ],
+      "newton_position_rad": [
+        -0.22679997980594635,
+        3.420799732208252
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_elbow_roll_joint": {
+      "usd_position_rad": [
+        -2.0942998943842253,
+        2.0942998943842253
+      ],
+      "newton_position_rad": [
+        -2.094299793243408,
+        2.094299793243408
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 53.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_five_joint": {
+      "usd_position_rad": [
+        -0.3000000035018414,
+        1.8399999682147388
+      ],
+      "newton_position_rad": [
+        -0.30000001192092896,
+        1.8399999141693115
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_six_joint": {
+      "usd_position_rad": [
+        0.0,
+        1.8399999682147388
+      ],
+      "newton_position_rad": [
+        0.0,
+        1.8399999141693115
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_three_joint": {
+      "usd_position_rad": [
+        -0.3000000035018414,
+        1.8399999682147388
+      ],
+      "newton_position_rad": [
+        -0.30000001192092896,
+        1.8399999141693115
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_four_joint": {
+      "usd_position_rad": [
+        0.0,
+        1.8399999682147388
+      ],
+      "newton_position_rad": [
+        0.0,
+        1.8399999141693115
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_zero_joint": {
+      "usd_position_rad": [
+        -0.5235979766499719,
+        0.5235979766499719
+      ],
+      "newton_position_rad": [
+        -0.5235979557037354,
+        0.5235979557037354
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_one_joint": {
+      "usd_position_rad": [
+        -1.2000000140073657,
+        0.9999999450937774
+      ],
+      "newton_position_rad": [
+        -1.2000000476837158,
+        0.9999999403953552
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    },
+    "right_two_joint": {
+      "usd_position_rad": [
+        -1.8399999682147388,
+        0.0
+      ],
+      "newton_position_rad": [
+        -1.8399999141693115,
+        0.0
+      ],
+      "matches_usd": true,
+      "newton_velocity_rad_s": 23.0,
+      "newton_effort_nm": 300.0,
+      "locked_runtime_range": false
+    }
+  },
+  "foot_and_world_shapes": [
+    {
+      "path": "/World/ground/terrain/Environment/Geometry",
+      "body_index": -1,
+      "flags": 1,
+      "mu": 1.0,
+      "contact_stiffness": 2500.0,
+      "contact_damping": 100.0
+    },
+    {
+      "path": "/World/ground/terrain/GroundPlane/CollisionPlane",
+      "body_index": -1,
+      "flags": 6,
+      "mu": 1.0,
+      "contact_stiffness": 160000.0,
+      "contact_damping": 1100.0
+    },
+    {
+      "path": "/World/envs/env_0/Robot/left_ankle_roll_link/visuals/mesh_0",
+      "body_index": 6,
+      "flags": 1,
+      "mu": 0.800000011920929,
+      "contact_stiffness": 2500.0,
+      "contact_damping": 100.0
+    },
+    {
+      "path": "/World/envs/env_0/Robot/right_ankle_roll_link/visuals/mesh_0",
+      "body_index": 13,
+      "flags": 1,
+      "mu": 0.800000011920929,
+      "contact_stiffness": 2500.0,
+      "contact_damping": 100.0
+    },
+    {
+      "path": "/World/envs/env_0/Robot/left_ankle_roll_link/Cube",
+      "body_index": 6,
+      "flags": 6,
+      "mu": 0.800000011920929,
+      "contact_stiffness": 160000.0,
+      "contact_damping": 1100.0
+    },
+    {
+      "path": "/World/envs/env_0/Robot/right_ankle_roll_link/Cube",
+      "body_index": 13,
+      "flags": 6,
+      "mu": 0.800000011920929,
+      "contact_stiffness": 160000.0,
+      "contact_damping": 1100.0
+    }
+  ],
+  "actuator_groups": {
+    "legs": "ImplicitActuatorCfg(class_type='isaaclab.actuators.actuator_pd:ImplicitActuator', joint_names_expr=['.*_hip_yaw_joint', '.*_hip_roll_joint', '.*_hip_pitch_joint', '.*_knee_joint', 'torso_joint'], actuator_effort_limit=None, actuator_velocity_limit=None, joint_effort_limit=300, joint_velocity_limit=None, effort_limit_sim=None, velocity_limit_sim=None, stiffness={'.*_hip_yaw_joint': 150.0, '.*_hip_roll_joint': 150.0, '.*_hip_pitch_joint': 200.0, '.*_knee_joint': 200.0, 'torso_joint': 200.0}, damping={'.*_hip_yaw_joint': 5.0, '.*_hip_roll_joint': 5.0, '.*_hip_pitch_joint': 5.0, '.*_knee_joint': 5.0, 'torso_joint': 5.0}, armature={'.*_hip_.*': 0.01, '.*_knee_joint': 0.01, 'torso_joint': 0.01}, friction=None, dynamic_friction=None, viscous_friction=None, effort_limit=None, velocity_limit=None)",
+    "feet": "ImplicitActuatorCfg(class_type='isaaclab.actuators.actuator_pd:ImplicitActuator', joint_names_expr=['.*_ankle_pitch_joint', '.*_ankle_roll_joint'], actuator_effort_limit=None, actuator_velocity_limit=None, joint_effort_limit=20, joint_velocity_limit=None, effort_limit_sim=None, velocity_limit_sim=None, stiffness=20.0, damping=2.0, armature=0.01, friction=None, dynamic_friction=None, viscous_friction=None, effort_limit=None, velocity_limit=None)",
+    "arms": "ImplicitActuatorCfg(class_type='isaaclab.actuators.actuator_pd:ImplicitActuator', joint_names_expr=['.*_shoulder_pitch_joint', '.*_shoulder_roll_joint', '.*_shoulder_yaw_joint', '.*_elbow_pitch_joint', '.*_elbow_roll_joint', '.*_five_joint', '.*_three_joint', '.*_six_joint', '.*_four_joint', '.*_zero_joint', '.*_one_joint', '.*_two_joint'], actuator_effort_limit=None, actuator_velocity_limit=None, joint_effort_limit=300, joint_velocity_limit=None, effort_limit_sim=None, velocity_limit_sim=None, stiffness=40.0, damping=10.0, armature={'.*_shoulder_.*': 0.01, '.*_elbow_.*': 0.01, '.*_five_joint': 0.001, '.*_three_joint': 0.001, '.*_six_joint': 0.001, '.*_four_joint': 0.001, '.*_zero_joint': 0.001, '.*_one_joint': 0.001, '.*_two_joint': 0.001}, friction=None, dynamic_friction=None, viscous_friction=None, effort_limit=None, velocity_limit=None)"
+  },
+  "action_scale": "0.5",
+  "requested_floor_material": "RigidBodyMaterialCfg(func='isaaclab.sim.spawners.materials.physics_materials:spawn_rigid_body_material', static_friction=1.0, dynamic_friction=1.0, restitution=0.0, density=None, compliant_contact_stiffness=None, compliant_contact_damping=None, compliant_contact_acceleration_spring=None, friction_combine_mode='multiply', restitution_combine_mode='multiply', damping_combine_mode=None)",
+  "requested_foot_material_event": "EventTermCfg(func=<class 'isaaclab.envs.mdp.events.randomize_rigid_body_material'>, params={'asset_cfg': SceneEntityCfg(name='robot', joint_names=None, joint_ids=slice(None, None, None), fixed_tendon_names=None, fixed_tendon_ids=slice(None, None, None), body_names='.*', body_ids=slice(None, None, None), object_collection_names=None, object_collection_ids=slice(None, None, None), preserve_order=False), 'static_friction_range': (0.8, 0.8), 'dynamic_friction_range': (0.6, 0.6), 'restitution_range': (0.0, 0.0), 'num_buckets': 64}, mode='startup', interval_range_s=None, is_global_time=False, resample_interval_on_reset=True, min_step_count_between_reset=0)",
+  "mass_randomization_event": "EventTermCfg(func=<class 'isaaclab.envs.mdp.events.randomize_rigid_body_mass'>, params={'asset_cfg': SceneEntityCfg(name='robot', joint_names=None, joint_ids=slice(None, None, None), fixed_tendon_names=None, fixed_tendon_ids=slice(None, None, None), body_names='torso_link', body_ids=slice(None, None, None), object_collection_names=None, object_collection_ids=slice(None, None, None), preserve_order=False), 'mass_distribution_params': (0.8, 1.25), 'operation': 'scale', 'distribution': 'log_uniform'}, mode='startup', interval_range_s=None, is_global_time=False, resample_interval_on_reset=True, min_step_count_between_reset=0)",
+  "asset_loaded_from_verified_file": true,
+  "camera": {
+    "link": "{ENV_REGEX_NS}/Robot/torso_link",
+    "offset_m": [
+      0.23,
+      0,
+      0.08
+    ],
+    "resolution_hw": [
+      240,
+      320
+    ],
+    "sampling_hz": 16.666666666666668,
+    "assumption": "Phase 1 derived virtual frame, wider focal length selected for armchair framing"
+  },
+  "imu": {
+    "link": "{ENV_REGEX_NS}/Robot/torso_link",
+    "convention": "local torso body frame; simulated sensor"
+  },
+  "official_29dof_comparison": {
+    "reference_sha256": "e1dc89366bf96aa33ba4ef211884f6d81320ddd2ac6f8b1ad82986e64008be31",
+    "reference_joint_count": 29,
+    "runtime_joint_count": 37,
+    "reference_only": [
+      "left_elbow_joint",
+      "left_wrist_pitch_joint",
+      "left_wrist_roll_joint",
+      "left_wrist_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_roll_joint",
+      "right_wrist_yaw_joint",
+      "waist_pitch_joint",
+      "waist_roll_joint",
+      "waist_yaw_joint"
+    ],
+    "runtime_only": [
+      "left_elbow_pitch_joint",
+      "left_elbow_roll_joint",
+      "left_five_joint",
+      "left_four_joint",
+      "left_one_joint",
+      "left_six_joint",
+      "left_three_joint",
+      "left_two_joint",
+      "left_zero_joint",
+      "right_elbow_pitch_joint",
+      "right_elbow_roll_joint",
+      "right_five_joint",
+      "right_four_joint",
+      "right_one_joint",
+      "right_six_joint",
+      "right_three_joint",
+      "right_two_joint",
+      "right_zero_joint",
+      "torso_joint"
+    ],
+    "common": {
+      "left_ankle_pitch_joint": {
+        "official_urdf": {
+          "lower": -0.87267,
+          "upper": 0.5236,
+          "effort": 35.0,
+          "velocity": 30.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.6799999679900909,
+            0.7299999519289743
+          ],
+          "newton_position_rad": [
+            -0.6799999475479126,
+            0.7299999594688416
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 20.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_ankle_roll_joint": {
+        "official_urdf": {
+          "lower": -0.2618,
+          "upper": 0.2618,
+          "effort": 35.0,
+          "velocity": 30.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.2617999703656379,
+            0.2617999703656379
+          ],
+          "newton_position_rad": [
+            -0.26179996132850647,
+            0.26179996132850647
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 20.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_hip_pitch_joint": {
+        "official_urdf": {
+          "lower": -2.5307,
+          "upper": 2.8798,
+          "effort": 88.0,
+          "velocity": 32.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.3499997111807116,
+            3.049999885799243
+          ],
+          "newton_position_rad": [
+            -2.3499996662139893,
+            3.049999952316284
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 32.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_hip_roll_joint": {
+        "official_urdf": {
+          "lower": -0.5236,
+          "upper": 2.9671,
+          "effort": 88.0,
+          "velocity": 32.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.25999997307436695,
+            2.529999839781968
+          ],
+          "newton_position_rad": [
+            -0.25999996066093445,
+            2.5299997329711914
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 32.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_hip_yaw_joint": {
+        "official_urdf": {
+          "lower": -2.7576,
+          "upper": 2.7576,
+          "effort": 88.0,
+          "velocity": 32.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.749999849007888,
+            2.749999849007888
+          ],
+          "newton_position_rad": [
+            -2.749999761581421,
+            2.749999761581421
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 32.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_knee_joint": {
+        "official_urdf": {
+          "lower": -0.087267,
+          "upper": 2.8798,
+          "effort": 139.0,
+          "velocity": 20.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.33488997707442864,
+            2.5448996934487433
+          ],
+          "newton_position_rad": [
+            -0.3348899781703949,
+            2.5448997020721436
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 20.000001907348633,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_shoulder_pitch_joint": {
+        "official_urdf": {
+          "lower": -3.0892,
+          "upper": 2.6704,
+          "effort": 25.0,
+          "velocity": 37.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.9670996758067116,
+            2.7924999052639174
+          ],
+          "newton_position_rad": [
+            -2.967099666595459,
+            2.7925000190734863
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_shoulder_roll_joint": {
+        "official_urdf": {
+          "lower": -1.5882,
+          "upper": 2.2515,
+          "effort": 25.0,
+          "velocity": 37.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -1.5881999513605098,
+            2.251499768786932
+          ],
+          "newton_position_rad": [
+            -1.5881999731063843,
+            2.251499652862549
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "left_shoulder_yaw_joint": {
+        "official_urdf": {
+          "lower": -2.618,
+          "upper": 2.618,
+          "effort": 25.0,
+          "velocity": 37.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.6180000032620017,
+            2.6180000032620017
+          ],
+          "newton_position_rad": [
+            -2.618000030517578,
+            2.618000030517578
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_ankle_pitch_joint": {
+        "official_urdf": {
+          "lower": -0.87267,
+          "upper": 0.5236,
+          "effort": 35.0,
+          "velocity": 30.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.6799999679900909,
+            0.7299999519289743
+          ],
+          "newton_position_rad": [
+            -0.6799999475479126,
+            0.7299999594688416
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 20.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_ankle_roll_joint": {
+        "official_urdf": {
+          "lower": -0.2618,
+          "upper": 0.2618,
+          "effort": 35.0,
+          "velocity": 30.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.2617999703656379,
+            0.2617999703656379
+          ],
+          "newton_position_rad": [
+            -0.26179996132850647,
+            0.26179996132850647
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 20.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_hip_pitch_joint": {
+        "official_urdf": {
+          "lower": -2.5307,
+          "upper": 2.8798,
+          "effort": 88.0,
+          "velocity": 32.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.3499997111807116,
+            3.049999885799243
+          ],
+          "newton_position_rad": [
+            -2.3499996662139893,
+            3.049999952316284
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 32.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_hip_roll_joint": {
+        "official_urdf": {
+          "lower": -2.9671,
+          "upper": 0.5236,
+          "effort": 88.0,
+          "velocity": 32.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.529999839781968,
+            0.25999997307436695
+          ],
+          "newton_position_rad": [
+            -2.5299997329711914,
+            0.25999996066093445
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 32.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_hip_yaw_joint": {
+        "official_urdf": {
+          "lower": -2.7576,
+          "upper": 2.7576,
+          "effort": 88.0,
+          "velocity": 32.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.749999849007888,
+            2.749999849007888
+          ],
+          "newton_position_rad": [
+            -2.749999761581421,
+            2.749999761581421
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 32.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_knee_joint": {
+        "official_urdf": {
+          "lower": -0.087267,
+          "upper": 2.8798,
+          "effort": 139.0,
+          "velocity": 20.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -0.33488997707442864,
+            2.5448996934487433
+          ],
+          "newton_position_rad": [
+            -0.3348899781703949,
+            2.5448997020721436
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 20.000001907348633,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_shoulder_pitch_joint": {
+        "official_urdf": {
+          "lower": -3.0892,
+          "upper": 2.6704,
+          "effort": 25.0,
+          "velocity": 37.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.9670996758067116,
+            2.7924999052639174
+          ],
+          "newton_position_rad": [
+            -2.967099666595459,
+            2.7925000190734863
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_shoulder_roll_joint": {
+        "official_urdf": {
+          "lower": -2.2515,
+          "upper": 1.5882,
+          "effort": 25.0,
+          "velocity": 37.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.251499768786932,
+            1.5881999513605098
+          ],
+          "newton_position_rad": [
+            -2.251499652862549,
+            1.5881999731063843
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      },
+      "right_shoulder_yaw_joint": {
+        "official_urdf": {
+          "lower": -2.618,
+          "upper": 2.618,
+          "effort": 25.0,
+          "velocity": 37.0
+        },
+        "newton": {
+          "usd_position_rad": [
+            -2.6180000032620017,
+            2.6180000032620017
+          ],
+          "newton_position_rad": [
+            -2.618000030517578,
+            2.618000030517578
+          ],
+          "matches_usd": true,
+          "newton_velocity_rad_s": 53.0,
+          "newton_effort_nm": 300.0,
+          "locked_runtime_range": false
+        }
+      }
+    }
+  }
+}

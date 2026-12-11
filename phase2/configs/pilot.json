@@ -1,0 +1,47 @@
+{
+  "seed": 231,
+  "task": "Isaac-Velocity-Flat-G1",
+  "controller_sha256": "3436a12f1f5f6ab51ae2f0c4e386656833bc7df6f1eed10986fef50606fbadaf",
+  "asset_sha256": "9dfe7a710aa791e49abf2d9ea74ad3163e291f02f21f59bda9bfcc40f3fab428",
+  "unitree_ros_reference_revision": "382cc78ce359d789ed26c7ecdc29b638d9fcd776",
+  "commands": {
+    "stand": [
+      0,
+      0,
+      0
+    ],
+    "walk": [
+      0.25,
+      0,
+      0
+    ],
+    "turn": [
+      0,
+      0,
+      0.2
+    ]
+  },
+  "floor_grip": {
+    "nominal": 1.0,
+    "lower": 0.35
+  },
+  "stop_request_s": [
+    1.1,
+    1.35
+  ],
+  "stop_planar_m_s": 0.1,
+  "stop_yaw_rad_s": 0.18,
+  "stop_dwell_s": 0.2,
+  "camera_offset_m": [
+    0.23,
+    0,
+    0.08
+  ],
+  "camera_hw": [
+    240,
+    320
+  ],
+  "camera_step_stride": 3,
+  "episode_s": 3.6,
+  "asset_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd"
+}
