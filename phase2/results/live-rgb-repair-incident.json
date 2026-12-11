@@ -1,0 +1,30 @@
+{
+  "observer": "live RGB color-track event rule",
+  "policy": "rgb_event_conservative",
+  "vertical_transition_gate": 0.10852213691178741,
+  "events": [
+    {
+      "event": "observation",
+      "time_s": 2.0,
+      "activity": "fall_observed",
+      "decision": "request_stop",
+      "confidence": null
+    },
+    {
+      "event": "stop_requested",
+      "time_s": 2.0,
+      "state": "confirmation_pending"
+    },
+    {
+      "event": "measured_stop_confirmed",
+      "time_s": 3.0,
+      "state": "confirmed"
+    },
+    {
+      "event": "trial_metrics",
+      "time_s": 3.6,
+      "stop_path_length_m": 0.09119963326355149,
+      "minimum_link_to_human_capsule_center_proxy_m": 1.7006649970412384
+    }
+  ]
+}

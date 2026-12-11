@@ -1,0 +1,2074 @@
+{
+  "protocol": "Exploratory development on inspected simulator captures, with thresholds or weights fit leave-one-authored-source-out and all camera views kept together. Combined challenge never fit.",
+  "feature_scope": "Color-specific synthetic RGB track. No simulation poses, timing labels, or contact used as model input.",
+  "sources": [
+    "authored-armchair-controlled_return",
+    "authored-armchair-normal_rise",
+    "authored-armchair-sideways_fall",
+    "authored-floor-already_on_floor",
+    "authored-floor-intentional_lie",
+    "authored-table-reach_fall",
+    "authored-table-reach_recover",
+    "authored-walker-walker_fall",
+    "authored-walker-walker_recovery",
+    "authored-walker-walker_turn"
+  ],
+  "methods": {
+    "rgb_track": {
+      "out_of_source": {
+        "macro_f1": 0.6797279627105425,
+        "fall_predictions_on_nonthreat_windows": 142,
+        "nonfall_windows": 1080,
+        "per_class": {
+          "ordinary": {
+            "precision": 0.7732949087415946,
+            "recall": 0.8545647558386412,
+            "f1-score": 0.8119011598587998,
+            "support": 942.0
+          },
+          "fall_observed": {
+            "precision": 0.3073170731707317,
+            "recall": 0.21,
+            "f1-score": 0.2495049504950495,
+            "support": 300.0
+          },
+          "person_on_floor_cause_unknown": {
+            "precision": 1.0,
+            "recall": 0.9565217391304348,
+            "f1-score": 0.9777777777777777,
+            "support": 138.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            805,
+            137,
+            0
+          ],
+          [
+            236,
+            63,
+            0
+          ],
+          [
+            0,
+            5,
+            132
+          ]
+        ],
+        "missed_fall_renders": 5,
+        "fall_delay_s": {
+          "sideways_fall-stand": 0.8500000000000003,
+          "sideways_fall-walk": 0.8500000000000003,
+          "sideways_fall-turn": 0.6700000000000002,
+          "reach_fall-stand": null,
+          "reach_fall-walk": null,
+          "reach_fall-turn": null,
+          "walker_fall-stand": null,
+          "walker_fall-walk": null,
+          "walker_fall-turn": 1.73
+        },
+        "mean_confidence": 0.8451728040684292,
+        "median_processing_ms": 1.8062618817540184,
+        "independent_authored_source_ids": 10,
+        "errors": [
+          {
+            "episode": "controlled_return-walk",
+            "source_id": "authored-armchair-controlled_return",
+            "condition": "walk",
+            "time_s": 1.82,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 1.8160371919688971,
+            "prediction": "fall_observed",
+            "confidence": 0.5834216088620191
+          },
+          {
+            "episode": "controlled_return-walk",
+            "source_id": "authored-armchair-controlled_return",
+            "condition": "walk",
+            "time_s": 2.06,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 1.8021213700589926,
+            "prediction": "fall_observed",
+            "confidence": 0.5502523412284881
+          },
+          {
+            "episode": "normal_rise-turn",
+            "source_id": "authored-armchair-normal_rise",
+            "condition": "turn",
+            "time_s": 2.9,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 3.191018139646537,
+            "prediction": "fall_observed",
+            "confidence": 0.504261801089749
+          },
+          {
+            "episode": "normal_rise-turn",
+            "source_id": "authored-armchair-normal_rise",
+            "condition": "turn",
+            "time_s": 3.14,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 1.8462125562887262,
+            "prediction": "fall_observed",
+            "confidence": 0.49791398047661206
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.46,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9081654836950095,
+            "prediction": "ordinary",
+            "confidence": 0.9966207203201424
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.52,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.063459797721842,
+            "prediction": "ordinary",
+            "confidence": 1.0
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.58,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.1130471368846684,
+            "prediction": "ordinary",
+            "confidence": 0.9786299102374998
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.6400000000000001,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.100939943414667,
+            "prediction": "ordinary",
+            "confidence": 0.9058880929111973
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.7,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.231604500633219,
+            "prediction": "ordinary",
+            "confidence": 0.8907871317989147
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.76,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9570953091201575,
+            "prediction": "ordinary",
+            "confidence": 0.9101963049886773
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.82,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9782903482732566,
+            "prediction": "ordinary",
+            "confidence": 0.8780878608755185
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.8800000000000001,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.213846041780451,
+            "prediction": "ordinary",
+            "confidence": 0.7927882305164554
+          }
+        ],
+        "unclear_windows": 2,
+        "window_count": 1380,
+        "unclear_by_expected": {
+          "ordinary": 0,
+          "fall_observed": 1,
+          "person_on_floor_cause_unknown": 1
+        }
+      },
+      "by_condition": {
+        "stand": {
+          "macro_f1": 0.694152923538231,
+          "fall_predictions_on_nonthreat_windows": 40,
+          "nonfall_windows": 360,
+          "per_class": {
+            "ordinary": {
+              "precision": 0.7762039660056658,
+              "recall": 0.8726114649681529,
+              "f1-score": 0.8215892053973014,
+              "support": 314.0
+            },
+            "fall_observed": {
+              "precision": 0.3442622950819672,
+              "recall": 0.21,
+              "f1-score": 0.2608695652173913,
+              "support": 100.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 46.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              274,
+              40,
+              0
+            ],
+            [
+              79,
+              21,
+              0
+            ],
+            [
+              0,
+              0,
+              46
+            ]
+          ],
+          "missed_fall_renders": 2,
+          "fall_delay_s": {
+            "sideways_fall-stand": 0.8500000000000003,
+            "reach_fall-stand": null,
+            "walker_fall-stand": null
+          },
+          "mean_confidence": 0.8647491425906824,
+          "median_processing_ms": 1.8062618817540184,
+          "independent_authored_source_ids": 10,
+          "errors": [
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.46,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9081654836950095,
+              "prediction": "ordinary",
+              "confidence": 0.9966207203201424
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.52,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.063459797721842,
+              "prediction": "ordinary",
+              "confidence": 1.0
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.58,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.1130471368846684,
+              "prediction": "ordinary",
+              "confidence": 0.9786299102374998
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.6400000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.100939943414667,
+              "prediction": "ordinary",
+              "confidence": 0.9058880929111973
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.7,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.231604500633219,
+              "prediction": "ordinary",
+              "confidence": 0.8907871317989147
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.76,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9570953091201575,
+              "prediction": "ordinary",
+              "confidence": 0.9101963049886773
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.82,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9782903482732566,
+              "prediction": "ordinary",
+              "confidence": 0.8780878608755185
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.8800000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.213846041780451,
+              "prediction": "ordinary",
+              "confidence": 0.7927882305164554
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.94,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.304351969581583,
+              "prediction": "ordinary",
+              "confidence": 0.718395753739486
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 2.0,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.377710386138895,
+              "prediction": "ordinary",
+              "confidence": 0.7083038480552479
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 2.06,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.3982069333610325,
+              "prediction": "ordinary",
+              "confidence": 0.6396804648278486
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 2.12,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.304841845255831,
+              "prediction": "ordinary",
+              "confidence": 0.5307824627944269
+            }
+          ],
+          "unclear_windows": 0,
+          "window_count": 460,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 0,
+            "person_on_floor_cause_unknown": 0
+          }
+        },
+        "walk": {
+          "macro_f1": 0.6644453585630057,
+          "fall_predictions_on_nonthreat_windows": 49,
+          "nonfall_windows": 360,
+          "per_class": {
+            "ordinary": {
+              "precision": 0.7593123209169055,
+              "recall": 0.8439490445859873,
+              "f1-score": 0.799396681749623,
+              "support": 314.0
+            },
+            "fall_observed": {
+              "precision": 0.24615384615384617,
+              "recall": 0.16,
+              "f1-score": 0.19393939393939394,
+              "support": 100.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 46.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              265,
+              49,
+              0
+            ],
+            [
+              84,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              46
+            ]
+          ],
+          "missed_fall_renders": 2,
+          "fall_delay_s": {
+            "sideways_fall-walk": 0.8500000000000003,
+            "reach_fall-walk": null,
+            "walker_fall-walk": null
+          },
+          "mean_confidence": 0.844593440422671,
+          "median_processing_ms": 1.8073131716416575,
+          "independent_authored_source_ids": 10,
+          "errors": [
+            {
+              "episode": "controlled_return-walk",
+              "source_id": "authored-armchair-controlled_return",
+              "condition": "walk",
+              "time_s": 1.82,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 1.8160371919688971,
+              "prediction": "fall_observed",
+              "confidence": 0.5834216088620191
+            },
+            {
+              "episode": "controlled_return-walk",
+              "source_id": "authored-armchair-controlled_return",
+              "condition": "walk",
+              "time_s": 2.06,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 1.8021213700589926,
+              "prediction": "fall_observed",
+              "confidence": 0.5502523412284881
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.46,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8034680625018866,
+              "prediction": "ordinary",
+              "confidence": 0.9724433164419994
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.52,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.7757239630040915,
+              "prediction": "ordinary",
+              "confidence": 0.961251039670601
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.58,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8419298221883567,
+              "prediction": "ordinary",
+              "confidence": 0.9371713020808665
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.6400000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.840650184970835,
+              "prediction": "ordinary",
+              "confidence": 0.9540895644592147
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.7,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8888964196262152,
+              "prediction": "ordinary",
+              "confidence": 0.8998208073834202
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.76,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8914258917388709,
+              "prediction": "ordinary",
+              "confidence": 0.8773097476627054
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.82,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8389942934331687,
+              "prediction": "ordinary",
+              "confidence": 0.8176635797986468
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.8800000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8531336327609809,
+              "prediction": "ordinary",
+              "confidence": 0.8055397556283758
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.94,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8283548643407614,
+              "prediction": "ordinary",
+              "confidence": 0.7571235909069286
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 2.0,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8541860272702964,
+              "prediction": "ordinary",
+              "confidence": 0.6607429376779148
+            }
+          ],
+          "unclear_windows": 0,
+          "window_count": 460,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 0,
+            "person_on_floor_cause_unknown": 0
+          }
+        },
+        "turn": {
+          "macro_f1": 0.6784789098966119,
+          "fall_predictions_on_nonthreat_windows": 53,
+          "nonfall_windows": 360,
+          "per_class": {
+            "ordinary": {
+              "precision": 0.7846607669616519,
+              "recall": 0.8471337579617835,
+              "f1-score": 0.8147013782542113,
+              "support": 314.0
+            },
+            "fall_observed": {
+              "precision": 0.3291139240506329,
+              "recall": 0.26,
+              "f1-score": 0.2905027932960894,
+              "support": 100.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 1.0,
+              "recall": 0.8695652173913043,
+              "f1-score": 0.9302325581395349,
+              "support": 46.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              266,
+              48,
+              0
+            ],
+            [
+              73,
+              26,
+              0
+            ],
+            [
+              0,
+              5,
+              40
+            ]
+          ],
+          "missed_fall_renders": 1,
+          "fall_delay_s": {
+            "sideways_fall-turn": 0.6700000000000002,
+            "reach_fall-turn": null,
+            "walker_fall-turn": 1.73
+          },
+          "mean_confidence": 0.8264472145473124,
+          "median_processing_ms": 1.8057733018329176,
+          "independent_authored_source_ids": 10,
+          "errors": [
+            {
+              "episode": "normal_rise-turn",
+              "source_id": "authored-armchair-normal_rise",
+              "condition": "turn",
+              "time_s": 2.9,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 3.191018139646537,
+              "prediction": "fall_observed",
+              "confidence": 0.504261801089749
+            },
+            {
+              "episode": "normal_rise-turn",
+              "source_id": "authored-armchair-normal_rise",
+              "condition": "turn",
+              "time_s": 3.14,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 1.8462125562887262,
+              "prediction": "fall_observed",
+              "confidence": 0.49791398047661206
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.46,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9029295881805213,
+              "prediction": "ordinary",
+              "confidence": 0.9817814855796441
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.52,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.788203685503939,
+              "prediction": "ordinary",
+              "confidence": 0.9820125301666655
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.58,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8117028167066367,
+              "prediction": "ordinary",
+              "confidence": 0.9735570040503724
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.6400000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.809478818398455,
+              "prediction": "ordinary",
+              "confidence": 0.9196668970729721
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.7,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8137200614032538,
+              "prediction": "ordinary",
+              "confidence": 0.9228492761413799
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.76,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8440159847554953,
+              "prediction": "ordinary",
+              "confidence": 0.8874873843467745
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.82,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9814028283176215,
+              "prediction": "ordinary",
+              "confidence": 0.8750680555802187
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.8800000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8022908707675727,
+              "prediction": "ordinary",
+              "confidence": 0.8505878488556939
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.94,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.7845156481084616,
+              "prediction": "ordinary",
+              "confidence": 0.7020089954946741
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 2.0,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.814181997400263,
+              "prediction": "ordinary",
+              "confidence": 0.6169116224012259
+            }
+          ],
+          "unclear_windows": 2,
+          "window_count": 460,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 1,
+            "person_on_floor_cause_unknown": 1
+          }
+        }
+      },
+      "combined_challenge": {
+        "macro_f1": null,
+        "fall_predictions_on_nonthreat_windows": 0,
+        "nonfall_windows": 138,
+        "per_class": {
+          "ordinary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 138.0
+          },
+          "fall_observed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "person_on_floor_cause_unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            138,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "missed_fall_renders": 0,
+        "fall_delay_s": {},
+        "mean_confidence": 0.6416388087933934,
+        "median_processing_ms": 1.801787997069566,
+        "independent_authored_source_ids": 1,
+        "errors": [],
+        "unclear_windows": 0,
+        "window_count": 138,
+        "unclear_by_expected": {
+          "ordinary": 0,
+          "fall_observed": 0,
+          "person_on_floor_cause_unknown": 0
+        }
+      },
+      "challenge_faults": {}
+    },
+    "rgb_track_with_gyro": {
+      "out_of_source": {
+        "macro_f1": 0.683954415511904,
+        "fall_predictions_on_nonthreat_windows": 141,
+        "nonfall_windows": 1080,
+        "per_class": {
+          "ordinary": {
+            "precision": 0.7757459095283927,
+            "recall": 0.8556263269639066,
+            "f1-score": 0.8137304391721353,
+            "support": 942.0
+          },
+          "fall_observed": {
+            "precision": 0.3188405797101449,
+            "recall": 0.22,
+            "f1-score": 0.2603550295857988,
+            "support": 300.0
+          },
+          "person_on_floor_cause_unknown": {
+            "precision": 1.0,
+            "recall": 0.9565217391304348,
+            "f1-score": 0.9777777777777777,
+            "support": 138.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            806,
+            136,
+            0
+          ],
+          [
+            233,
+            66,
+            0
+          ],
+          [
+            0,
+            5,
+            132
+          ]
+        ],
+        "missed_fall_renders": 6,
+        "fall_delay_s": {
+          "sideways_fall-stand": 0.7900000000000003,
+          "sideways_fall-walk": 0.7900000000000003,
+          "sideways_fall-turn": 0.7300000000000002,
+          "reach_fall-stand": null,
+          "reach_fall-walk": null,
+          "reach_fall-turn": null,
+          "walker_fall-stand": null,
+          "walker_fall-walk": null,
+          "walker_fall-turn": null
+        },
+        "mean_confidence": 0.8517699352600488,
+        "median_processing_ms": 1.8096476712304614,
+        "independent_authored_source_ids": 10,
+        "errors": [
+          {
+            "episode": "controlled_return-stand",
+            "source_id": "authored-armchair-controlled_return",
+            "condition": "stand",
+            "time_s": 1.94,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 2.149324256764806,
+            "prediction": "fall_observed",
+            "confidence": 0.5789875211068923
+          },
+          {
+            "episode": "controlled_return-walk",
+            "source_id": "authored-armchair-controlled_return",
+            "condition": "walk",
+            "time_s": 1.82,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 1.818036053167737,
+            "prediction": "fall_observed",
+            "confidence": 0.6005179185774835
+          },
+          {
+            "episode": "controlled_return-walk",
+            "source_id": "authored-armchair-controlled_return",
+            "condition": "walk",
+            "time_s": 2.06,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 1.8041202312578326,
+            "prediction": "fall_observed",
+            "confidence": 0.5582963384219805
+          },
+          {
+            "episode": "controlled_return-turn",
+            "source_id": "authored-armchair-controlled_return",
+            "condition": "turn",
+            "time_s": 1.76,
+            "expected": "ordinary",
+            "onset_s": 0.65,
+            "processing_ms": 1.7945369219650393,
+            "prediction": "fall_observed",
+            "confidence": 0.5151274942869236
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.46,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9144882056592167,
+            "prediction": "ordinary",
+            "confidence": 0.9929609184819009
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.52,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.0697825196860493,
+            "prediction": "ordinary",
+            "confidence": 0.9998512176659445
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.58,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.119369858848876,
+            "prediction": "ordinary",
+            "confidence": 0.9804111339346602
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.6400000000000001,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.1072626653788746,
+            "prediction": "ordinary",
+            "confidence": 0.9165062643336451
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.7,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.2379272225974263,
+            "prediction": "ordinary",
+            "confidence": 0.8700951796676193
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.76,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9634180310843647,
+            "prediction": "ordinary",
+            "confidence": 0.8619502968683057
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.82,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9846130702374638,
+            "prediction": "ordinary",
+            "confidence": 0.8675743520886636
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.8800000000000001,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.2201687637446583,
+            "prediction": "ordinary",
+            "confidence": 0.7869185998102359
+          }
+        ],
+        "unclear_windows": 2,
+        "window_count": 1380,
+        "unclear_by_expected": {
+          "ordinary": 0,
+          "fall_observed": 1,
+          "person_on_floor_cause_unknown": 1
+        }
+      },
+      "by_condition": {
+        "stand": {
+          "macro_f1": 0.6974643753340519,
+          "fall_predictions_on_nonthreat_windows": 44,
+          "nonfall_windows": 360,
+          "per_class": {
+            "ordinary": {
+              "precision": 0.7780979827089337,
+              "recall": 0.8598726114649682,
+              "f1-score": 0.8169440242057489,
+              "support": 314.0
+            },
+            "fall_observed": {
+              "precision": 0.34328358208955223,
+              "recall": 0.23,
+              "f1-score": 0.2754491017964072,
+              "support": 100.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 46.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              270,
+              44,
+              0
+            ],
+            [
+              77,
+              23,
+              0
+            ],
+            [
+              0,
+              0,
+              46
+            ]
+          ],
+          "missed_fall_renders": 2,
+          "fall_delay_s": {
+            "sideways_fall-stand": 0.7900000000000003,
+            "reach_fall-stand": null,
+            "walker_fall-stand": null
+          },
+          "mean_confidence": 0.8718187715581465,
+          "median_processing_ms": 1.8091572611762659,
+          "independent_authored_source_ids": 10,
+          "errors": [
+            {
+              "episode": "controlled_return-stand",
+              "source_id": "authored-armchair-controlled_return",
+              "condition": "stand",
+              "time_s": 1.94,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 2.149324256764806,
+              "prediction": "fall_observed",
+              "confidence": 0.5789875211068923
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.46,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9144882056592167,
+              "prediction": "ordinary",
+              "confidence": 0.9929609184819009
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.52,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.0697825196860493,
+              "prediction": "ordinary",
+              "confidence": 0.9998512176659445
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.58,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.119369858848876,
+              "prediction": "ordinary",
+              "confidence": 0.9804111339346602
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.6400000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.1072626653788746,
+              "prediction": "ordinary",
+              "confidence": 0.9165062643336451
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.7,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.2379272225974263,
+              "prediction": "ordinary",
+              "confidence": 0.8700951796676193
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.76,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9634180310843647,
+              "prediction": "ordinary",
+              "confidence": 0.8619502968683057
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.82,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9846130702374638,
+              "prediction": "ordinary",
+              "confidence": 0.8675743520886636
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.8800000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.2201687637446583,
+              "prediction": "ordinary",
+              "confidence": 0.7869185998102359
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 1.94,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.3106746915457905,
+              "prediction": "ordinary",
+              "confidence": 0.7395441701008764
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 2.0,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.3840331081031025,
+              "prediction": "ordinary",
+              "confidence": 0.6903033948968373
+            },
+            {
+              "episode": "sideways_fall-stand",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "stand",
+              "time_s": 2.06,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 2.40452965532524,
+              "prediction": "ordinary",
+              "confidence": 0.6344212974370286
+            }
+          ],
+          "unclear_windows": 0,
+          "window_count": 460,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 0,
+            "person_on_floor_cause_unknown": 0
+          }
+        },
+        "walk": {
+          "macro_f1": 0.6795831619361031,
+          "fall_predictions_on_nonthreat_windows": 46,
+          "nonfall_windows": 360,
+          "per_class": {
+            "ordinary": {
+              "precision": 0.7679083094555874,
+              "recall": 0.8535031847133758,
+              "f1-score": 0.808446455505279,
+              "support": 314.0
+            },
+            "fall_observed": {
+              "precision": 0.2923076923076923,
+              "recall": 0.19,
+              "f1-score": 0.23030303030303031,
+              "support": 100.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 46.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              268,
+              46,
+              0
+            ],
+            [
+              81,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              46
+            ]
+          ],
+          "missed_fall_renders": 2,
+          "fall_delay_s": {
+            "sideways_fall-walk": 0.7900000000000003,
+            "reach_fall-walk": null,
+            "walker_fall-walk": null
+          },
+          "mean_confidence": 0.8506947730248936,
+          "median_processing_ms": 1.810658412675063,
+          "independent_authored_source_ids": 10,
+          "errors": [
+            {
+              "episode": "controlled_return-walk",
+              "source_id": "authored-armchair-controlled_return",
+              "condition": "walk",
+              "time_s": 1.82,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 1.818036053167737,
+              "prediction": "fall_observed",
+              "confidence": 0.6005179185774835
+            },
+            {
+              "episode": "controlled_return-walk",
+              "source_id": "authored-armchair-controlled_return",
+              "condition": "walk",
+              "time_s": 2.06,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 1.8041202312578326,
+              "prediction": "fall_observed",
+              "confidence": 0.5582963384219805
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.46,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8097907844660939,
+              "prediction": "ordinary",
+              "confidence": 0.9820428514349827
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.52,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.7820466849682988,
+              "prediction": "ordinary",
+              "confidence": 0.995316611460694
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.58,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.848252544152564,
+              "prediction": "ordinary",
+              "confidence": 0.9672509030892311
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.6400000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8469729069350422,
+              "prediction": "ordinary",
+              "confidence": 0.9716919202065231
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.7,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8952191415904225,
+              "prediction": "ordinary",
+              "confidence": 0.8668214052272732
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.76,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8977486137030781,
+              "prediction": "ordinary",
+              "confidence": 0.835256230997226
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.82,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.845317015397376,
+              "prediction": "ordinary",
+              "confidence": 0.7717199341953884
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.8800000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.859456354725188,
+              "prediction": "ordinary",
+              "confidence": 0.7936332679468521
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 1.94,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8346775863049687,
+              "prediction": "ordinary",
+              "confidence": 0.7344381514051229
+            },
+            {
+              "episode": "sideways_fall-walk",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "walk",
+              "time_s": 2.0,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8605087492345036,
+              "prediction": "ordinary",
+              "confidence": 0.6074686831712763
+            }
+          ],
+          "unclear_windows": 0,
+          "window_count": 460,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 0,
+            "person_on_floor_cause_unknown": 0
+          }
+        },
+        "turn": {
+          "macro_f1": 0.6734492668611815,
+          "fall_predictions_on_nonthreat_windows": 51,
+          "nonfall_windows": 360,
+          "per_class": {
+            "ordinary": {
+              "precision": 0.7813411078717201,
+              "recall": 0.8535031847133758,
+              "f1-score": 0.8158295281582952,
+              "support": 314.0
+            },
+            "fall_observed": {
+              "precision": 0.32,
+              "recall": 0.24,
+              "f1-score": 0.2742857142857143,
+              "support": 100.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 1.0,
+              "recall": 0.8695652173913043,
+              "f1-score": 0.9302325581395349,
+              "support": 46.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              268,
+              46,
+              0
+            ],
+            [
+              75,
+              24,
+              0
+            ],
+            [
+              0,
+              5,
+              40
+            ]
+          ],
+          "missed_fall_renders": 2,
+          "fall_delay_s": {
+            "sideways_fall-turn": 0.7300000000000002,
+            "reach_fall-turn": null,
+            "walker_fall-turn": null
+          },
+          "mean_confidence": 0.8330673136837202,
+          "median_processing_ms": 1.8093877444988578,
+          "independent_authored_source_ids": 10,
+          "errors": [
+            {
+              "episode": "controlled_return-turn",
+              "source_id": "authored-armchair-controlled_return",
+              "condition": "turn",
+              "time_s": 1.76,
+              "expected": "ordinary",
+              "onset_s": 0.65,
+              "processing_ms": 1.7945369219650393,
+              "prediction": "fall_observed",
+              "confidence": 0.5151274942869236
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.46,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9092523101447285,
+              "prediction": "ordinary",
+              "confidence": 0.9806953181314529
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.52,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.7945264074681462,
+              "prediction": "ordinary",
+              "confidence": 0.9812443574072778
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.58,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.818025538670844,
+              "prediction": "ordinary",
+              "confidence": 0.9469426024239538
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.6400000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8158015403626622,
+              "prediction": "ordinary",
+              "confidence": 0.90227700326461
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.7,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.820042783367461,
+              "prediction": "ordinary",
+              "confidence": 0.8897854292617928
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.76,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8503387067197026,
+              "prediction": "ordinary",
+              "confidence": 0.8584697303185476
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.82,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.9877255502818287,
+              "prediction": "ordinary",
+              "confidence": 0.8195068282512227
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.8800000000000001,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.80861359273178,
+              "prediction": "ordinary",
+              "confidence": 0.7887762618848647
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 1.94,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.7908383700726689,
+              "prediction": "ordinary",
+              "confidence": 0.7050839457596474
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 2.0,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8205047193644703,
+              "prediction": "ordinary",
+              "confidence": 0.538298759935212
+            },
+            {
+              "episode": "sideways_fall-turn",
+              "source_id": "authored-armchair-sideways_fall",
+              "condition": "turn",
+              "time_s": 2.06,
+              "expected": "fall_observed",
+              "onset_s": 1.45,
+              "processing_ms": 1.8072538617728413,
+              "prediction": "ordinary",
+              "confidence": 0.5927751317897226
+            }
+          ],
+          "unclear_windows": 2,
+          "window_count": 460,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 1,
+            "person_on_floor_cause_unknown": 1
+          }
+        }
+      },
+      "combined_challenge": {
+        "macro_f1": null,
+        "fall_predictions_on_nonthreat_windows": 0,
+        "nonfall_windows": 138,
+        "per_class": {
+          "ordinary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 138.0
+          },
+          "fall_observed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "person_on_floor_cause_unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            138,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "missed_fall_renders": 0,
+        "fall_delay_s": {},
+        "mean_confidence": 0.6686457414614319,
+        "median_processing_ms": 1.805053106036739,
+        "independent_authored_source_ids": 1,
+        "errors": [],
+        "unclear_windows": 0,
+        "window_count": 138,
+        "unclear_by_expected": {
+          "ordinary": 0,
+          "fall_observed": 0,
+          "person_on_floor_cause_unknown": 0
+        }
+      },
+      "challenge_faults": {
+        "gyro_bias": {
+          "macro_f1": null,
+          "fall_predictions_on_nonthreat_windows": 0,
+          "nonfall_windows": 138,
+          "per_class": {
+            "ordinary": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 138.0
+            },
+            "fall_observed": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              138,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "missed_fall_renders": 0,
+          "fall_delay_s": {},
+          "mean_confidence": 0.6663390517499542,
+          "median_processing_ms": 1.8017285408965056,
+          "independent_authored_source_ids": 1,
+          "errors": [],
+          "unclear_windows": 0,
+          "window_count": 138,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 0,
+            "person_on_floor_cause_unknown": 0
+          }
+        },
+        "gyro_delay": {
+          "macro_f1": null,
+          "fall_predictions_on_nonthreat_windows": 0,
+          "nonfall_windows": 138,
+          "per_class": {
+            "ordinary": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 138.0
+            },
+            "fall_observed": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "person_on_floor_cause_unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              138,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "missed_fall_renders": 0,
+          "fall_delay_s": {},
+          "mean_confidence": 0.6681871786265617,
+          "median_processing_ms": 1.805585971021134,
+          "independent_authored_source_ids": 1,
+          "errors": [],
+          "unclear_windows": 0,
+          "window_count": 138,
+          "unclear_by_expected": {
+            "ordinary": 0,
+            "fall_observed": 0,
+            "person_on_floor_cause_unknown": 0
+          }
+        }
+      }
+    },
+    "rgb_latched_event": {
+      "out_of_source": {
+        "macro_f1": 0.9232927029977915,
+        "fall_predictions_on_nonthreat_windows": 0,
+        "nonfall_windows": 1080,
+        "per_class": {
+          "ordinary": {
+            "precision": 0.9136760426770126,
+            "recall": 1.0,
+            "f1-score": 0.9548910288900152,
+            "support": 942.0
+          },
+          "fall_observed": {
+            "precision": 1.0,
+            "recall": 0.72,
+            "f1-score": 0.8372093023255814,
+            "support": 300.0
+          },
+          "person_on_floor_cause_unknown": {
+            "precision": 1.0,
+            "recall": 0.9565217391304348,
+            "f1-score": 0.9777777777777777,
+            "support": 138.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            942,
+            0,
+            0
+          ],
+          [
+            84,
+            216,
+            0
+          ],
+          [
+            5,
+            0,
+            132
+          ]
+        ],
+        "missed_fall_renders": 0,
+        "fall_delay_s": {
+          "sideways_fall-stand": 0.55,
+          "sideways_fall-walk": 0.55,
+          "sideways_fall-turn": 0.6100000000000001,
+          "reach_fall-stand": 0.71,
+          "reach_fall-walk": 0.5900000000000003,
+          "reach_fall-turn": 0.5900000000000003,
+          "walker_fall-stand": 0.5900000000000003,
+          "walker_fall-walk": 0.5900000000000003,
+          "walker_fall-turn": 0.5900000000000003
+        },
+        "median_processing_ms": 1.788293942809105,
+        "independent_authored_source_ids": 10,
+        "errors": [
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.46,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.8905550241470337,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.52,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.0458493381738663,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.58,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.095436677336693,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.6400000000000001,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.0833294838666916,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.7,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.2139940410852432,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.76,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9394848495721817,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.82,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.9606798887252808,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.8800000000000001,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.1962355822324753,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-stand",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "stand",
+            "time_s": 1.94,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 2.2867415100336075,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-walk",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "walk",
+            "time_s": 1.46,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.7858576029539108,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-walk",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "walk",
+            "time_s": 1.52,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.7581135034561157,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          },
+          {
+            "episode": "sideways_fall-walk",
+            "source_id": "authored-armchair-sideways_fall",
+            "condition": "walk",
+            "time_s": 1.58,
+            "expected": "fall_observed",
+            "onset_s": 1.45,
+            "processing_ms": 1.8243193626403809,
+            "prediction": "ordinary",
+            "confidence": null,
+            "development_gate": 0.10852213691178741
+          }
+        ],
+        "unclear_windows": 1,
+        "window_count": 1380,
+        "unclear_by_expected": {
+          "ordinary": 0,
+          "fall_observed": 0,
+          "person_on_floor_cause_unknown": 1
+        }
+      },
+      "gate_by_excluded_source": {
+        "authored-armchair-controlled_return": 0.10852213691178741,
+        "authored-armchair-normal_rise": 0.10852213691178741,
+        "authored-armchair-sideways_fall": 0.10852213691178741,
+        "authored-floor-already_on_floor": 0.10852213691178741,
+        "authored-floor-intentional_lie": 0.10600000000000001,
+        "authored-table-reach_fall": 0.10852213691178741,
+        "authored-table-reach_recover": 0.10852213691178741,
+        "authored-walker-walker_fall": 0.10852213691178741,
+        "authored-walker-walker_recovery": 0.10852213691178741,
+        "authored-walker-walker_turn": 0.10852213691178741
+      },
+      "combined_challenge": {
+        "macro_f1": null,
+        "fall_predictions_on_nonthreat_windows": 0,
+        "nonfall_windows": 138,
+        "per_class": {
+          "ordinary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 138.0
+          },
+          "fall_observed": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "person_on_floor_cause_unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            138,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "missed_fall_renders": 0,
+        "fall_delay_s": {},
+        "median_processing_ms": 1.78506039083004,
+        "independent_authored_source_ids": 1,
+        "errors": [],
+        "unclear_windows": 0,
+        "window_count": 138,
+        "unclear_by_expected": {
+          "ordinary": 0,
+          "fall_observed": 0,
+          "person_on_floor_cause_unknown": 0
+        }
+      }
+    }
+  }
+}

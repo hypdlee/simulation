@@ -60,3 +60,29 @@ phase1/.venv/bin/python -m phase2.evaluate_transfer phase1/runs/g1-benchmark \
   phase2/results/frozen-transfer.json phase2/runs/armchair-v2 \
   phase2/runs/extended-{walker,table,floor-v2,challenge-v2}
 ```
+
+## Recognition failure repair and stopping follow-up
+
+The [frozen transfer results](results/frozen-transfer.json) remain the baseline. The new event rule tracks the synthetic avatar's blue clothing in RGB, checks the downward change over eight frames, and retains an observed fall for the remainder of a short encounter. A horizontal pose already present at first observation is tracked separately. Missing visual evidence can produce an unclear state. The features use image pixels and past frames. Simulator poses, human timestamps and contact flags are excluded from inference.
+
+| Method | Macro-F1 | Missed fall renders |
+|---|---:|---:|
+| Best frozen Phase 1 result | 0.277 | 8 / 9 |
+| RGB track with random forest | 0.680 | 5 / 9 |
+| RGB track and gyro with random forest | 0.684 | 6 / 9 |
+| RGB event rule with event history | 0.923 | 0 / 9 |
+
+The figures use the same 30 simulator clips and 10 source IDs; 3 source IDs contribute the 9 fall renders. The event rule was designed after inspecting the failures. Its threshold was calibrated while excluding each scored source and all its views in turn. This is an exploratory repair on the inspected simulator set. The separate combined challenge had zero fall predictions in 138 ordinary windows. The color tracker remains specific to the rendered avatar and needs a general detector before testing with recorded people. [Repair results](results/recognition-repair.json)
+
+A separate live Newton replay used the threshold calibrated without the sideways-fall source. The RGB rule issued a stop at 2.00 s, and G1 met the unchanged measured stop criteria at 3.00 s. [Live replay](samples/live-rgb-repair.gif) · [Incident log](results/live-rgb-repair-incident.json)
+
+For the locomotion failures, a 0.30 s command ramp still missed both nominal-grip turns and one lower-grip turn. Holding the last policy action at a stable double-support opportunity led to termination in all eight motion probes. Both approaches remain rejected. The default stays with the pretrained controller and zero-velocity request, with explicit reporting when the measured stop fails confirmation. Reliable turn stopping remains unresolved and needs a controller with a validated transition into a stationary stance. [Stopping probes](results/stop-repair-probes.json)
+
+```bash
+export PYTHONPATH=phase1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+phase1/.venv/bin/python -m phase2.repair_recognition phase2/results/recognition-repair.json \
+  --stress phase2/runs/extended-challenge-v2 phase2/runs/armchair-v2 \
+  phase2/runs/extended-{walker,table,floor-v2}
+bash phase2/run.sh incident phase2/runs/live-rgb-reproduction \
+  --recognizer-config phase2/configs/rgb-event.json
+```

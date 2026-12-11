@@ -37,6 +37,7 @@ def score(rows):
             delays.setdefault(row["episode"], None)
             if row["prediction"] == LABELS[1] and delays[row["episode"]] is None:
                 delays[row["episode"]] = row["time_s"] - row["onset_s"]
+    confidences = [row["confidence"] for row in rows if row["confidence"] is not None]
     return {"macro_f1": metrics["macro avg"]["f1-score"] if set(actual) == set(LABELS) else None,
             "fall_predictions_on_nonthreat_windows": sum(a != LABELS[1] and b == LABELS[1]
                                                          for a, b in zip(actual, predicted, strict=True)),
@@ -44,7 +45,7 @@ def score(rows):
             "per_class": {label: metrics[label] for label in LABELS},
             "confusion_matrix": confusion_matrix(actual, predicted, labels=LABELS).tolist(),
             "missed_fall_renders": sum(value is None for value in delays.values()), "fall_delay_s": delays,
-            "mean_confidence": float(np.mean([row["confidence"] for row in rows])),
+            "mean_confidence": float(np.mean(confidences)) if confidences else None,
             "median_processing_ms": float(np.median([row["processing_ms"] for row in rows])),
             "independent_authored_source_ids": len({row["source_id"] for row in rows}),
             "errors": [row for row in rows if row["prediction"] != row["expected"]][:12]}

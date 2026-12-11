@@ -1,0 +1,749 @@
+{
+  "ramp": {
+    "nominal": {
+      "grip": "nominal",
+      "foot_and_floor_shape_materials": [
+        {
+          "path": "/World/ground/terrain/Environment/Geometry",
+          "body_index": -1,
+          "flags": 1,
+          "mu": 1.0,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/ground/terrain/GroundPlane/CollisionPlane",
+          "body_index": -1,
+          "flags": 6,
+          "mu": 1.0,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/visuals/mesh_0",
+          "body_index": 6,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/visuals/mesh_0",
+          "body_index": 13,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/Cube",
+          "body_index": 6,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/Cube",
+          "body_index": 13,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        }
+      ],
+      "episodes": {
+        "stand": {
+          "events": [],
+          "stop_path_length_m": null,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.239130719075928,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.4936010539531708,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06766492049746137,
+          "median_total_normal_load_n": 315.0385437011719,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        },
+        "walk-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.4000000000000001
+            },
+            {
+              "event": "measured_stop",
+              "time_s": 2.22,
+              "planar_m_s": 0.06615583415401416,
+              "absolute_yaw_rad_s": 0.03130919486284256,
+              "tilt_rad": 0.06173487483164592
+            }
+          ],
+          "stop_path_length_m": 0.1220564817109051,
+          "stop_latency_s": 1.12,
+          "maximum_base_planar_speed_m_s": 0.2887483536832036,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.5073019862174988,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.036970369372825,
+          "median_total_normal_load_n": 308.9970932006836,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": false
+        },
+        "walk-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.6600000000000001
+            },
+            {
+              "event": "measured_stop",
+              "time_s": 2.5,
+              "planar_m_s": 0.08559702562636953,
+              "absolute_yaw_rad_s": 0.04729484021663666,
+              "tilt_rad": 0.06578149589169748
+            }
+          ],
+          "stop_path_length_m": 0.12148971994616682,
+          "stop_latency_s": 1.14,
+          "maximum_base_planar_speed_m_s": 0.2911078354700236,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.5072911381721497,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.043808148349817916,
+          "median_total_normal_load_n": 308.0568161010742,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": false
+        },
+        "turn-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.4000000000000001
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 3.6
+            }
+          ],
+          "stop_path_length_m": 0.14940776369450726,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.19838666433558952,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.479320764541626,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06908251541929367,
+          "median_total_normal_load_n": 310.5516815185547,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        },
+        "turn-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.6600000000000001
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 3.6
+            }
+          ],
+          "stop_path_length_m": 0.13567964601536164,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.19838801285076202,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.47931969165802,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.07094630583858069,
+          "median_total_normal_load_n": 312.8134460449219,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        }
+      }
+    },
+    "lower": {
+      "grip": "lower",
+      "foot_and_floor_shape_materials": [
+        {
+          "path": "/World/ground/terrain/Environment/Geometry",
+          "body_index": -1,
+          "flags": 1,
+          "mu": 1.0,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/ground/terrain/GroundPlane/CollisionPlane",
+          "body_index": -1,
+          "flags": 6,
+          "mu": 0.3499999940395355,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/visuals/mesh_0",
+          "body_index": 6,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/visuals/mesh_0",
+          "body_index": 13,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/Cube",
+          "body_index": 6,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/Cube",
+          "body_index": 13,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        }
+      ],
+      "episodes": {
+        "stand": {
+          "events": [],
+          "stop_path_length_m": null,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.24566651998466785,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.6234616041183472,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06718277198843974,
+          "median_total_normal_load_n": 310.7173156738281,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        },
+        "walk-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.4000000000000001
+            },
+            {
+              "event": "measured_stop",
+              "time_s": 2.22,
+              "planar_m_s": 0.06563874878768972,
+              "absolute_yaw_rad_s": 0.02864246815443039,
+              "tilt_rad": 0.06309051249737314
+            }
+          ],
+          "stop_path_length_m": 0.11987598105032528,
+          "stop_latency_s": 1.12,
+          "maximum_base_planar_speed_m_s": 0.3014459067314881,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.6907615065574646,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.039141258906567,
+          "median_total_normal_load_n": 311.98631286621094,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": false
+        },
+        "walk-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.6600000000000001
+            },
+            {
+              "event": "measured_stop",
+              "time_s": 2.2800000000000002,
+              "planar_m_s": 0.0789373738162372,
+              "absolute_yaw_rad_s": 0.04343460500240326,
+              "tilt_rad": 0.059199883930259475
+            }
+          ],
+          "stop_path_length_m": 0.10410857735300946,
+          "stop_latency_s": 0.9200000000000002,
+          "maximum_base_planar_speed_m_s": 0.30280492497338457,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.7023925185203552,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.03935838233217948,
+          "median_total_normal_load_n": 309.3671875,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": false
+        },
+        "turn-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.4000000000000001
+            },
+            {
+              "event": "measured_stop",
+              "time_s": 3.52,
+              "planar_m_s": 0.09098678935072746,
+              "absolute_yaw_rad_s": 0.09662040323019028,
+              "tilt_rad": 0.06312683048243926
+            }
+          ],
+          "stop_path_length_m": 0.1601985583853879,
+          "stop_latency_s": 2.42,
+          "maximum_base_planar_speed_m_s": 0.1985344280578208,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.47987303137779236,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06248162948949672,
+          "median_total_normal_load_n": 318.65660095214844,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        },
+        "turn-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.3
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.6600000000000001
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 3.6
+            }
+          ],
+          "stop_path_length_m": 0.1347391503509197,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.1985354932525513,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.47987547516822815,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.07575386608004919,
+          "median_total_normal_load_n": 310.9206848144531,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        }
+      }
+    }
+  },
+  "hold": {
+    "nominal": {
+      "grip": "nominal",
+      "foot_and_floor_shape_materials": [
+        {
+          "path": "/World/ground/terrain/Environment/Geometry",
+          "body_index": -1,
+          "flags": 1,
+          "mu": 1.0,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/ground/terrain/GroundPlane/CollisionPlane",
+          "body_index": -1,
+          "flags": 6,
+          "mu": 1.0,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/visuals/mesh_0",
+          "body_index": 6,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/visuals/mesh_0",
+          "body_index": 13,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/Cube",
+          "body_index": 6,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/Cube",
+          "body_index": 13,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        }
+      ],
+      "episodes": {
+        "stand": {
+          "events": [],
+          "stop_path_length_m": null,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.239129024777423,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.4936085045337677,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06325958856743658,
+          "median_total_normal_load_n": 313.2422924041748,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        },
+        "walk-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.1
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.78
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 3.16
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 3.16
+            }
+          ],
+          "stop_path_length_m": 1.228987517241399,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.411147589295108,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.7426866292953491,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.05261375606226336,
+          "median_total_normal_load_n": 302.8473205566406,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": true
+        },
+        "walk-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.36
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.84
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.94
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.94
+            }
+          ],
+          "stop_path_length_m": 1.6538787236882815,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.1578310775332366,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.5072976350784302,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.07947033390285041,
+          "median_total_normal_load_n": 292.60260009765625,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": true
+        },
+        "turn-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.1
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.44
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.7600000000000002
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.7600000000000002
+            }
+          ],
+          "stop_path_length_m": 1.4427263726663,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.2184240253712564,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.7299036979675293,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06352446139898692,
+          "median_total_normal_load_n": 302.70179748535156,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": true
+        },
+        "turn-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.36
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.44
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.8000000000000003
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.8000000000000003
+            }
+          ],
+          "stop_path_length_m": 1.5866058037260007,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.0146544446805716,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.5232603549957275,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.07447631324584772,
+          "median_total_normal_load_n": 302.8149871826172,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": true
+        }
+      }
+    },
+    "lower": {
+      "grip": "lower",
+      "foot_and_floor_shape_materials": [
+        {
+          "path": "/World/ground/terrain/Environment/Geometry",
+          "body_index": -1,
+          "flags": 1,
+          "mu": 1.0,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/ground/terrain/GroundPlane/CollisionPlane",
+          "body_index": -1,
+          "flags": 6,
+          "mu": 0.3499999940395355,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/visuals/mesh_0",
+          "body_index": 6,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/visuals/mesh_0",
+          "body_index": 13,
+          "flags": 1,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 2500.0,
+          "contact_damping": 100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/left_ankle_roll_link/Cube",
+          "body_index": 6,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        },
+        {
+          "path": "/World/envs/env_0/Robot/right_ankle_roll_link/Cube",
+          "body_index": 13,
+          "flags": 6,
+          "mu": 0.800000011920929,
+          "contact_stiffness": 160000.0,
+          "contact_damping": 1100.0
+        }
+      ],
+      "episodes": {
+        "stand": {
+          "events": [],
+          "stop_path_length_m": null,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 0.24566582121187053,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.6233981251716614,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06882341344559488,
+          "median_total_normal_load_n": 303.33518981933594,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": false
+        },
+        "walk-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.1
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.56
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.84
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.84
+            }
+          ],
+          "stop_path_length_m": 1.3876879137961744,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 1.9763850144396764,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.6303814649581909,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.07759185200621788,
+          "median_total_normal_load_n": 300.3674201965332,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": true
+        },
+        "walk-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.36
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.6
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.68
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.68
+            }
+          ],
+          "stop_path_length_m": 1.163098777346826,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.0604758731436457,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.6897492408752441,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.08180211664497103,
+          "median_total_normal_load_n": 292.01706314086914,
+          "maximum_joint_effort_limits_reached": 2,
+          "robot_termination": true
+        },
+        "turn-stop-1.1": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.1,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.1
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.2
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.52
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.52
+            }
+          ],
+          "stop_path_length_m": 1.4419800016691728,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.0424250892938116,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.6066043376922607,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.06992049510494293,
+          "median_total_normal_load_n": 301.0818634033203,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": true
+        },
+        "turn-stop-1.35": {
+          "events": [
+            {
+              "event": "commanded_stop_requested",
+              "time_s": 1.36,
+              "brake_ramp_s": 0.0
+            },
+            {
+              "event": "zero_velocity_command",
+              "time_s": 1.36
+            },
+            {
+              "event": "double_support_action_held",
+              "time_s": 1.44
+            },
+            {
+              "event": "simulator_termination",
+              "time_s": 2.72
+            },
+            {
+              "event": "stop_unconfirmed",
+              "time_s": 2.72
+            }
+          ],
+          "stop_path_length_m": 1.5789912330870943,
+          "stop_latency_s": null,
+          "maximum_base_planar_speed_m_s": 2.053742533054232,
+          "maximum_loaded_ankle_proxy_speed_m_s": 0.4960329234600067,
+          "mean_loaded_ankle_proxy_speed_m_s": 0.0737375520290235,
+          "median_total_normal_load_n": 299.9956855773926,
+          "maximum_joint_effort_limits_reached": 1,
+          "robot_termination": true
+        }
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ from common import atomic_json, atomic_npz
 from scripts.g1_motion import readings
 from phase2.armchair import FURNITURE, PARTS, TRAJECTORIES, pose, preflight
 from phase2.audit import runtime_audit
-from phase2.incident import Incident
+from phase2.incident import CameraIncident, Incident
 from phase2.scenarios import EXTENDED, points as extended_pose, preflight_extended, room as extended_room, world_walker
 
 TORSO = "{ENV_REGEX_NS}/Robot/torso_link"
@@ -109,7 +109,7 @@ def camera_frame(camera, robot, torso_index, offset):
             torch.cat((camera.data.pos_w.torch[0], camera.data.quat_w_world.torch[0])).cpu().tolist())
 
 
-def episode(env, policy, settings, name, command, human_name=None, request_at=None, incident=None):
+def episode(env, policy, settings, name, command, human_name=None, request_at=None, incident=None, brake_ramp_s=0., hold_stance=False):
     scene = env.unwrapped.scene
     robot, imu, camera = scene["robot"], scene["phase2_imu"], scene["phase2_camera"]
     contact = scene["contact_forces"]
@@ -126,6 +126,8 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
     dt = env.unwrapped.step_dt
     frames, stamps, poses, people, trace, events = [], [], [], [], [], []
     request_index, settled_index, dwell = None, None, 0
+    zero_command_index = None
+    held_action = None
     max_error = 0.
     walker_poses = []
     walker_names = []
@@ -135,8 +137,17 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
             elapsed = (index + 1) * dt
             if request_at is not None and index * dt + 1e-8 >= request_at and request_index is None:
                 request_index = index
-                command_term.command.zero_()
-                events.append({"event": "commanded_stop_requested", "time_s": index * dt})
+                events.append({"event": "commanded_stop_requested", "time_s": index * dt,
+                               "brake_ramp_s": brake_ramp_s})
+            if request_at is not None and request_index is not None:
+                remaining = max(0., 1. - (index - request_index) * dt / brake_ramp_s) if brake_ramp_s else 0.
+                if remaining <= 1e-8:
+                    command_term.command.zero_()
+                    if zero_command_index is None:
+                        zero_command_index = index
+                        events.append({"event": "zero_velocity_command", "time_s": index * dt})
+                else:
+                    command_term.command[0] = torch.as_tensor(command, dtype=torch.float32, device="cuda:0") * remaining
             if human_name:
                 if human_name in EXTENDED:
                     points = extended_pose(human_name, elapsed)
@@ -146,7 +157,8 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
                     points = pose(human_name, elapsed)
                     placement = {}
                 expected = set_human(assets, points)
-            obs, _, done, _ = env.step(policy(obs))
+            action = policy(obs) if held_action is None else held_action
+            obs, _, done, _ = env.step(action)
             row = readings(robot.data, imu.data)
             normal = contact.data.net_normal_forces_w.torch[0, sensor_feet, 2].cpu().numpy()
             foot_speed = robot.data.body_link_lin_vel_w.torch[0, feet, :2].norm(dim=1).cpu().numpy()
@@ -159,20 +171,28 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
                        foot_loaded_speed_m_s=np.where(normal > 20, foot_speed, 0.).tolist(),
                        applied_torque_report_nm=torque.tolist(), saturated_joints=int(saturation.sum()))
             trace.append(row)
+            if (hold_stance and zero_command_index is not None and index >= zero_command_index
+                    and held_action is None and not bool(done[0]) and normal.min() > 20.
+                    and row["position_w_m"][2] > .55
+                    and np.linalg.norm(row["orientation_w_xyzw"][:2]) < .14
+                    and np.linalg.norm(row["velocity_b_m_s"][:2]) < .12
+                    and abs(row["angular_velocity_b_rad_s"][2]) < .18):
+                held_action = action.clone()
+                events.append({"event": "double_support_action_held", "time_s": elapsed})
             if incident:
                 robot_centers = robot.data.body_link_pos_w.torch[0].cpu().numpy()
                 separation_proxy.append(float(np.linalg.norm(robot_centers[:, None, :] - expected[None, :, :], axis=2).min()))
                 speed = float(np.linalg.norm(row["velocity_b_m_s"][:2]))
                 imu_valid = np.isfinite([*row["imu_gyro_b_rad_s"], *row["imu_acceleration_b_m_s2"]]).all()
                 if request_index is None and incident.consider(elapsed, speed, imu_valid):
-                    request_index = index + 1
+                    request_index = zero_command_index = index + 1
                     command_term.command.zero_()
                     events.append({"event": "commanded_stop_requested", "time_s": elapsed})
                     incident.add("stop_requested", elapsed, state="confirmation_pending")
             if bool(done[0]):
                 events.append({"event": "simulator_termination", "time_s": elapsed})
                 break
-            if request_index is not None and index >= request_index and settled_index is None:
+            if zero_command_index is not None and index >= zero_command_index and settled_index is None:
                 linear = float(np.linalg.norm(row["velocity_b_m_s"][:2]))
                 yaw = abs(row["angular_velocity_b_rad_s"][2])
                 valid = np.isfinite([*row["imu_gyro_b_rad_s"], *row["imu_acceleration_b_m_s2"]]).all()
@@ -186,6 +206,11 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
             if index % settings["camera_step_stride"] == 0:
                 rgb, transform = camera_frame(camera, robot, torso_index, offset)
                 frames.append(rgb)
+                if isinstance(incident, CameraIncident) and request_index is None and incident.image(rgb, elapsed):
+                    request_index = zero_command_index = index + 1
+                    command_term.command.zero_()
+                    events.append({"event": "commanded_stop_requested", "time_s": elapsed})
+                    incident.add("stop_requested", elapsed, state="confirmation_pending")
                 poses.append(transform)
                 stamps.append(elapsed)
                 if human_name:
@@ -238,8 +263,15 @@ def main():
     parser.add_argument("--grip", choices=("nominal", "lower"), default="nominal")
     parser.add_argument("--motion", choices=TRAJECTORIES, help="Use one armchair source in a fresh environment")
     parser.add_argument("--fixed-reference", type=Path, help="Kinematically rerender measured robot traces")
+    parser.add_argument("--brake-ramp-s", type=float, default=0.)
+    parser.add_argument("--hold-stance", action="store_true", help="Probe a fixed target after stable double support")
     parser.add_argument("--room", choices=("walker", "table", "floor", "challenge"))
+    parser.add_argument("--recognizer-config", type=Path, help="Use a live RGB event rule in incident mode")
     args = parser.parse_args()
+    if args.recognizer_config and args.mode != "incident":
+        parser.error("--recognizer-config requires incident mode")
+    if args.brake_ramp_s < 0 or ((args.brake_ramp_s or args.hold_stance) and args.mode != "contact"):
+        parser.error("Brake-ramp and stance-hold controls are only available for contact probes")
     if (args.mode == "extended") != bool(args.room):
         parser.error("--room is required and only allowed for extended mode")
     if args.fixed_reference and args.mode != "armchair":
@@ -250,6 +282,10 @@ def main():
     for key, path in (("asset", args.asset_file), ("controller", args.checkpoint)):
         if hashlib.sha256(path.read_bytes()).hexdigest() != settings[f"{key}_sha256"]:
             raise ValueError(f"{key} SHA-256 does not match Phase 2 pin: {path}")
+    recognizer = json.loads(args.recognizer_config.read_text()) if args.recognizer_config else None
+    if recognizer and (recognizer.get("excluded_source") != "authored-armchair-sideways_fall"
+                       or not 0 < recognizer.get("gate", 0) < 1):
+        raise ValueError("Live replay requires a transition gate calibrated without the sideways-fall source")
     humans = args.mode != "contact"
     extension = [name for name, spec in EXTENDED.items() if spec["room"] == args.room]
     args.output.mkdir(parents=True, exist_ok=True)
@@ -258,9 +294,9 @@ def main():
     code_sha = hashlib.sha256()
     for path in code_paths:
         code_sha.update(path.read_bytes())
-    identity = {"mode": args.mode, "grip": args.grip, "motion": args.motion,
+    identity = {"mode": args.mode, "grip": args.grip, "motion": args.motion, "brake_ramp_s": args.brake_ramp_s, "hold_stance": args.hold_stance,
                 "fixed_reference": str(args.fixed_reference.resolve()) if args.fixed_reference else None, "room": args.room,
-                "settings": settings, "code_sha256": code_sha.hexdigest()}
+                "settings": settings, "code_sha256": code_sha.hexdigest(), "recognizer_config": recognizer}
     if identity_path.exists():
         if json.loads(identity_path.read_text()) != identity:
             raise ValueError("Run identity changed. Use a fresh output directory.")
@@ -299,7 +335,7 @@ def main():
         atomic_json(args.output / "audit.json", audit)
         if args.mode == "incident":
             specs = [(policy_name, settings["commands"]["walk"], "sideways_fall", None)
-                     for policy_name in ("conservative", "state_gated")]
+                     for policy_name in (("rgb_event",) if recognizer else ("conservative", "state_gated"))]
         elif humans:
             specs = [(f"{motion}-{condition}", command, motion, None)
                      for motion in (extension or ([args.motion] if args.motion else TRAJECTORIES))
@@ -313,7 +349,10 @@ def main():
             trace_path = args.output / f"{name}.json"
             capture_path = args.output / f"{name}.npz"
             if not (trace_path.is_file() and capture_path.is_file()):
-                incident = Incident(args.output / f"{name}-incident.json", name) if args.mode == "incident" else None
+                incident = None
+                if args.mode == "incident":
+                    path = args.output / f"{name}-incident.json"
+                    incident = CameraIncident(path, recognizer["gate"]) if recognizer else Incident(path, name)
                 if args.fixed_reference:
                     from phase2.fixed import render_fixed
                     condition = name.rsplit("-", 1)[1]
@@ -321,7 +360,7 @@ def main():
                                                     human, pose, PARTS, set_human)
                     summary["id"] = name
                 else:
-                    summary, capture = episode(env, policy, settings, name, command, human, stop, incident)
+                    summary, capture = episode(env, policy, settings, name, command, human, stop, incident, args.brake_ramp_s, args.hold_stance)
                 summary["floor_grip"] = args.grip
                 summary["onset_rest"] = (TRAJECTORIES | EXTENDED).get(human)
                 if human in EXTENDED:
