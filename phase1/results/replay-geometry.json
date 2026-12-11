@@ -1,0 +1,486 @@
+{
+  "mujoco": [
+    {
+      "clip_id": "walk-train",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0006382846892960536,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.6199192752042,
+        "side_wall": 2.59531649090885,
+        "chair_seat": 0.19835824168905553,
+        "chair_leg": 0.34717675416804333,
+        "chair_back": 0.13531649090884995,
+        "cabinet": 1.3315722475388472
+      }
+    },
+    {
+      "clip_id": "walk-validation",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.407528783295701,
+        "side_wall": 2.7035337181860806,
+        "chair_seat": 0.3007707215851879,
+        "chair_leg": 0.4566111712257728,
+        "chair_back": 0.2435337181860801,
+        "cabinet": 1.1398071391449214
+      }
+    },
+    {
+      "clip_id": "walk-test",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4153738567485443,
+        "side_wall": 2.508694260220576,
+        "chair_seat": 0.11562665037668805,
+        "chair_leg": 0.28631015588764575,
+        "chair_back": 0.048694260220575616,
+        "cabinet": 1.2643938979732563
+      }
+    },
+    {
+      "clip_id": "quick_sit-train",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4106221822586456,
+        "side_wall": 1.5293827098025758,
+        "chair_seat": -0.00034434031901041384,
+        "chair_leg": 0.10515301344262523,
+        "chair_back": 0.1399999999999998,
+        "cabinet": 2.594523902045546
+      },
+      "seated_support_gap_m": 0.0,
+      "planted_foot_drift_m": 0.0
+    },
+    {
+      "clip_id": "quick_sit-validation",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4049828269933893,
+        "side_wall": 1.5293844496079239,
+        "chair_seat": -0.00034434031901041384,
+        "chair_leg": 0.10515301344262523,
+        "chair_back": 0.1399999999999998,
+        "cabinet": 2.592660217716992
+      },
+      "seated_support_gap_m": 0.0,
+      "planted_foot_drift_m": 0.0
+    },
+    {
+      "clip_id": "quick_sit-test",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.417034392163492,
+        "side_wall": 1.5293953697105418,
+        "chair_seat": -0.00034434031901041384,
+        "chair_leg": 0.10515301344262523,
+        "chair_back": 0.1399999999999998,
+        "cabinet": 2.5966555749585187
+      },
+      "seated_support_gap_m": 0.0,
+      "planted_foot_drift_m": 0.0
+    },
+    {
+      "clip_id": "bend-train",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.5384836455851354,
+        "side_wall": 2.796874831117471,
+        "chair_seat": 0.8443664821647716,
+        "chair_leg": 0.9996396980919892,
+        "chair_back": 0.4712484447292057,
+        "cabinet": 1.3974076538751248
+      }
+    },
+    {
+      "clip_id": "bend-validation",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 3.1003630862197484e-05,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.548071497381494,
+        "side_wall": 2.790127945571363,
+        "chair_seat": 0.8486955583674521,
+        "chair_leg": 1.0039873369722274,
+        "chair_back": 0.4737334835083301,
+        "cabinet": 1.4035231645203148
+      }
+    },
+    {
+      "clip_id": "bend-test",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0008851981161992206,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.5705101001033577,
+        "side_wall": 2.7414587355499016,
+        "chair_seat": 0.8304530243583687,
+        "chair_leg": 0.9856610374993374,
+        "chair_back": 0.45074662653489184,
+        "cabinet": 1.4493945058721773
+      }
+    },
+    {
+      "clip_id": "fall-train",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.5932087367591063,
+        "side_wall": 2.730538884943874,
+        "chair_seat": 0.32777896919418187,
+        "chair_leg": 0.4441479172380788,
+        "chair_back": 0.28085913483273955,
+        "cabinet": 1.0058947998542247
+      }
+    },
+    {
+      "clip_id": "fall-validation",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.3736127258529716,
+        "side_wall": 2.824539404562025,
+        "chair_seat": 0.4209416238095762,
+        "chair_leg": 0.5347378545881061,
+        "chair_back": 0.37411953576822266,
+        "cabinet": 0.7227474019115188
+      }
+    },
+    {
+      "clip_id": "fall-test",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -1.3877787807814457e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.631509425897909,
+        "side_wall": 2.9429067282828147,
+        "chair_seat": 0.539275139081576,
+        "chair_leg": 0.6621949913022255,
+        "chair_back": 0.4922710754698525,
+        "cabinet": 0.9534443350465798
+      }
+    },
+    {
+      "clip_id": "lie_down-train",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.641128597407221,
+        "side_wall": 2.7693418450893255,
+        "chair_seat": 0.3663382651678844,
+        "chair_leg": 0.48985930785233056,
+        "chair_back": 0.31952313365329205,
+        "cabinet": 1.0321328843484876
+      }
+    },
+    {
+      "clip_id": "lie_down-validation",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.543962538643014,
+        "side_wall": 2.8904491504151575,
+        "chair_seat": 0.48711935617603064,
+        "chair_leg": 0.6007332958857614,
+        "chair_back": 0.44013799860645064,
+        "cabinet": 0.8891902696262839
+      }
+    },
+    {
+      "clip_id": "lie_down-test",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4324828285682605,
+        "side_wall": 2.727888198595249,
+        "chair_seat": 0.32443929083179884,
+        "chair_leg": 0.4378881985952484,
+        "chair_back": 0.2773913407950453,
+        "cabinet": 0.810531496509092
+      }
+    },
+    {
+      "clip_id": "on_floor-train",
+      "pose_samples": 548,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.6579534691395517,
+        "side_wall": 2.6377494285170346,
+        "chair_seat": 0.26421833943943385,
+        "chair_leg": 0.3680742494521988,
+        "chair_back": 0.2472034061827192,
+        "cabinet": 1.0799015244246517
+      }
+    },
+    {
+      "clip_id": "on_floor-validation",
+      "pose_samples": 548,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.462792959375493,
+        "side_wall": 2.9047637332566105,
+        "chair_seat": 0.515738701653044,
+        "chair_leg": 0.6147637332566105,
+        "chair_back": 0.48350672248007975,
+        "cabinet": 0.8081910188866137
+      }
+    },
+    {
+      "clip_id": "on_floor-test",
+      "pose_samples": 548,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.648419620869247,
+        "side_wall": 2.905103785202895,
+        "chair_seat": 0.5160672693153635,
+        "chair_leg": 0.6271794083040235,
+        "chair_back": 0.48382440038992325,
+        "cabinet": 0.9783729774449621
+      }
+    }
+  ],
+  "newton": [
+    {
+      "clip_id": "walk-train",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.622148937079904,
+        "side_wall": 2.604691037245477,
+        "chair_seat": 0.20584516632401179,
+        "chair_leg": 0.35350744437769543,
+        "chair_back": 0.14469103724547677,
+        "cabinet": 1.3336064308111761
+      }
+    },
+    {
+      "clip_id": "walk-validation",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4066500319945963,
+        "side_wall": 2.6999056866823237,
+        "chair_seat": 0.29761007999836536,
+        "chair_leg": 0.45404631298378667,
+        "chair_back": 0.23990568668232365,
+        "cabinet": 1.1390386384044446
+      }
+    },
+    {
+      "clip_id": "walk-test",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.410938200841028,
+        "side_wall": 2.488931516572497,
+        "chair_seat": 0.10270547860857072,
+        "chair_leg": 0.2748479725131211,
+        "chair_back": 0.028931516572496443,
+        "cabinet": 1.2606749459401914
+      }
+    },
+    {
+      "clip_id": "quick_sit-train",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4106221822586456,
+        "side_wall": 1.5293827098025758,
+        "chair_seat": -0.00034434031901041384,
+        "chair_leg": 0.10515301344262523,
+        "chair_back": 0.1399999999999998,
+        "cabinet": 2.594523902045546
+      },
+      "seated_support_gap_m": 0.0,
+      "planted_foot_drift_m": 0.0
+    },
+    {
+      "clip_id": "quick_sit-validation",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4049828269933893,
+        "side_wall": 1.5293844496079239,
+        "chair_seat": -0.00034434031901041384,
+        "chair_leg": 0.10515301344262523,
+        "chair_back": 0.1399999999999998,
+        "cabinet": 2.592660217716992
+      },
+      "seated_support_gap_m": 0.0,
+      "planted_foot_drift_m": 0.0
+    },
+    {
+      "clip_id": "quick_sit-test",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.417034392163492,
+        "side_wall": 1.5293953697105418,
+        "chair_seat": -0.00034434031901041384,
+        "chair_leg": 0.10515301344262523,
+        "chair_back": 0.1399999999999998,
+        "cabinet": 2.5966555749585187
+      },
+      "seated_support_gap_m": 0.0,
+      "planted_foot_drift_m": 0.0
+    },
+    {
+      "clip_id": "bend-train",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.5365066428988534,
+        "side_wall": 2.7920213656808888,
+        "chair_seat": 0.8494825165977749,
+        "chair_leg": 1.004596422130371,
+        "chair_back": 0.4747334936047275,
+        "cabinet": 1.3957143825636105
+      }
+    },
+    {
+      "clip_id": "bend-validation",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.5481816247942666,
+        "side_wall": 2.790398304127384,
+        "chair_seat": 0.8483846702563239,
+        "chair_leg": 1.0036861418244927,
+        "chair_back": 0.47351096167882223,
+        "cabinet": 1.4036169050106277
+      }
+    },
+    {
+      "clip_id": "bend-test",
+      "pose_samples": 549,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.573654395646083,
+        "side_wall": 2.7491778599825145,
+        "chair_seat": 0.8210015541291101,
+        "chair_leg": 0.9765723781643435,
+        "chair_back": 0.4431600449193178,
+        "cabinet": 1.4520228050771171
+      }
+    },
+    {
+      "clip_id": "fall-train",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.582756970978061,
+        "side_wall": 2.699926748322626,
+        "chair_seat": 0.29693119342719343,
+        "chair_leg": 0.41374879870629844,
+        "chair_back": 0.2499040144952273,
+        "cabinet": 0.9833695686063348
+      }
+    },
+    {
+      "clip_id": "fall-validation",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.383968519189115,
+        "side_wall": 2.854870447858302,
+        "chair_seat": 0.45154578490048447,
+        "chair_leg": 0.5650599148727858,
+        "chair_back": 0.4045838956287855,
+        "cabinet": 0.7409909125557188
+      }
+    },
+    {
+      "clip_id": "fall-test",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.6389209983152124,
+        "side_wall": 2.964614454246998,
+        "chair_seat": 0.5612091150564297,
+        "chair_leg": 0.6836470967255922,
+        "chair_back": 0.5140542144664775,
+        "cabinet": 0.9616863830112246
+      }
+    },
+    {
+      "clip_id": "lie_down-train",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.6312670834551803,
+        "side_wall": 2.7404584947812203,
+        "chair_seat": 0.3372332223388332,
+        "chair_leg": 0.4615124390874179,
+        "chair_back": 0.2903202572069635,
+        "cabinet": 1.0126622958985894
+      }
+    },
+    {
+      "clip_id": "lie_down-validation",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.5399264119019125,
+        "side_wall": 2.8786277543173493,
+        "chair_seat": 0.47520387983467904,
+        "chair_leg": 0.5889167404376702,
+        "chair_back": 0.428196156787217,
+        "cabinet": 0.882785180605083
+      }
+    },
+    {
+      "clip_id": "lie_down-test",
+      "pose_samples": 550,
+      "minimum_floor_clearance_m": -2.7755575615628914e-17,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.442886308258364,
+        "side_wall": 2.7583589102703394,
+        "chair_seat": 0.3551178691988066,
+        "chair_leg": 0.46835891027033905,
+        "chair_back": 0.3081774306628773,
+        "cabinet": 0.8318348152541917
+      }
+    },
+    {
+      "clip_id": "on_floor-train",
+      "pose_samples": 548,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.657077700751972,
+        "side_wall": 2.635184393852962,
+        "chair_seat": 0.26190834542709407,
+        "chair_leg": 0.3656200048245065,
+        "chair_back": 0.24514753256127841,
+        "cabinet": 1.0779848219005783
+      }
+    },
+    {
+      "clip_id": "on_floor-validation",
+      "pose_samples": 548,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.4581588240529917,
+        "side_wall": 2.891190832123385,
+        "chair_seat": 0.5026345049991042,
+        "chair_leg": 0.6011908321233848,
+        "chair_back": 0.47084773026657645,
+        "cabinet": 0.8006255051954074
+      }
+    },
+    {
+      "clip_id": "on_floor-test",
+      "pose_samples": 548,
+      "minimum_floor_clearance_m": 0.0,
+      "minimum_fixture_clearance_m": {
+        "back_wall": 2.6523300855426797,
+        "side_wall": 2.9165571301537336,
+        "chair_seat": 0.5271409047371245,
+        "chair_leg": 0.6384467426518589,
+        "chair_back": 0.4945384978685663,
+        "cabinet": 0.9834595467849918
+      }
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "newton_geometry_revision": "aa0d490146f69f22ac0d791b4080f00144369c5e7972cda7fc7936ebe1448b89",
+  "controller_sha256": "3436a12f1f5f6ab51ae2f0c4e386656833bc7df6f1eed10986fef50606fbadaf",
+  "newton_episodes": 54,
+  "mujoco_dataset": "6949b73155fe969f",
+  "mujoco_episodes": 54,
+  "minimum_newton_episode_mean_in_frame_joint_fraction": 0.9412698412698413,
+  "maximum_newton_replay_position_error_m": 1.1912161301808055e-07,
+  "sources": [
+    {
+      "source": "bend-test",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "bend-train",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "bend-validation",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "fall-test",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "fall-train",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "fall-validation",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "lie_down-test",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "lie_down-train",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "lie_down-validation",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "on_floor-test",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 0.9984126984126984,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "on_floor-train",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "on_floor-validation",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 0.9984126984126984,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "quick_sit-test",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 0.9412698412698413,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "quick_sit-train",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 0.9412698412698413,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "quick_sit-validation",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 0.946031746031746,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "walk-test",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "walk-train",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    },
+    {
+      "source": "walk-validation",
+      "conditions": {
+        "stand": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "walk": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        },
+        "turn": {
+          "frames": 42,
+          "mean_in_frame_joint_fraction": 1.0,
+          "median_sample_interval_s": 0.06000000000000005
+        }
+      },
+      "matched_world_joints_and_timestamps": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "delivery": "local file",
+  "test": true,
+  "events": [
+    {
+      "event": "stop_request",
+      "time_s": 2.0,
+      "activity": "fall",
+      "confidence": 0.5252826809883118,
+      "fall_probability": 0.5252826809883118,
+      "entropy_nats": 1.2988505363464355
+    },
+    {
+      "event": "test_alert_delivered",
+      "time_s": 2.0,
+      "delivery": "local file",
+      "stop_state": "stop_requested",
+      "activity": "fall",
+      "confidence": 0.5252826809883118,
+      "fall_probability": 0.5252826809883118,
+      "entropy_nats": 1.2988505363464355
+    },
+    {
+      "event": "measured_stop",
+      "time_s": 2.3333333333333335,
+      "linear_speed_m_s": 0.01321167005004206,
+      "yaw_speed_rad_s": 0.005522182635887872
+    },
+    {
+      "event": "test_alert_updated",
+      "time_s": 2.3333333333333335,
+      "delivery": "local file",
+      "stop_state": "stop_confirmed"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "software": {
+    "isaaclab": "3.0.0",
+    "newton": "1.6.1",
+    "mujoco-warp": "3.12.0",
+    "warp-lang": "1.17.0",
+    "torch": "2.11.0+cu130",
+    "python": "3.12.16"
+  },
+  "hardware": "NVIDIA H100 80GB HBM3",
+  "cartpole": {
+    "environments": 16,
+    "initial_iterations": 5,
+    "checkpoint_iteration": 4,
+    "resumed_saved_iteration": 5,
+    "resume_optimizer_state": true
+  },
+  "cameras": {
+    "rgb": {
+      "task": "Isaac-Cartpole-Camera-Direct",
+      "overrides": [
+        "physics=newton_mjwarp",
+        "renderer=newton_renderer",
+        "presets=rgb"
+      ],
+      "output_key": "rgb",
+      "shape": [
+        6,
+        96,
+        96,
+        3
+      ],
+      "dtype": "uint8",
+      "time_s": [
+        0.016666666666666666,
+        0.08333333333333333,
+        0.15,
+        0.21666666666666667,
+        0.2833333333333333,
+        0.35
+      ],
+      "finite_fraction": 1.0,
+      "min": 20.0,
+      "max": 238.0,
+      "elapsed_s": 62.24016743525863,
+      "sampled_workspace_gpu_peak_mib": 1583
+    },
+    "depth": {
+      "task": "Isaac-Cartpole-Camera-Direct",
+      "overrides": [
+        "physics=newton_mjwarp",
+        "renderer=newton_renderer",
+        "presets=depth"
+      ],
+      "output_key": "depth",
+      "shape": [
+        6,
+        96,
+        96,
+        1
+      ],
+      "dtype": "float32",
+      "time_s": [
+        0.016666666666666666,
+        0.08333333333333333,
+        0.15,
+        0.21666666666666667,
+        0.2833333333333333,
+        0.35
+      ],
+      "positive_surface_fraction": 0.024848090277777776,
+      "depth_semantics": "meters along the camera forward axis; zero marks a ray miss",
+      "min": 4.899999618530273,
+      "max": 5.134520053863525,
+      "elapsed_s": 5.846432842314243,
+      "sampled_workspace_gpu_peak_mib": 695
+    }
+  },
+  "g1_passive_spawn": {
+    "task": "Isaac-Velocity-Flat-G1",
+    "asset": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd",
+    "command_ranges": {
+      "lin_vel_x": [
+        0.0,
+        1.0
+      ],
+      "lin_vel_y": [
+        -0.5,
+        0.5
+      ],
+      "ang_vel_z": [
+        -1.0,
+        1.0
+      ]
+    },
+    "joint_names": [
+      "left_hip_pitch_joint",
+      "left_hip_roll_joint",
+      "left_hip_yaw_joint",
+      "left_knee_joint",
+      "left_ankle_pitch_joint",
+      "left_ankle_roll_joint",
+      "right_hip_pitch_joint",
+      "right_hip_roll_joint",
+      "right_hip_yaw_joint",
+      "right_knee_joint",
+      "right_ankle_pitch_joint",
+      "right_ankle_roll_joint",
+      "torso_joint",
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_pitch_joint",
+      "left_elbow_roll_joint",
+      "left_five_joint",
+      "left_six_joint",
+      "left_three_joint",
+      "left_four_joint",
+      "left_zero_joint",
+      "left_one_joint",
+      "left_two_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_pitch_joint",
+      "right_elbow_roll_joint",
+      "right_five_joint",
+      "right_six_joint",
+      "right_three_joint",
+      "right_four_joint",
+      "right_zero_joint",
+      "right_one_joint",
+      "right_two_joint"
+    ],
+    "body_names": [
+      "pelvis",
+      "left_hip_pitch_link",
+      "left_hip_roll_link",
+      "left_hip_yaw_link",
+      "left_knee_link",
+      "left_ankle_pitch_link",
+      "left_ankle_roll_link",
+      "pelvis_contour_link",
+      "right_hip_pitch_link",
+      "right_hip_roll_link",
+      "right_hip_yaw_link",
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "right_ankle_roll_link",
+      "torso_link",
+      "head_link",
+      "imu_link",
+      "left_shoulder_pitch_link",
+      "left_shoulder_roll_link",
+      "left_shoulder_yaw_link",
+      "left_elbow_pitch_link",
+      "left_elbow_roll_link",
+      "left_palm_link",
+      "left_five_link",
+      "left_six_link",
+      "left_three_link",
+      "left_four_link",
+      "left_zero_link",
+      "left_one_link",
+      "left_two_link",
+      "logo_link",
+      "right_shoulder_pitch_link",
+      "right_shoulder_roll_link",
+      "right_shoulder_yaw_link",
+      "right_elbow_pitch_link",
+      "right_elbow_roll_link",
+      "right_palm_link",
+      "right_five_link",
+      "right_six_link",
+      "right_three_link",
+      "right_four_link",
+      "right_zero_link",
+      "right_one_link",
+      "right_two_link"
+    ]
+  }
+}

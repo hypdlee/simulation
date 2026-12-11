@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "seed": 231,
+  "width": 320,
+  "height": 240,
+  "fps": 15,
+  "frames": 42,
+  "fovy": 55,
+  "window": 8,
+  "history_stride": 2,
+  "training_stride": 3,
+  "thumbnail": [20, 15],
+  "conditions": ["stand", "walk", "turn"],
+  "activities": ["walk", "quick_sit", "bend", "fall", "lie_down", "on_floor"]
+}
