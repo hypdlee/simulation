@@ -86,3 +86,19 @@ phase1/.venv/bin/python -m phase2.repair_recognition phase2/results/recognition-
 bash phase2/run.sh incident phase2/runs/live-rgb-reproduction \
   --recognizer-config phase2/configs/rgb-event.json
 ```
+
+## Watch the live Isaac Lab scene
+
+The Phase 2 incident runner can serve an interactive third-person view through Isaac Lab's Newton Warp Viser visualizer. The robot-mounted camera still supplies the RGB used by the fall rule. See the [Isaac Lab visualization documentation](https://isaac-sim.github.io/IsaacLab/v3.0.0/source/concepts/visualization.html).
+
+In remote VS Code, use the **Ports** panel to forward remote port `8765`. Run the following from the remote repo. The optional Viser package was tested at version 1.0.30.
+
+```bash
+cd ~/simulations
+uv pip install --python phase1/.venv-newton/bin/python viser==1.0.30
+tmux new-session -A -s g1-phase2
+bash phase2/run.sh incident "phase2/runs/viewer-$(date +%s)" \
+  --recognizer-config phase2/configs/rgb-event.json --viewer-port 8765
+```
+
+Open the forwarded address when the terminal prints **Viser preview ready**. It is normally `http://localhost:8765`. The scene waits 15 seconds before starting, plays at up to real time, and holds the final scene for 45 seconds. Drag to orbit and scroll to zoom. The server binds to remote loopback and uses no public share URL. See [VS Code port forwarding](https://code.visualstudio.com/docs/remote/ssh#_forwarding-a-port-creating-ssh-tunnel) or watch the [recorded G1 camera replay](samples/live-rgb-repair.gif).

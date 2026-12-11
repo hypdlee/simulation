@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import time
 
 import gymnasium as gym
 import numpy as np
@@ -109,7 +110,7 @@ def camera_frame(camera, robot, torso_index, offset):
             torch.cat((camera.data.pos_w.torch[0], camera.data.quat_w_world.torch[0])).cpu().tolist())
 
 
-def episode(env, policy, settings, name, command, human_name=None, request_at=None, incident=None, brake_ramp_s=0., hold_stance=False):
+def episode(env, policy, settings, name, command, human_name=None, request_at=None, incident=None, brake_ramp_s=0., hold_stance=False, live_view=False):
     scene = env.unwrapped.scene
     robot, imu, camera = scene["robot"], scene["phase2_imu"], scene["phase2_camera"]
     contact = scene["contact_forces"]
@@ -124,6 +125,13 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
     env.seed(settings["seed"])
     obs, _ = env.reset()
     dt = env.unwrapped.step_dt
+    if live_view:
+        if human_name:
+            set_human(assets, pose(human_name, 0.))
+            env.unwrapped.sim.forward()
+        print("Viser preview ready. Simulation starts in 15 wall-clock seconds.", flush=True)
+        viewer_wait(env, 15.)
+    wall_start = time.monotonic()
     frames, stamps, poses, people, trace, events = [], [], [], [], [], []
     request_index, settled_index, dwell = None, None, 0
     zero_command_index = None
@@ -225,6 +233,8 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
                         if np.max(np.abs(rendered_proxy - expected_proxy)) > .001:
                             raise RuntimeError("Walker root placement drifted against the scripted hand contacts")
                         walker_poses.append([[*placement[key][0], placement[key][2]] for key in walker_names])
+            if live_view:
+                time.sleep(max(0., wall_start + elapsed - time.monotonic()))
     if max_error > .001:
         raise RuntimeError(f"{name}: kinematic placement error {max_error:.4f} m")
     if incident:
@@ -254,6 +264,13 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
     return summary, capture
 
 
+def viewer_wait(env, seconds):
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        env.unwrapped.sim.render()
+        time.sleep(.10)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("contact", "armchair", "incident", "extended"))
@@ -267,7 +284,10 @@ def main():
     parser.add_argument("--hold-stance", action="store_true", help="Probe a fixed target after stable double support")
     parser.add_argument("--room", choices=("walker", "table", "floor", "challenge"))
     parser.add_argument("--recognizer-config", type=Path, help="Use a live RGB event rule in incident mode")
+    parser.add_argument("--viewer-port", type=int, help="Serve this incident in Isaac Lab Viser on remote loopback")
     args = parser.parse_args()
+    if args.viewer_port is not None and (args.mode != "incident" or not 1024 <= args.viewer_port <= 65535):
+        parser.error("--viewer-port requires incident mode and an unprivileged TCP port")
     if args.recognizer_config and args.mode != "incident":
         parser.error("--recognizer-config requires incident mode")
     if args.brake_ramp_s < 0 or ((args.brake_ramp_s or args.hold_stance) and args.mode != "contact"):
@@ -296,7 +316,7 @@ def main():
         code_sha.update(path.read_bytes())
     identity = {"mode": args.mode, "grip": args.grip, "motion": args.motion, "brake_ramp_s": args.brake_ramp_s, "hold_stance": args.hold_stance,
                 "fixed_reference": str(args.fixed_reference.resolve()) if args.fixed_reference else None, "room": args.room,
-                "settings": settings, "code_sha256": code_sha.hexdigest(), "recognizer_config": recognizer}
+                "settings": settings, "code_sha256": code_sha.hexdigest(), "recognizer_config": recognizer, "viewer_port": args.viewer_port}
     if identity_path.exists():
         if json.loads(identity_path.read_text()) != identity:
             raise ValueError("Run identity changed. Use a fresh output directory.")
@@ -313,6 +333,13 @@ def main():
         raise ValueError("Installed task points at a different G1 asset")
     cfg.scene.robot.spawn.usd_path = str(args.asset_file.resolve())
     setup(cfg, settings, humans, extension[0] if extension else None)
+    if args.viewer_port is not None:
+        from isaaclab_visualizers.viser import ViserVisualizerCfg
+
+        cfg.sim.visualizer_cfgs = [ViserVisualizerCfg(
+            port=args.viewer_port, bind_address="127.0.0.1", display_address="localhost",
+            share=False, open_browser=False, eye=(3.6, -4.2, 2.3), lookat=(1.8, 0., .65),
+        )]
     grip = settings["floor_grip"][args.grip]
     cfg.scene.terrain.physics_material.static_friction = grip
     cfg.scene.terrain.physics_material.dynamic_friction = grip
@@ -360,7 +387,7 @@ def main():
                                                     human, pose, PARTS, set_human)
                     summary["id"] = name
                 else:
-                    summary, capture = episode(env, policy, settings, name, command, human, stop, incident, args.brake_ramp_s, args.hold_stance)
+                    summary, capture = episode(env, policy, settings, name, command, human, stop, incident, args.brake_ramp_s, args.hold_stance, args.viewer_port is not None)
                 summary["floor_grip"] = args.grip
                 summary["onset_rest"] = (TRAJECTORIES | EXTENDED).get(human)
                 if human in EXTENDED:
@@ -372,6 +399,9 @@ def main():
                 print(f"{name}: {len(capture['rgb'])} frames, events {summary['events']}", flush=True)
             manifest.append({"id": name, "trace": trace_path.name, "capture": capture_path.name})
         atomic_json(args.output / "manifest.json", {"mode": args.mode, "grip": args.grip, "settings": settings, "episodes": manifest})
+        if args.viewer_port is not None:
+            print("Episode finished. Keeping the viewer open for 45 seconds.", flush=True)
+            viewer_wait(env, 45.)
     finally:
         env.close()
 
