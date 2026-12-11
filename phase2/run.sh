@@ -22,7 +22,7 @@ if [[ ! -f "$asset" ]]; then
   printf '%s  %s\n' "$expected" "$temp" | sha256sum --check --status
   mv -n "$temp" "$asset"
 fi
-mode=${1:?Pass contact, armchair, or incident}
+mode=${1:?Pass contact, armchair, incident, or extended}
 output=${2:?Pass a persistent run directory}
 shift 2
 mkdir -p "$output"

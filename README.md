@@ -18,3 +18,5 @@ The [measured G1 benchmark](phase1/results/g1-recognition-summary.json) uses the
 ## Phase 2 — care-home simulation
 
 See the [Phase 2 folder](phase2/README.md) for the G1 configuration audit, two-grip stopping probes, matched armchair recordings, sensor fault streams, and local incident replay.
+
+Phase 2 also includes [walker, reach, and floor-state scenarios](phase2/results/extended-review.json), a lower-grip partial-occlusion challenge, and a [frozen-model transfer check](phase2/results/frozen-transfer.json).

@@ -1,0 +1,394 @@
+{
+  "episodes": {
+    "walker_turn-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_turn",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.1052648538139973,
+      "label": {
+        "onset_s": 0.8,
+        "rest_s": 2.32,
+        "activity": "walker_turn",
+        "room": "walker"
+      }
+    },
+    "walker_turn-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_turn",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 2.7135462698399206,
+      "label": {
+        "onset_s": 0.8,
+        "rest_s": 2.32,
+        "activity": "walker_turn",
+        "room": "walker"
+      }
+    },
+    "walker_turn-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_turn",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 0.9988888888888889,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.101551651952043,
+      "label": {
+        "onset_s": 0.8,
+        "rest_s": 2.32,
+        "activity": "walker_turn",
+        "room": "walker"
+      }
+    },
+    "walker_recovery-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_recovery",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.111615958743024,
+      "label": {
+        "onset_s": 1.5,
+        "rest_s": 2.85,
+        "activity": "protective_step",
+        "room": "walker"
+      }
+    },
+    "walker_recovery-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_recovery",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 2.721797720474667,
+      "label": {
+        "onset_s": 1.5,
+        "rest_s": 2.85,
+        "activity": "protective_step",
+        "room": "walker"
+      }
+    },
+    "walker_recovery-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_recovery",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.109003895434378,
+      "label": {
+        "onset_s": 1.5,
+        "rest_s": 2.85,
+        "activity": "protective_step",
+        "room": "walker"
+      }
+    },
+    "walker_fall-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_fall",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.31551073215392,
+      "label": {
+        "onset_s": 1.65,
+        "rest_s": 2.65,
+        "activity": "fall_observed",
+        "room": "walker"
+      }
+    },
+    "walker_fall-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_fall",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 2.928317475844326,
+      "label": {
+        "onset_s": 1.65,
+        "rest_s": 2.65,
+        "activity": "fall_observed",
+        "room": "walker"
+      }
+    },
+    "walker_fall-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-walker-walker_fall",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 0.9444444444444444,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.319176026001403,
+      "label": {
+        "onset_s": 1.65,
+        "rest_s": 2.65,
+        "activity": "fall_observed",
+        "room": "walker"
+      }
+    },
+    "reach_recover-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-table-reach_recover",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.1690767698489717,
+      "label": {
+        "onset_s": 0.85,
+        "rest_s": 2.85,
+        "activity": "reach_and_recover",
+        "room": "table"
+      }
+    },
+    "reach_recover-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-table-reach_recover",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 2.7756358224237676,
+      "label": {
+        "onset_s": 0.85,
+        "rest_s": 2.85,
+        "activity": "reach_and_recover",
+        "room": "table"
+      }
+    },
+    "reach_recover-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-table-reach_recover",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.165162528771437,
+      "label": {
+        "onset_s": 0.85,
+        "rest_s": 2.85,
+        "activity": "reach_and_recover",
+        "room": "table"
+      }
+    },
+    "reach_fall-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-table-reach_fall",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.3247502214798934,
+      "label": {
+        "onset_s": 1.65,
+        "rest_s": 2.65,
+        "activity": "fall_observed",
+        "room": "table"
+      }
+    },
+    "reach_fall-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-table-reach_fall",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 2.9347763067330117,
+      "label": {
+        "onset_s": 1.65,
+        "rest_s": 2.65,
+        "activity": "fall_observed",
+        "room": "table"
+      }
+    },
+    "reach_fall-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-table-reach_fall",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 0.9088888888888889,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.326996432651662,
+      "label": {
+        "onset_s": 1.65,
+        "rest_s": 2.65,
+        "activity": "fall_observed",
+        "room": "table"
+      }
+    },
+    "already_on_floor-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-floor-already_on_floor",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.5695587202099266,
+      "label": {
+        "onset_s": null,
+        "rest_s": 0.0,
+        "activity": "person_on_floor_cause_unknown",
+        "room": "floor"
+      }
+    },
+    "already_on_floor-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-floor-already_on_floor",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.1820583891564564,
+      "label": {
+        "onset_s": null,
+        "rest_s": 0.0,
+        "activity": "person_on_floor_cause_unknown",
+        "room": "floor"
+      }
+    },
+    "already_on_floor-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-floor-already_on_floor",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 0.9055555555555556,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.5769525338996107,
+      "label": {
+        "onset_s": null,
+        "rest_s": 0.0,
+        "activity": "person_on_floor_cause_unknown",
+        "room": "floor"
+      }
+    },
+    "intentional_lie-stand": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-floor-intentional_lie",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.260901281365872,
+      "label": {
+        "onset_s": 0.85,
+        "rest_s": 3.17,
+        "activity": "intentional_lying_down",
+        "room": "floor"
+      }
+    },
+    "intentional_lie-walk": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-floor-intentional_lie",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 2.87127173121977,
+      "label": {
+        "onset_s": 0.85,
+        "rest_s": 3.17,
+        "activity": "intentional_lying_down",
+        "room": "floor"
+      }
+    },
+    "intentional_lie-turn": {
+      "split": "integration-only",
+      "grip": "nominal",
+      "source_id": "authored-floor-intentional_lie",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 0.9244444444444444,
+      "oracle_static_occlusion_fraction": 0.0,
+      "mean_camera_to_pelvis_m": 3.26210567574249,
+      "label": {
+        "onset_s": 0.85,
+        "rest_s": 3.17,
+        "activity": "intentional_lying_down",
+        "room": "floor"
+      }
+    },
+    "walker_recovery_challenge-stand": {
+      "split": "held-out-integration",
+      "grip": "lower",
+      "source_id": "authored-challenge-walker_recovery_challenge",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.1811111111111111,
+      "mean_camera_to_pelvis_m": 3.1051308511525337,
+      "label": {
+        "onset_s": 1.68,
+        "rest_s": 3.15,
+        "activity": "protective_step",
+        "room": "challenge",
+        "split": "held-out-integration"
+      }
+    },
+    "walker_recovery_challenge-walk": {
+      "split": "held-out-integration",
+      "grip": "lower",
+      "source_id": "authored-challenge-walker_recovery_challenge",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 1.0,
+      "oracle_static_occlusion_fraction": 0.18888888888888888,
+      "mean_camera_to_pelvis_m": 2.7295036001862485,
+      "label": {
+        "onset_s": 1.68,
+        "rest_s": 3.15,
+        "activity": "protective_step",
+        "room": "challenge",
+        "split": "held-out-integration"
+      }
+    },
+    "walker_recovery_challenge-turn": {
+      "split": "held-out-integration",
+      "grip": "lower",
+      "source_id": "authored-challenge-walker_recovery_challenge",
+      "camera_rate_hz": 16.666666666666654,
+      "frames": 60,
+      "in_frame_joint_fraction": 0.9988888888888889,
+      "oracle_static_occlusion_fraction": 0.1388888888888889,
+      "mean_camera_to_pelvis_m": 3.1128568517687465,
+      "label": {
+        "onset_s": 1.68,
+        "rest_s": 3.15,
+        "activity": "protective_step",
+        "room": "challenge",
+        "split": "held-out-integration"
+      }
+    }
+  },
+  "independent_authored_source_ids": 8,
+  "floor_end_pose_matched": true,
+  "occlusion_note": "Static fixture intersections with projected joint rays. Ground-truth diagnostic only."
+}

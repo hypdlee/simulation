@@ -25,11 +25,12 @@ from scripts.g1_motion import readings
 from phase2.armchair import FURNITURE, PARTS, TRAJECTORIES, pose, preflight
 from phase2.audit import runtime_audit
 from phase2.incident import Incident
+from phase2.scenarios import EXTENDED, points as extended_pose, preflight_extended, room as extended_room, world_walker
 
 TORSO = "{ENV_REGEX_NS}/Robot/torso_link"
 
 
-def setup(cfg, settings, humans):
+def setup(cfg, settings, humans, extended_example=None):
     cfg.seed = settings["seed"]
     cfg.events.reset_base.params.update(pose_range={}, velocity_range={})
     cfg.observations.policy.enable_corruption = False
@@ -46,7 +47,8 @@ def setup(cfg, settings, humans):
     )
     if not humans:
         return
-    for name, (position, size, color) in FURNITURE.items():
+    fixtures = extended_room(extended_example) if extended_example else FURNITURE
+    for name, (position, size, color) in fixtures.items():
         setattr(cfg.scene, name, AssetBaseCfg(
             prim_path=f"{{ENV_REGEX_NS}}/{name}", init_state=AssetBaseCfg.InitialStateCfg(pos=position),
             spawn=sim.CuboidCfg(size=size, visual_material=sim.PreviewSurfaceCfg(diffuse_color=color)),
@@ -60,6 +62,25 @@ def setup(cfg, settings, humans):
                 collision_props=sim.CollisionPropertiesCfg(collision_enabled=False),
                 visual_material=sim.PreviewSurfaceCfg(diffuse_color=color)),
         ))
+
+    if extended_example:
+        for name, (position, size, _) in world_walker(extended_example, 0.).items():
+            setattr(cfg.scene, f"prop_{name}", RigidObjectCfg(
+                prim_path=f"{{ENV_REGEX_NS}}/Walker_{name}",
+                init_state=RigidObjectCfg.InitialStateCfg(pos=tuple(position)),
+                spawn=sim.CuboidCfg(size=size,
+                    rigid_props=sim.RigidBodyPropertiesCfg(kinematic_enabled=True),
+                    mass_props=sim.MassPropertiesCfg(mass=.2),
+                    collision_props=sim.CollisionPropertiesCfg(collision_enabled=False),
+                    visual_material=sim.PreviewSurfaceCfg(diffuse_color=(.22, .34, .36))),
+            ))
+
+
+def set_walker(scene, placement):
+    for key, (position, _, yaw) in placement.items():
+        rotation = [0., 0., np.sin(yaw / 2), np.cos(yaw / 2)]
+        target = torch.tensor([[*position, *rotation]], device="cuda:0", dtype=torch.float32)
+        scene[f"prop_{key}"].write_root_link_pose_to_sim_index(root_pose=target)
 
 
 def set_human(assets, points):
@@ -106,6 +127,8 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
     frames, stamps, poses, people, trace, events = [], [], [], [], [], []
     request_index, settled_index, dwell = None, None, 0
     max_error = 0.
+    walker_poses = []
+    walker_names = []
     separation_proxy = []
     with torch.inference_mode():
         for index in range(round(settings["episode_s"] / dt)):
@@ -115,7 +138,13 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
                 command_term.command.zero_()
                 events.append({"event": "commanded_stop_requested", "time_s": index * dt})
             if human_name:
-                points = pose(human_name, elapsed)
+                if human_name in EXTENDED:
+                    points = extended_pose(human_name, elapsed)
+                    placement = world_walker(human_name, elapsed)
+                    set_walker(scene, placement)
+                else:
+                    points = pose(human_name, elapsed)
+                    placement = {}
                 expected = set_human(assets, points)
             obs, _, done, _ = env.step(policy(obs))
             row = readings(robot.data, imu.data)
@@ -163,6 +192,14 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
                     observed = np.stack([item.data.root_pos_w.torch[0].cpu().numpy() for item in assets.values()])
                     max_error = max(max_error, float(np.max(np.abs(observed - expected))))
                     people.append(list(points.values()))
+                    if placement:
+                        walker_names = list(placement)
+                        rendered_proxy = np.stack([scene[f"prop_{key}"].data.root_pos_w.torch[0].cpu().numpy()
+                                                   for key in walker_names])
+                        expected_proxy = np.stack([placement[key][0] for key in walker_names])
+                        if np.max(np.abs(rendered_proxy - expected_proxy)) > .001:
+                            raise RuntimeError("Walker root placement drifted against the scripted hand contacts")
+                        walker_poses.append([[*placement[key][0], placement[key][2]] for key in walker_names])
     if max_error > .001:
         raise RuntimeError(f"{name}: kinematic placement error {max_error:.4f} m")
     if incident:
@@ -181,25 +218,30 @@ def episode(env, policy, settings, name, command, human_name=None, request_at=No
     if incident:
         incident.add("trial_metrics", trace[-1]["time_s"], stop_path_length_m=distance,
                      minimum_link_to_human_capsule_center_proxy_m=min(separation_proxy))
-    summary = {"id": name, "motion": human_name, "human_source_id": f"authored-armchair-{human_name}" if human_name else None,
+    source_family = EXTENDED[human_name]["room"] if human_name in EXTENDED else "armchair"
+    summary = {"id": name, "motion": human_name, "human_source_id": f"authored-{source_family}-{human_name}" if human_name else None,
                "split": "integration-only", "command": command, "human_placement_error_m": max_error,
                "simulated_dt_s": dt, "events": events, "stop_path_length_m": distance,
                "intrinsics": camera.data.intrinsic_matrices.torch[0].cpu().tolist(), "trace": trace}
     capture = {"rgb": np.stack(frames), "time_s": stamps, "camera_pose_w_xyzw": poses,
-               "human_joints_w_m": people}
+               "human_joints_w_m": people, "walker_part_names": np.array(walker_names, dtype=str),
+               "walker_world_position_yaw": walker_poses}
     return summary, capture
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("contact", "armchair", "incident"))
+    parser.add_argument("mode", choices=("contact", "armchair", "incident", "extended"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--asset-file", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--grip", choices=("nominal", "lower"), default="nominal")
     parser.add_argument("--motion", choices=TRAJECTORIES, help="Use one armchair source in a fresh environment")
     parser.add_argument("--fixed-reference", type=Path, help="Kinematically rerender measured robot traces")
+    parser.add_argument("--room", choices=("walker", "table", "floor", "challenge"))
     args = parser.parse_args()
+    if (args.mode == "extended") != bool(args.room):
+        parser.error("--room is required and only allowed for extended mode")
     if args.fixed_reference and args.mode != "armchair":
         parser.error("--fixed-reference requires armchair mode")
     if args.motion and args.mode != "armchair":
@@ -209,6 +251,7 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != settings[f"{key}_sha256"]:
             raise ValueError(f"{key} SHA-256 does not match Phase 2 pin: {path}")
     humans = args.mode != "contact"
+    extension = [name for name, spec in EXTENDED.items() if spec["room"] == args.room]
     args.output.mkdir(parents=True, exist_ok=True)
     identity_path = args.output / "identity.json"
     code_paths = sorted(Path(__file__).parent.glob("*.py"))
@@ -216,7 +259,7 @@ def main():
     for path in code_paths:
         code_sha.update(path.read_bytes())
     identity = {"mode": args.mode, "grip": args.grip, "motion": args.motion,
-                "fixed_reference": str(args.fixed_reference.resolve()) if args.fixed_reference else None,
+                "fixed_reference": str(args.fixed_reference.resolve()) if args.fixed_reference else None, "room": args.room,
                 "settings": settings, "code_sha256": code_sha.hexdigest()}
     if identity_path.exists():
         if json.loads(identity_path.read_text()) != identity:
@@ -226,13 +269,14 @@ def main():
     else:
         atomic_json(identity_path, identity)
     if humans:
-        checks = {motion: preflight(motion, settings["episode_s"]) for motion in TRAJECTORIES}
+        check = preflight_extended if extension else preflight
+        checks = {motion: check(motion, settings["episode_s"]) for motion in (extension or TRAJECTORIES)}
         atomic_json(args.output / "geometry.json", checks)
     cfg = parse_env_cfg(settings["task"], device="cuda:0", num_envs=1, overrides=("physics=newton_mjwarp",))
     if cfg.scene.robot.spawn.usd_path != settings["asset_url"]:
         raise ValueError("Installed task points at a different G1 asset")
     cfg.scene.robot.spawn.usd_path = str(args.asset_file.resolve())
-    setup(cfg, settings, humans)
+    setup(cfg, settings, humans, extension[0] if extension else None)
     grip = settings["floor_grip"][args.grip]
     cfg.scene.terrain.physics_material.static_friction = grip
     cfg.scene.terrain.physics_material.dynamic_friction = grip
@@ -258,7 +302,7 @@ def main():
                      for policy_name in ("conservative", "state_gated")]
         elif humans:
             specs = [(f"{motion}-{condition}", command, motion, None)
-                     for motion in ([args.motion] if args.motion else TRAJECTORIES)
+                     for motion in (extension or ([args.motion] if args.motion else TRAJECTORIES))
                      for condition, command in settings["commands"].items()]
         else:
             specs = [("stand", settings["commands"]["stand"], None, None)] + [
@@ -279,7 +323,11 @@ def main():
                 else:
                     summary, capture = episode(env, policy, settings, name, command, human, stop, incident)
                 summary["floor_grip"] = args.grip
-                summary["onset_rest"] = TRAJECTORIES.get(human)
+                summary["onset_rest"] = (TRAJECTORIES | EXTENDED).get(human)
+                if human in EXTENDED:
+                    summary["split"] = EXTENDED[human].get("split", "integration-only")
+                    summary["source_type"] = "original synthetic authored kinematic motion"
+                    summary["external_source_license"] = None
                 atomic_npz(capture_path, **capture)
                 atomic_json(trace_path, summary)
                 print(f"{name}: {len(capture['rgb'])} frames, events {summary['events']}", flush=True)
