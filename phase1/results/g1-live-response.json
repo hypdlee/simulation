@@ -1,0 +1,103 @@
+{
+  "fall-validation": {
+    "test": true,
+    "delivery": "local JSON file",
+    "dataset_id": "g1-1d931c8fcff6",
+    "fall_probability_threshold": 0.85,
+    "trigger_frames": 2,
+    "maximum_planar_speed_m_s": 0.1,
+    "maximum_angular_speed_rad_s": 0.18,
+    "stop_dwell_samples": 10,
+    "events": [
+      {
+        "event": "stop_request",
+        "time_s": 2.06,
+        "activity": "fall",
+        "confidence": 0.8750177621841431,
+        "fall_probability": 0.8750177621841431,
+        "stop_state": "stop_requested"
+      },
+      {
+        "event": "test_alert_delivered",
+        "time_s": 2.06,
+        "activity": "fall",
+        "confidence": 0.8750177621841431,
+        "fall_probability": 0.8750177621841431,
+        "stop_state": "stop_requested"
+      },
+      {
+        "event": "measured_stop",
+        "time_s": 3.22,
+        "planar_speed_m_s": 0.031091208600519525,
+        "angular_speed_rad_s": 0.14356864492232452,
+        "stop_state": "stop_confirmed"
+      },
+      {
+        "event": "test_alert_updated",
+        "time_s": 3.22,
+        "planar_speed_m_s": 0.031091208600519525,
+        "angular_speed_rad_s": 0.14356864492232452,
+        "stop_state": "stop_confirmed"
+      }
+    ],
+    "final_state": "stop_confirmed",
+    "maximum_fall_probability": 0.9372231960296631
+  },
+  "fall-test": {
+    "test": true,
+    "delivery": "local JSON file",
+    "dataset_id": "g1-1d931c8fcff6",
+    "fall_probability_threshold": 0.85,
+    "trigger_frames": 2,
+    "maximum_planar_speed_m_s": 0.1,
+    "maximum_angular_speed_rad_s": 0.18,
+    "stop_dwell_samples": 10,
+    "events": [
+      {
+        "event": "stop_request",
+        "time_s": 1.82,
+        "activity": "fall",
+        "confidence": 0.8721740245819092,
+        "fall_probability": 0.8721740245819092,
+        "stop_state": "stop_requested"
+      },
+      {
+        "event": "test_alert_delivered",
+        "time_s": 1.82,
+        "activity": "fall",
+        "confidence": 0.8721740245819092,
+        "fall_probability": 0.8721740245819092,
+        "stop_state": "stop_requested"
+      },
+      {
+        "event": "measured_stop",
+        "time_s": 2.94,
+        "planar_speed_m_s": 0.02858002372067872,
+        "angular_speed_rad_s": 0.12482994122593925,
+        "stop_state": "stop_confirmed"
+      },
+      {
+        "event": "test_alert_updated",
+        "time_s": 2.94,
+        "planar_speed_m_s": 0.02858002372067872,
+        "angular_speed_rad_s": 0.12482994122593925,
+        "stop_state": "stop_confirmed"
+      }
+    ],
+    "final_state": "stop_confirmed",
+    "maximum_fall_probability": 0.9541598558425903
+  },
+  "on_floor-validation": {
+    "test": true,
+    "delivery": "local JSON file",
+    "dataset_id": "g1-1d931c8fcff6",
+    "fall_probability_threshold": 0.85,
+    "trigger_frames": 2,
+    "maximum_planar_speed_m_s": 0.1,
+    "maximum_angular_speed_rad_s": 0.18,
+    "stop_dwell_samples": 10,
+    "events": [],
+    "final_state": "monitoring",
+    "maximum_fall_probability": 0.8814966082572937
+  }
+}

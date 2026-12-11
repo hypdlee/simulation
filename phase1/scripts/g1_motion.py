@@ -51,7 +51,13 @@ def main():
     selector = parser.add_mutually_exclusive_group()
     selector.add_argument("--clip", help="Procedural source ID from pilot.json, such as bend-validation")
     selector.add_argument("--all-clips", action="store_true")
+    parser.add_argument("--response-model", type=Path, help="Run live fall inference and stop the walking G1")
+    parser.add_argument("--threshold", type=float, default=.5)
     args = parser.parse_args()
+    if args.response_model and (args.clip is None or not 0 < args.threshold < 1):
+        parser.error("Response requires --clip and a probability threshold between 0 and 1")
+    if args.response_model:
+        from scripts.g1_stop import G1Stop
     clips = {clip["id"]: clip for clip in source_clips(read_config())}
     if args.clip is not None and args.clip not in clips:
         parser.error(f"Unknown source ID: {args.clip}")
@@ -61,7 +67,7 @@ def main():
     has_human = selected[0] is not None
     if has_human:
         for clip in selected:
-            check_clip(clip, 2.5, fixed_stature=True)
+            check_clip(clip, 4.4 if args.response_model else 2.5, fixed_stature=True)
     geometry_revision = hashlib.sha256(
         Path("scene.py").read_bytes() + Path("collect.py").read_bytes()
         + Path("scripts/g1_room.py").read_bytes() + Path(__file__).read_bytes()
@@ -116,23 +122,28 @@ def main():
             runs = {}
             paired = None
             max_pose_error = {}
+            conditions = {"walk": CONDITIONS["walk"]} if args.response_model else CONDITIONS
+            response = G1Stop(args.response_model, output, args.threshold) if args.response_model else None
             with torch.inference_mode():
-                for name, command in CONDITIONS.items():
+                for name, command in conditions.items():
                     for field, target in zip(("lin_vel_x", "lin_vel_y", "ang_vel_z"), command, strict=True):
                         setattr(command_term.cfg.ranges, field, (target, target))
                     env.seed(cfg.seed)
                     obs, _ = env.reset()
                     trace, frames, frame_times = [], [], []
                     camera_poses, human_joints, human_pose_errors = [], [], []
-                    for step in range(125):
+                    for step in range(220 if response else 125):
                         elapsed = (step + 1) * env.unwrapped.step_dt
                         if clip is not None:
                             joints, expected = replay(assets, clip, elapsed)
                         obs, _, done, _ = env.step(policy(obs))
                         if bool(done[0]):
                             raise RuntimeError(f"{name} G1 terminated at {elapsed:.2f} s")
-                        trace.append(dict(time_s=elapsed, command=command_term.command[0].cpu().tolist(),
-                                          reset=bool(done[0]), **readings(robot.data, imu.data)))
+                        sample = dict(time_s=elapsed, command=command_term.command[0].cpu().tolist(),
+                                      reset=bool(done[0]), **readings(robot.data, imu.data))
+                        trace.append(sample)
+                        if response:
+                            response.measure(sample)
                         if step % 3 == 0:
                             # The USD hierarchy alone does not track the live Newton body pose.
                             torso_position = robot.data.body_link_pos_w.torch[:, torso]
@@ -142,6 +153,8 @@ def main():
                             camera.update(0., force_recompute=True)
                             frames.append(camera.data.output["rgb"].torch[0].cpu().numpy().copy())
                             frame_times.append(elapsed)
+                            if response and response.observe(frames, sample, camera.data.intrinsic_matrices.torch[0].cpu().numpy()):
+                                command_term.command[0].zero_()
                             camera_poses.append(torch.cat((camera.data.pos_w.torch[0],
                                                            camera.data.quat_w_world.torch[0])).cpu().tolist())
                             if not torch.allclose(camera.data.pos_w.torch, position, atol=1e-4):
@@ -155,7 +168,8 @@ def main():
                         raise RuntimeError(f"{name} human placement drift: {max(human_pose_errors):.3f} m")
                     rgb = np.stack(frames)
                     joints = np.asarray(human_joints)
-                    if rgb.shape != (42, 240, 320, 3) or rgb.dtype != np.uint8:
+                    if (rgb.shape != (len(frame_times) if response else 42, 240, 320, 3)
+                            or rgb.dtype != np.uint8):
                         raise RuntimeError(f"{name} produced unexpected RGB shape or dtype: {rgb.shape}, {rgb.dtype}")
                     if paired is None:
                         paired = frame_times, joints
@@ -166,6 +180,8 @@ def main():
                                human_joints_w_m=joints)
                     max_pose_error[name] = max(human_pose_errors, default=0.)
                     runs[name] = trace
+                    if response:
+                        response.finish(frames)
                     print(f"{name}: {len(trace)} telemetry samples, {len(frames)} frames", flush=True)
             metadata = {"task": task, "seed": cfg.seed, "camera_link": LINK,
                         "human_source": clip, "geometry_revision": geometry_revision,

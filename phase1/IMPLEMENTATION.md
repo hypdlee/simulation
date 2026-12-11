@@ -110,3 +110,45 @@ python -m scripts.g1_motion "$checkpoint" runs/newton/layout-v2 --all-clips
 The earlier classifier scores and scripted alert replay use the original layout. They describe that historical run.
 
 The corrected capture completed with 54 matched episodes in each backend. The Newton capture is under `runs/newton/layout-v2` and the MuJoCo capture is `runs/data/6949b73155fe969f`. The [capture summary](results/layout-v2-summary.json) records per-episode in-frame joint coverage and the geometry revision. The smallest chair clearance during ordinary motion was 2.9 cm. The largest sampled seat overlap during the sit was 0.35 mm, within the 1 mm contact tolerance.
+
+## Matched recognition with measured G1 telemetry
+
+Dataset `g1-1d931c8fcff6` uses the corrected-room Newton RGB recordings and measured G1 telemetry. It contains 54 episodes at 16⅔ Hz. Each condition replays the same person trajectory in the same room, with split assignment by source variant. The measured-feedback model uses the torso IMU's three angular-rate and three linear-acceleration channels, plus positions and velocities for all 37 joints. All models use the same eight-image causal window and network size. The rotation baseline integrates the torso yaw rate. The delayed ablation uses state measurements from eight camera samples earlier, about 0.48 s. World poses are used to score projected visibility and distance. Room occlusion was not independently measured.
+
+| Method | Test macro-F1 | Stand | Walk | Turn | Fall precision | Fall recall | Missed fall renders |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Vision | 0.621 | 0.620 | 0.723 | 0.504 | 0.420 | 0.681 | 0 / 3 |
+| Rotation compensation | 0.555 | 0.540 | 0.626 | 0.489 | 0.430 | 0.493 | 0 / 3 |
+| Vision with measured feedback | 0.548 | 0.482 | 0.657 | 0.486 | 0.389 | 0.609 | 0 / 3 |
+| Delayed measured feedback | 0.561 | 0.569 | 0.636 | 0.460 | 0.446 | 0.594 | 0 / 3 |
+
+Vision alone had the highest macro-F1 in each movement condition. Measured feedback did not improve recognition on this pilot. All three fall renders represent one held-out procedural source, and the test has too little continuous exposure to estimate false alarms per hour. The reported misses use the window classifier's highest-scoring label. The separate stop demo applies a probability threshold and requires two consecutive qualifying frames.
+
+Run inside remote tmux from the Phase 1 directory.
+
+```bash
+set -e -o pipefail
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=runs/g1-benchmark-reproduction
+mkdir -p "$out"
+.venv/bin/python -m scripts.prepare_g1_dataset runs/newton/layout-v2 runs/data | tee "$out/prepare.log"
+dataset=$(tail -n 1 "$out/prepare.log")
+.venv/bin/python recognize.py "$dataset" "$out" --epochs 2 --validation-only | tee "$out/train.log"
+.venv/bin/python recognize.py "$dataset" "$out" --epochs 80 --resume | tee -a "$out/train.log"
+```
+
+The verification run restored 12 Adam updates from epoch 2 and advanced each model to 480 updates at epoch 80. Checkpoints, full per-window error records, and training logs are under `runs/g1-benchmark`. See the [measured benchmark results](results/g1-recognition-summary.json) for confusion matrices, delays, uncertainty and selected errors.
+
+### Live simulated G1 response
+
+The remote run used the measured-feedback model on live Newton camera and telemetry samples. A probability threshold of 0.85 and a two-frame debounce were selected from the walking validation recordings. The held-out fall trial used the same settings. The simulation requested zero velocity and wrote a pending test alert at 1.82 s. At 2.94 s the robot met the stop criteria for ten consecutive 50 Hz samples. Its planar speed was 0.029 m/s and angular speed 0.125 rad/s at confirmation. The local alert was then updated. The longer on-floor validation replay produced no stop or alert. This demonstrates simulated controller behavior with procedural motion and a local test file. Physical G1 and carer delivery remain untested.
+
+```bash
+uv pip install --python .venv-newton/bin/python scikit-learn==1.7.2
+source .venv-newton/bin/activate
+checkpoint=$(sed -n 's/^CHECKPOINT=//p' runs/newton/g1-controller.log)
+python -m scripts.g1_motion "$checkpoint" runs/g1-benchmark/replay-reproduction \
+  --clip fall-test --response-model runs/g1-benchmark/feedback.pkl --threshold .85
+```
+
+See the [held-out video replay](results/samples/g1-live-stop.gif) and [three response logs](results/g1-live-response.json).

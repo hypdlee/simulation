@@ -25,7 +25,7 @@ def rotate(image, angle, intrinsics):
                            resample=Image.Resampling.BILINEAR, fillcolor=127)
 
 
-def window(data, end, config, method, feedback_override=None):
+def window(data, end, config, method, feedback_delay=0):
     start = end - (config["window"] - 1) * config["history_stride"]
     indices = np.arange(start, end + 1, config["history_stride"])
     gyro = data["gyro_z_rad_s"]
@@ -37,11 +37,14 @@ def window(data, end, config, method, feedback_override=None):
         if yaw is not None:
             image = rotate(image, yaw[index] - yaw[end], data["intrinsics"])
         images.append(np.asarray(image.resize(config["thumbnail"], Image.Resampling.BOX)))
-    feedback = np.zeros((len(indices), 4), dtype=np.float32)
+    feedback = np.zeros((len(indices), config.get("feedback_channels", 4)), dtype=np.float32)
     if method == "feedback":
-        source = data if feedback_override is None else feedback_override
-        feedback[:, 0] = source["gyro_z_rad_s"][indices]
-        feedback[:, 1:] = source["scripted_acceleration_world_m_s2"][indices] / 10
+        lookup = np.maximum(0, indices - feedback_delay)
+        if "robot_feedback" in data:
+            feedback[:] = data["robot_feedback"][lookup]
+        else:
+            feedback[:, 0] = data["gyro_z_rad_s"][lookup]
+            feedback[:, 1:] = data["scripted_acceleration_world_m_s2"][lookup] / 10
     pixels = np.asarray(images, dtype=np.float32) / 255
     pixels -= pixels.mean(axis=(1, 2), keepdims=True)
     return np.concatenate((pixels.ravel(), feedback.ravel()))
@@ -62,22 +65,19 @@ def build_examples(directory, config, method, split, ablation=None):
     for item, clip, data in load_dataset(directory):
         if clip["split"] != split:
             continue
-        override = None
-        if ablation == "delayed":
-            lookup = np.maximum(0, np.arange(len(data["time_s"])) - round(config["fps"] / 2))
-            override = {key: data[key][lookup] for key in
-                        ("gyro_z_rad_s", "scripted_acceleration_world_m_s2")}
+        delay = round(config["fps"] / 2) if ablation == "delayed" else 0
         for index in range(first, len(data["time_s"]), stride):
             t = data["time_s"][index]
             expected = clip["activity"] if clip["onset"] is None or t >= clip["onset"] else "standing"
             started = time.perf_counter()
-            samples.append(window(data, index, config, method, override))
+            samples.append(window(data, index, config, method, delay))
             elapsed.append(time.perf_counter() - started)
             truth.append(expected)
             rows.append({"clip_id": clip["id"], "condition": item["condition"], "time_s": t,
                          "onset_s": clip["onset"], "expected": expected,
                          "in_frame_joint_fraction": data["in_frame_joint_fraction"][index],
-                         "environment_occluded_joint_fraction": data["environment_occluded_joint_fraction"][index],
+                         "environment_occluded_joint_fraction": (data["environment_occluded_joint_fraction"][index]
+                                                                if "environment_occluded_joint_fraction" in data else None),
                          "distance_m": data["distance_m"][index]})
     return np.asarray(samples), np.asarray(truth), rows, np.asarray(elapsed)
 

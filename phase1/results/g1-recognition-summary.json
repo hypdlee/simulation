@@ -1,0 +1,4885 @@
+{
+  "dataset_id": "g1-1d931c8fcff6",
+  "config": {
+    "schema": 1,
+    "seed": 231,
+    "width": 320,
+    "height": 240,
+    "fps": 16.666666666666668,
+    "frames": 42,
+    "fovy": 55,
+    "window": 8,
+    "history_stride": 2,
+    "training_stride": 3,
+    "thumbnail": [
+      20,
+      15
+    ],
+    "conditions": [
+      "stand",
+      "walk",
+      "turn"
+    ],
+    "activities": [
+      "walk",
+      "quick_sit",
+      "bend",
+      "fall",
+      "lie_down",
+      "on_floor"
+    ],
+    "feedback_channels": 80,
+    "source": "Newton G1 torso camera and IMU"
+  },
+  "class_order": [
+    "bend",
+    "fall",
+    "lie_down",
+    "on_floor",
+    "quick_sit",
+    "standing",
+    "walk"
+  ],
+  "methods": {
+    "vision": {
+      "validation": {
+        "all": {
+          "macro_f1": 0.5100308412087512,
+          "per_class": {
+            "bend": {
+              "precision": 0.3389830508474576,
+              "recall": 0.2777777777777778,
+              "f1-score": 0.3053435114503817,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.23728813559322035,
+              "recall": 0.37333333333333335,
+              "f1-score": 0.29015544041450775,
+              "support": 75.0
+            },
+            "lie_down": {
+              "precision": 0.46153846153846156,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.5454545454545454,
+              "support": 72.0
+            },
+            "on_floor": {
+              "precision": 0.9,
+              "recall": 0.10714285714285714,
+              "f1-score": 0.19148936170212766,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.9259259259259259,
+              "recall": 1.0,
+              "f1-score": 0.9615384615384616,
+              "support": 75.0
+            },
+            "standing": {
+              "precision": 0.8095238095238095,
+              "recall": 0.6296296296296297,
+              "f1-score": 0.7083333333333334,
+              "support": 54.0
+            },
+            "walk": {
+              "precision": 0.5111111111111111,
+              "recall": 0.6388888888888888,
+              "f1-score": 0.5679012345679012,
+              "support": 72.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              20,
+              7,
+              10,
+              0,
+              0,
+              1,
+              34
+            ],
+            [
+              5,
+              28,
+              35,
+              1,
+              0,
+              4,
+              2
+            ],
+            [
+              12,
+              3,
+              48,
+              0,
+              0,
+              1,
+              8
+            ],
+            [
+              0,
+              73,
+              1,
+              9,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              75,
+              0,
+              0
+            ],
+            [
+              12,
+              2,
+              0,
+              0,
+              6,
+              34,
+              0
+            ],
+            [
+              10,
+              5,
+              10,
+              0,
+              0,
+              1,
+              46
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.49817107170737146,
+            "per_class": {
+              "bend": {
+                "precision": 0.6666666666666666,
+                "recall": 0.16666666666666666,
+                "f1-score": 0.26666666666666666,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.16666666666666666,
+                "recall": 0.24,
+                "f1-score": 0.19672131147540983,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.42592592592592593,
+                "recall": 0.9583333333333334,
+                "f1-score": 0.5897435897435898,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.8823529411764706,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.8571428571428571,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.5714285714285714,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6153846153846154,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                4,
+                1,
+                7,
+                0,
+                0,
+                0,
+                12
+              ],
+              [
+                2,
+                6,
+                16,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                23,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                26,
+                1,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                2,
+                15,
+                0
+              ],
+              [
+                0,
+                1,
+                7,
+                0,
+                0,
+                0,
+                16
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.40781364393134684,
+            "per_class": {
+              "bend": {
+                "precision": 0.05263157894736842,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.046511627906976744,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.10526315789473684,
+                "recall": 0.16,
+                "f1-score": 0.12698412698412698,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.36,
+                "recall": 0.375,
+                "f1-score": 0.3673469387755102,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 0.8,
+                "recall": 0.14285714285714285,
+                "f1-score": 0.24242424242424243,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.875,
+                "recall": 0.3888888888888889,
+                "f1-score": 0.5384615384615384,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.43478260869565216,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.5714285714285714,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                5,
+                1,
+                0,
+                0,
+                0,
+                17
+              ],
+              [
+                2,
+                4,
+                15,
+                1,
+                0,
+                1,
+                2
+              ],
+              [
+                7,
+                1,
+                9,
+                0,
+                0,
+                0,
+                7
+              ],
+              [
+                0,
+                24,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                8,
+                1,
+                0,
+                0,
+                2,
+                7,
+                0
+              ],
+              [
+                1,
+                3,
+                0,
+                0,
+                0,
+                0,
+                20
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.5917606835025676,
+            "per_class": {
+              "bend": {
+                "precision": 0.4411764705882353,
+                "recall": 0.625,
+                "f1-score": 0.5172413793103449,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.4090909090909091,
+                "recall": 0.72,
+                "f1-score": 0.5217391304347826,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.64,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6530612244897959,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.17857142857142858,
+                "f1-score": 0.30303030303030304,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.7058823529411765,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6857142857142857,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.625,
+                "recall": 0.4166666666666667,
+                "f1-score": 0.5,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                15,
+                1,
+                2,
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                1,
+                18,
+                4,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                5,
+                1,
+                16,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                23,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0,
+                2,
+                12,
+                0
+              ],
+              [
+                9,
+                1,
+                3,
+                0,
+                0,
+                1,
+                10
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-validation/stand": 0.6195529848114627,
+          "fall-validation/walk": 0.31955298481146266,
+          "fall-validation/turn": 0.31955298481146266
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.8934566816167225,
+        "preprocess_median_ms": 1.059950329363346,
+        "batch_forward_ms_per_window": 0.0034179205873182844,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.0332932630201983,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2903845562901965,
+            "predicted": "quick_sit",
+            "confidence": 0.993073582649231,
+            "entropy_nats": 0.050235114991664886,
+            "fall_probability": 0.00043028470827266574
+          },
+          {
+            "clip_id": "on_floor-validation",
+            "condition": "turn",
+            "time_s": 2.36,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.083937090396386,
+            "predicted": "fall",
+            "confidence": 0.956747829914093,
+            "entropy_nats": 0.21135786175727844,
+            "fall_probability": 0.956747829914093
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 1.28,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.915090094385921,
+            "predicted": "fall",
+            "confidence": 0.8043227195739746,
+            "entropy_nats": 0.7804689407348633,
+            "fall_probability": 0.8043227195739746
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 1.94,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.1410764964827793,
+            "predicted": "lie_down",
+            "confidence": 0.7951477766036987,
+            "entropy_nats": 0.760550856590271,
+            "fall_probability": 0.08584082871675491
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 0.98,
+            "onset_s": 1.0204470151885374,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.065476165558606,
+            "predicted": "bend",
+            "confidence": 0.7625436782836914,
+            "entropy_nats": 0.8026382923126221,
+            "fall_probability": 0.0063270037062466145
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 1.04,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0684458741633724,
+            "predicted": "standing",
+            "confidence": 0.7438891530036926,
+            "entropy_nats": 0.8698368072509766,
+            "fall_probability": 0.05885228142142296
+          },
+          {
+            "clip_id": "walk-validation",
+            "condition": "turn",
+            "time_s": 1.28,
+            "onset_s": 1.0683029264503354,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0593093410753616,
+            "predicted": "fall",
+            "confidence": 0.7424899935722351,
+            "entropy_nats": 0.976374626159668,
+            "fall_probability": 0.7424899935722351
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 2.0,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.935730394145738,
+            "predicted": "walk",
+            "confidence": 0.7418013215065002,
+            "entropy_nats": 0.9331347346305847,
+            "fall_probability": 0.04723696783185005
+          },
+          {
+            "clip_id": "walk-validation",
+            "condition": "walk",
+            "time_s": 1.1,
+            "onset_s": 1.0683029264503354,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.762141162822422,
+            "predicted": "standing",
+            "confidence": 0.6885302066802979,
+            "entropy_nats": 1.0416849851608276,
+            "fall_probability": 0.08750493079423904
+          },
+          {
+            "clip_id": "lie_down-validation",
+            "condition": "walk",
+            "time_s": 1.1,
+            "onset_s": 1.0542160901861442,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.6237177224148143,
+            "predicted": "standing",
+            "confidence": 0.6694668531417847,
+            "entropy_nats": 1.0814361572265625,
+            "fall_probability": 0.10508596897125244
+          }
+        ]
+      },
+      "test": {
+        "all": {
+          "macro_f1": 0.621199151874574,
+          "per_class": {
+            "bend": {
+              "precision": 0.4166666666666667,
+              "recall": 0.2777777777777778,
+              "f1-score": 0.3333333333333333,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.41964285714285715,
+              "recall": 0.6811594202898551,
+              "f1-score": 0.5193370165745856,
+              "support": 69.0
+            },
+            "lie_down": {
+              "precision": 0.6282051282051282,
+              "recall": 0.6533333333333333,
+              "f1-score": 0.6405228758169934,
+              "support": 75.0
+            },
+            "on_floor": {
+              "precision": 0.9761904761904762,
+              "recall": 0.4880952380952381,
+              "f1-score": 0.6507936507936508,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1-score": 0.9411764705882353,
+              "support": 72.0
+            },
+            "standing": {
+              "precision": 0.7804878048780488,
+              "recall": 0.5614035087719298,
+              "f1-score": 0.6530612244897959,
+              "support": 57.0
+            },
+            "walk": {
+              "precision": 0.5294117647058824,
+              "recall": 0.72,
+              "f1-score": 0.6101694915254238,
+              "support": 75.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              20,
+              9,
+              4,
+              0,
+              0,
+              1,
+              38
+            ],
+            [
+              0,
+              47,
+              19,
+              1,
+              0,
+              0,
+              2
+            ],
+            [
+              11,
+              3,
+              49,
+              0,
+              0,
+              4,
+              8
+            ],
+            [
+              0,
+              43,
+              0,
+              41,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              72,
+              0,
+              0
+            ],
+            [
+              12,
+              4,
+              0,
+              0,
+              9,
+              32,
+              0
+            ],
+            [
+              5,
+              6,
+              6,
+              0,
+              0,
+              4,
+              54
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.6203914475403085,
+            "per_class": {
+              "bend": {
+                "precision": 1.0,
+                "recall": 0.20833333333333334,
+                "f1-score": 0.3448275862068966,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.36585365853658536,
+                "recall": 0.6521739130434783,
+                "f1-score": 0.46875,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.6363636363636364,
+                "recall": 0.84,
+                "f1-score": 0.7241379310344828,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.9,
+                "recall": 0.32142857142857145,
+                "f1-score": 0.47368421052631576,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.875,
+                "recall": 0.7368421052631579,
+                "f1-score": 0.8,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.5,
+                "recall": 0.72,
+                "f1-score": 0.5901639344262295,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                5,
+                2,
+                0,
+                0,
+                0,
+                0,
+                17
+              ],
+              [
+                0,
+                15,
+                7,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                21,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                19,
+                0,
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                0,
+                3,
+                14,
+                0
+              ],
+              [
+                0,
+                1,
+                5,
+                0,
+                0,
+                1,
+                18
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.5043203732702507,
+            "per_class": {
+              "bend": {
+                "precision": 0.06666666666666667,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.05128205128205128,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.3076923076923077,
+                "recall": 0.5217391304347826,
+                "f1-score": 0.3870967741935484,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.5384615384615384,
+                "recall": 0.56,
+                "f1-score": 0.5490196078431373,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.4642857142857143,
+                "f1-score": 0.6341463414634146,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.75,
+                "recall": 0.3157894736842105,
+                "f1-score": 0.4444444444444444,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.425,
+                "recall": 0.68,
+                "f1-score": 0.5230769230769231,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                5,
+                2,
+                0,
+                0,
+                0,
+                16
+              ],
+              [
+                0,
+                12,
+                9,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                4,
+                1,
+                14,
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                15,
+                0,
+                13,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                9,
+                1,
+                0,
+                0,
+                3,
+                6,
+                0
+              ],
+              [
+                1,
+                5,
+                1,
+                0,
+                0,
+                1,
+                17
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.7233642452666232,
+            "per_class": {
+              "bend": {
+                "precision": 0.5,
+                "recall": 0.5833333333333334,
+                "f1-score": 0.5384615384615384,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.625,
+                "recall": 0.8695652173913043,
+                "f1-score": 0.7272727272727273,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.7368421052631579,
+                "recall": 0.56,
+                "f1-score": 0.6363636363636364,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.6785714285714286,
+                "f1-score": 0.8085106382978723,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.7058823529411765,
+                "recall": 0.631578947368421,
+                "f1-score": 0.6666666666666666,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.7307692307692307,
+                "recall": 0.76,
+                "f1-score": 0.7450980392156863,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                14,
+                2,
+                2,
+                0,
+                0,
+                1,
+                5
+              ],
+              [
+                0,
+                20,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                0,
+                14,
+                0,
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                9,
+                0,
+                19,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                3,
+                1,
+                0,
+                0,
+                3,
+                12,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0,
+                0,
+                2,
+                19
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-test/stand": 0.47705958820535477,
+          "fall-test/walk": 0.05705958820535462,
+          "fall-test/turn": 0.17705958820535472
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.8547835668534158,
+        "preprocess_median_ms": 1.0600211098790169,
+        "batch_forward_ms_per_window": 0.0030167570840271695,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "quick_sit-test",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.040863298752509,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2800804610368135,
+            "predicted": "quick_sit",
+            "confidence": 0.9936111569404602,
+            "entropy_nats": 0.046844929456710815,
+            "fall_probability": 0.0003945916541852057
+          },
+          {
+            "clip_id": "on_floor-test",
+            "condition": "turn",
+            "time_s": 2.36,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8960427348199187,
+            "predicted": "fall",
+            "confidence": 0.967829167842865,
+            "entropy_nats": 0.1694718301296234,
+            "fall_probability": 0.967829167842865
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 1.28,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8910663896613524,
+            "predicted": "fall",
+            "confidence": 0.8250064849853516,
+            "entropy_nats": 0.7220601439476013,
+            "fall_probability": 0.8250064849853516
+          },
+          {
+            "clip_id": "walk-test",
+            "condition": "turn",
+            "time_s": 1.28,
+            "onset_s": 1.0091678634294616,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0568610852634386,
+            "predicted": "fall",
+            "confidence": 0.7946258187294006,
+            "entropy_nats": 0.8232146501541138,
+            "fall_probability": 0.7946258187294006
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "turn",
+            "time_s": 1.52,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8859781119779893,
+            "predicted": "lie_down",
+            "confidence": 0.7802984118461609,
+            "entropy_nats": 0.7786911129951477,
+            "fall_probability": 0.12246699631214142
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "turn",
+            "time_s": 0.98,
+            "onset_s": 1.0336223929082142,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0061384692030884,
+            "predicted": "bend",
+            "confidence": 0.7551625370979309,
+            "entropy_nats": 0.8121197819709778,
+            "fall_probability": 0.006607449613511562
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 2.0,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.911377324283702,
+            "predicted": "walk",
+            "confidence": 0.7483815550804138,
+            "entropy_nats": 0.9132355451583862,
+            "fall_probability": 0.049441877752542496
+          },
+          {
+            "clip_id": "walk-test",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0091678634294616,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.051838073683794,
+            "predicted": "standing",
+            "confidence": 0.747012197971344,
+            "entropy_nats": 0.8482762575149536,
+            "fall_probability": 0.0943794846534729
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0336223929082142,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0143156526295534,
+            "predicted": "standing",
+            "confidence": 0.7388983964920044,
+            "entropy_nats": 0.8650066256523132,
+            "fall_probability": 0.09915722161531448
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "stand",
+            "time_s": 2.42,
+            "onset_s": 1.0336223929082142,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.1039420531615836,
+            "predicted": "fall",
+            "confidence": 0.6066538691520691,
+            "entropy_nats": 1.036840796470642,
+            "fall_probability": 0.6066538691520691
+          }
+        ]
+      }
+    },
+    "rotation": {
+      "validation": {
+        "all": {
+          "macro_f1": 0.4871009030560359,
+          "per_class": {
+            "bend": {
+              "precision": 0.20512820512820512,
+              "recall": 0.1111111111111111,
+              "f1-score": 0.14414414414414414,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.25263157894736843,
+              "recall": 0.32,
+              "f1-score": 0.2823529411764706,
+              "support": 75.0
+            },
+            "lie_down": {
+              "precision": 0.4090909090909091,
+              "recall": 0.625,
+              "f1-score": 0.4945054945054945,
+              "support": 72.0
+            },
+            "on_floor": {
+              "precision": 0.9444444444444444,
+              "recall": 0.20238095238095238,
+              "f1-score": 0.3333333333333333,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.9436619718309859,
+              "recall": 0.8933333333333333,
+              "f1-score": 0.9178082191780822,
+              "support": 75.0
+            },
+            "standing": {
+              "precision": 0.8571428571428571,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.75,
+              "support": 54.0
+            },
+            "walk": {
+              "precision": 0.3798449612403101,
+              "recall": 0.6805555555555556,
+              "f1-score": 0.48756218905472637,
+              "support": 72.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              8,
+              2,
+              16,
+              0,
+              0,
+              1,
+              45
+            ],
+            [
+              7,
+              24,
+              33,
+              1,
+              0,
+              3,
+              7
+            ],
+            [
+              10,
+              0,
+              45,
+              0,
+              0,
+              1,
+              16
+            ],
+            [
+              0,
+              65,
+              1,
+              17,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              67,
+              0,
+              8
+            ],
+            [
+              8,
+              2,
+              1,
+              0,
+              3,
+              36,
+              4
+            ],
+            [
+              6,
+              2,
+              14,
+              0,
+              1,
+              0,
+              49
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.4642834990325234,
+            "per_class": {
+              "bend": {
+                "precision": 0.14285714285714285,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.06451612903225806,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.14285714285714285,
+                "recall": 0.16,
+                "f1-score": 0.1509433962264151,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.3770491803278688,
+                "recall": 0.9583333333333334,
+                "f1-score": 0.5411764705882353,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 0.6666666666666666,
+                "recall": 0.07142857142857142,
+                "f1-score": 0.12903225806451613,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.9444444444444444,
+                "recall": 0.9444444444444444,
+                "f1-score": 0.9444444444444444,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.4583333333333333,
+                "recall": 0.4583333333333333,
+                "f1-score": 0.4583333333333333,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                0,
+                12,
+                0,
+                0,
+                0,
+                11
+              ],
+              [
+                4,
+                4,
+                14,
+                1,
+                0,
+                0,
+                2
+              ],
+              [
+                1,
+                0,
+                23,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                24,
+                1,
+                2,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                17,
+                0
+              ],
+              [
+                1,
+                0,
+                11,
+                0,
+                1,
+                0,
+                11
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.41038802921861006,
+            "per_class": {
+              "bend": {
+                "precision": 0.0625,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.05,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.17857142857142858,
+                "recall": 0.2,
+                "f1-score": 0.18867924528301888,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.34782608695652173,
+                "recall": 0.3333333333333333,
+                "f1-score": 0.3404255319148936,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.39285714285714285,
+                "f1-score": 0.5641025641025641,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9444444444444444,
+                "recall": 0.68,
+                "f1-score": 0.7906976744186046,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.75,
+                "recall": 0.3333333333333333,
+                "f1-score": 0.46153846153846156,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.328125,
+                "recall": 0.875,
+                "f1-score": 0.4772727272727273,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                2,
+                1,
+                0,
+                0,
+                0,
+                20
+              ],
+              [
+                2,
+                5,
+                13,
+                0,
+                0,
+                1,
+                4
+              ],
+              [
+                7,
+                0,
+                8,
+                0,
+                0,
+                1,
+                8
+              ],
+              [
+                0,
+                17,
+                0,
+                11,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                17,
+                0,
+                8
+              ],
+              [
+                5,
+                2,
+                1,
+                0,
+                1,
+                6,
+                3
+              ],
+              [
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                21
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.5495607088989442,
+            "per_class": {
+              "bend": {
+                "precision": 0.375,
+                "recall": 0.25,
+                "f1-score": 0.3,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.38461538461538464,
+                "recall": 0.6,
+                "f1-score": 0.46875,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.5384615384615384,
+                "recall": 0.5833333333333334,
+                "f1-score": 0.56,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.14285714285714285,
+                "f1-score": 0.25,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9615384615384616,
+                "recall": 1.0,
+                "f1-score": 0.9803921568627451,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.8125,
+                "recall": 0.7222222222222222,
+                "f1-score": 0.7647058823529411,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.4146341463414634,
+                "recall": 0.7083333333333334,
+                "f1-score": 0.5230769230769231,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                6,
+                0,
+                3,
+                0,
+                0,
+                1,
+                14
+              ],
+              [
+                1,
+                15,
+                6,
+                0,
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                0,
+                14,
+                0,
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                24,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                1,
+                13,
+                1
+              ],
+              [
+                4,
+                0,
+                3,
+                0,
+                0,
+                0,
+                17
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-validation/stand": 0.8595529848114627,
+          "fall-validation/walk": 0.31955298481146266,
+          "fall-validation/turn": 0.43955298481146254
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.8779857204487872,
+        "preprocess_median_ms": 6.88212551176548,
+        "batch_forward_ms_per_window": 0.0036579652852009215,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.0332932630201983,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2903845562901965,
+            "predicted": "quick_sit",
+            "confidence": 0.9840503334999084,
+            "entropy_nats": 0.09917599707841873,
+            "fall_probability": 0.0002773229207377881
+          },
+          {
+            "clip_id": "on_floor-validation",
+            "condition": "turn",
+            "time_s": 2.3000000000000003,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.082823471734315,
+            "predicted": "fall",
+            "confidence": 0.9570552110671997,
+            "entropy_nats": 0.23143647611141205,
+            "fall_probability": 0.9570552110671997
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 2.0,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.935730394145738,
+            "predicted": "walk",
+            "confidence": 0.921950101852417,
+            "entropy_nats": 0.37847062945365906,
+            "fall_probability": 0.02612430229783058
+          },
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "turn",
+            "time_s": 2.3000000000000003,
+            "onset_s": 1.0332932630201983,
+            "expected": "quick_sit",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.3665190077305875,
+            "predicted": "walk",
+            "confidence": 0.8930960297584534,
+            "entropy_nats": 0.4576491713523865,
+            "fall_probability": 0.004304857924580574
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 1.7,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.1331508978735054,
+            "predicted": "lie_down",
+            "confidence": 0.8464816808700562,
+            "entropy_nats": 0.6192427277565002,
+            "fall_probability": 0.08606681227684021
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 1.04,
+            "onset_s": 1.0907774548116629,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.909705380636051,
+            "predicted": "fall",
+            "confidence": 0.8257901668548584,
+            "entropy_nats": 0.7605823874473572,
+            "fall_probability": 0.8257901668548584
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 1.22,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.912940428037512,
+            "predicted": "fall",
+            "confidence": 0.8254140615463257,
+            "entropy_nats": 0.7215317487716675,
+            "fall_probability": 0.8254140615463257
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "walk",
+            "time_s": 1.1,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.779256775300331,
+            "predicted": "bend",
+            "confidence": 0.7688133120536804,
+            "entropy_nats": 0.8443297147750854,
+            "fall_probability": 0.010700659826397896
+          },
+          {
+            "clip_id": "lie_down-validation",
+            "condition": "walk",
+            "time_s": 1.1,
+            "onset_s": 1.0542160901861442,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.6237177224148143,
+            "predicted": "bend",
+            "confidence": 0.7468546628952026,
+            "entropy_nats": 0.878673255443573,
+            "fall_probability": 0.014590686187148094
+          },
+          {
+            "clip_id": "walk-validation",
+            "condition": "walk",
+            "time_s": 2.18,
+            "onset_s": 1.0683029264503354,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.476676846448365,
+            "predicted": "bend",
+            "confidence": 0.745540201663971,
+            "entropy_nats": 0.8187782764434814,
+            "fall_probability": 0.0005835783085785806
+          }
+        ]
+      },
+      "test": {
+        "all": {
+          "macro_f1": 0.5553879193994716,
+          "per_class": {
+            "bend": {
+              "precision": 0.22580645161290322,
+              "recall": 0.09722222222222222,
+              "f1-score": 0.13592233009708737,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.43037974683544306,
+              "recall": 0.4927536231884058,
+              "f1-score": 0.4594594594594595,
+              "support": 69.0
+            },
+            "lie_down": {
+              "precision": 0.4772727272727273,
+              "recall": 0.56,
+              "f1-score": 0.5153374233128835,
+              "support": 75.0
+            },
+            "on_floor": {
+              "precision": 0.8545454545454545,
+              "recall": 0.5595238095238095,
+              "f1-score": 0.6762589928057554,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1-score": 0.8888888888888888,
+              "support": 72.0
+            },
+            "standing": {
+              "precision": 0.813953488372093,
+              "recall": 0.6140350877192983,
+              "f1-score": 0.7,
+              "support": 57.0
+            },
+            "walk": {
+              "precision": 0.39705882352941174,
+              "recall": 0.72,
+              "f1-score": 0.5118483412322274,
+              "support": 75.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              2,
+              13,
+              0,
+              1,
+              1,
+              48
+            ],
+            [
+              1,
+              34,
+              22,
+              8,
+              0,
+              0,
+              4
+            ],
+            [
+              8,
+              1,
+              42,
+              0,
+              0,
+              4,
+              20
+            ],
+            [
+              0,
+              37,
+              0,
+              47,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              8
+            ],
+            [
+              11,
+              1,
+              2,
+              0,
+              6,
+              35,
+              2
+            ],
+            [
+              4,
+              4,
+              9,
+              0,
+              1,
+              3,
+              54
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.5398172725728194,
+            "per_class": {
+              "bend": {
+                "precision": 0.3333333333333333,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.07407407407407407,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.36,
+                "recall": 0.391304347826087,
+                "f1-score": 0.375,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.4090909090909091,
+                "recall": 0.72,
+                "f1-score": 0.5217391304347826,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.631578947368421,
+                "recall": 0.42857142857142855,
+                "f1-score": 0.5106382978723404,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.8888888888888888,
+                "recall": 0.8421052631578947,
+                "f1-score": 0.8648648648648649,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.4375,
+                "recall": 0.56,
+                "f1-score": 0.49122807017543857,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                0,
+                10,
+                0,
+                1,
+                0,
+                12
+              ],
+              [
+                0,
+                9,
+                7,
+                7,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                0,
+                0,
+                1,
+                6
+              ],
+              [
+                0,
+                16,
+                0,
+                12,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                2,
+                16,
+                0
+              ],
+              [
+                2,
+                0,
+                8,
+                0,
+                0,
+                1,
+                14
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.4890879902543153,
+            "per_class": {
+              "bend": {
+                "precision": 0.06666666666666667,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.05128205128205128,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.3548387096774194,
+                "recall": 0.4782608695652174,
+                "f1-score": 0.4074074074074074,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.5454545454545454,
+                "recall": 0.48,
+                "f1-score": 0.5106382978723404,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.5357142857142857,
+                "f1-score": 0.6976744186046512,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.7619047619047619,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.875,
+                "recall": 0.3684210526315789,
+                "f1-score": 0.5185185185185185,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.3389830508474576,
+                "recall": 0.8,
+                "f1-score": 0.47619047619047616,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                2,
+                1,
+                0,
+                0,
+                0,
+                20
+              ],
+              [
+                1,
+                11,
+                8,
+                0,
+                0,
+                0,
+                3
+              ],
+              [
+                6,
+                0,
+                12,
+                0,
+                0,
+                1,
+                6
+              ],
+              [
+                0,
+                13,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                16,
+                0,
+                8
+              ],
+              [
+                6,
+                1,
+                1,
+                0,
+                2,
+                7,
+                2
+              ],
+              [
+                1,
+                4,
+                0,
+                0,
+                0,
+                0,
+                20
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.6264574942303203,
+            "per_class": {
+              "bend": {
+                "precision": 0.38461538461538464,
+                "recall": 0.20833333333333334,
+                "f1-score": 0.2702702702702703,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.6086956521739131,
+                "recall": 0.6086956521739131,
+                "f1-score": 0.6086956521739131,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.5454545454545454,
+                "recall": 0.48,
+                "f1-score": 0.5106382978723404,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.9523809523809523,
+                "recall": 0.7142857142857143,
+                "f1-score": 0.8163265306122449,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.7058823529411765,
+                "recall": 0.631578947368421,
+                "f1-score": 0.6666666666666666,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.4444444444444444,
+                "recall": 0.8,
+                "f1-score": 0.5714285714285714,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                5,
+                0,
+                2,
+                0,
+                0,
+                1,
+                16
+              ],
+              [
+                0,
+                14,
+                7,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                12,
+                0,
+                0,
+                2,
+                8
+              ],
+              [
+                0,
+                8,
+                0,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                5,
+                0,
+                0,
+                0,
+                2,
+                12,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                1,
+                2,
+                20
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-test/stand": 0.35705958820535466,
+          "fall-test/walk": 0.4170595882053547,
+          "fall-test/turn": 0.35705958820535466
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.8064315254533929,
+        "preprocess_median_ms": 6.86242338269949,
+        "batch_forward_ms_per_window": 0.003471811642012899,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "quick_sit-test",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.040863298752509,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2800804610368135,
+            "predicted": "quick_sit",
+            "confidence": 0.9853093028068542,
+            "entropy_nats": 0.0925825908780098,
+            "fall_probability": 0.00025700542028062046
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "stand",
+            "time_s": 2.3000000000000003,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.909251188875738,
+            "predicted": "on_floor",
+            "confidence": 0.9610127210617065,
+            "entropy_nats": 0.17800047993659973,
+            "fall_probability": 0.03602486103773117
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 2.0,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.911377324283702,
+            "predicted": "walk",
+            "confidence": 0.9341204166412354,
+            "entropy_nats": 0.33000311255455017,
+            "fall_probability": 0.023279163986444473
+          },
+          {
+            "clip_id": "on_floor-test",
+            "condition": "turn",
+            "time_s": 2.3000000000000003,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8920022729855965,
+            "predicted": "fall",
+            "confidence": 0.930575430393219,
+            "entropy_nats": 0.3267430067062378,
+            "fall_probability": 0.930575430393219
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 1.22,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8891203714594584,
+            "predicted": "fall",
+            "confidence": 0.842272162437439,
+            "entropy_nats": 0.6744056940078735,
+            "fall_probability": 0.842272162437439
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 1.04,
+            "onset_s": 1.0877649548640584,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.88582084938456,
+            "predicted": "fall",
+            "confidence": 0.8344041705131531,
+            "entropy_nats": 0.7349066734313965,
+            "fall_probability": 0.8344041705131531
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "stand",
+            "time_s": 1.52,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8874787000188182,
+            "predicted": "lie_down",
+            "confidence": 0.832416832447052,
+            "entropy_nats": 0.5981342792510986,
+            "fall_probability": 0.11880921572446823
+          },
+          {
+            "clip_id": "walk-test",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0091678634294616,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.051838073683794,
+            "predicted": "standing",
+            "confidence": 0.8319405317306519,
+            "entropy_nats": 0.6368111968040466,
+            "fall_probability": 0.11056800186634064
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0336223929082142,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0143156526295534,
+            "predicted": "standing",
+            "confidence": 0.827129065990448,
+            "entropy_nats": 0.6455221772193909,
+            "fall_probability": 0.11592738330364227
+          },
+          {
+            "clip_id": "quick_sit-test",
+            "condition": "turn",
+            "time_s": 2.24,
+            "onset_s": 1.040863298752509,
+            "expected": "quick_sit",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.351374710226064,
+            "predicted": "walk",
+            "confidence": 0.8259526491165161,
+            "entropy_nats": 0.6170915365219116,
+            "fall_probability": 0.0016039191978052258
+          }
+        ]
+      }
+    },
+    "feedback": {
+      "validation": {
+        "all": {
+          "macro_f1": 0.4907680659094587,
+          "per_class": {
+            "bend": {
+              "precision": 0.34210526315789475,
+              "recall": 0.18055555555555555,
+              "f1-score": 0.23636363636363636,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.24107142857142858,
+              "recall": 0.36,
+              "f1-score": 0.2887700534759358,
+              "support": 75.0
+            },
+            "lie_down": {
+              "precision": 0.4519230769230769,
+              "recall": 0.6527777777777778,
+              "f1-score": 0.5340909090909091,
+              "support": 72.0
+            },
+            "on_floor": {
+              "precision": 0.9047619047619048,
+              "recall": 0.2261904761904762,
+              "f1-score": 0.3619047619047619,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.922077922077922,
+              "recall": 0.9466666666666667,
+              "f1-score": 0.9342105263157895,
+              "support": 75.0
+            },
+            "standing": {
+              "precision": 0.7419354838709677,
+              "recall": 0.42592592592592593,
+              "f1-score": 0.5411764705882353,
+              "support": 54.0
+            },
+            "walk": {
+              "precision": 0.4297520661157025,
+              "recall": 0.7222222222222222,
+              "f1-score": 0.538860103626943,
+              "support": 72.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              13,
+              5,
+              6,
+              0,
+              0,
+              1,
+              47
+            ],
+            [
+              4,
+              27,
+              34,
+              2,
+              0,
+              4,
+              4
+            ],
+            [
+              8,
+              2,
+              47,
+              0,
+              0,
+              1,
+              14
+            ],
+            [
+              0,
+              63,
+              1,
+              19,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              71,
+              0,
+              4
+            ],
+            [
+              9,
+              10,
+              6,
+              0,
+              6,
+              23,
+              0
+            ],
+            [
+              4,
+              5,
+              10,
+              0,
+              0,
+              1,
+              52
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.4101332628118342,
+            "per_class": {
+              "bend": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.17073170731707318,
+                "recall": 0.28,
+                "f1-score": 0.21212121212121213,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.44,
+                "recall": 0.9166666666666666,
+                "f1-score": 0.5945945945945946,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.8,
+                "recall": 0.4444444444444444,
+                "f1-score": 0.5714285714285714,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.425,
+                "recall": 0.7083333333333334,
+                "f1-score": 0.53125,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                3,
+                0,
+                0,
+                0,
+                20
+              ],
+              [
+                0,
+                7,
+                15,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                22,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                27,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                4,
+                0,
+                2,
+                8,
+                0
+              ],
+              [
+                0,
+                1,
+                6,
+                0,
+                0,
+                0,
+                17
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.42829945329945324,
+            "per_class": {
+              "bend": {
+                "precision": 0.0625,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.05,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.13793103448275862,
+                "recall": 0.16,
+                "f1-score": 0.14814814814814814,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.3548387096774194,
+                "recall": 0.4583333333333333,
+                "f1-score": 0.4,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.32142857142857145,
+                "f1-score": 0.4864864864864865,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9130434782608695,
+                "recall": 0.84,
+                "f1-score": 0.875,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.875,
+                "recall": 0.3888888888888889,
+                "f1-score": 0.5384615384615384,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.36538461538461536,
+                "recall": 0.7916666666666666,
+                "f1-score": 0.5,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                3,
+                3,
+                0,
+                0,
+                0,
+                17
+              ],
+              [
+                3,
+                4,
+                15,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                3,
+                0,
+                11,
+                0,
+                0,
+                0,
+                10
+              ],
+              [
+                0,
+                18,
+                1,
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                21,
+                0,
+                4
+              ],
+              [
+                8,
+                1,
+                0,
+                0,
+                2,
+                7,
+                0
+              ],
+              [
+                1,
+                3,
+                1,
+                0,
+                0,
+                0,
+                19
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.5966481186123629,
+            "per_class": {
+              "bend": {
+                "precision": 0.5454545454545454,
+                "recall": 0.5,
+                "f1-score": 0.5217391304347826,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.38095238095238093,
+                "recall": 0.64,
+                "f1-score": 0.47761194029850745,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.6086956521739131,
+                "recall": 0.5833333333333334,
+                "f1-score": 0.5957446808510638,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 0.8333333333333334,
+                "recall": 0.35714285714285715,
+                "f1-score": 0.5,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.6153846153846154,
+                "recall": 0.4444444444444444,
+                "f1-score": 0.5161290322580645,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.5517241379310345,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6037735849056604,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                12,
+                1,
+                0,
+                0,
+                0,
+                1,
+                10
+              ],
+              [
+                1,
+                16,
+                4,
+                2,
+                0,
+                2,
+                0
+              ],
+              [
+                5,
+                1,
+                14,
+                0,
+                0,
+                1,
+                3
+              ],
+              [
+                0,
+                18,
+                0,
+                10,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                1,
+                5,
+                2,
+                0,
+                2,
+                8,
+                0
+              ],
+              [
+                3,
+                1,
+                3,
+                0,
+                0,
+                1,
+                16
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-validation/stand": 0.07955298481146267,
+          "fall-validation/walk": 0.31955298481146266,
+          "fall-validation/turn": 0.43955298481146254
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.929626845606854,
+        "preprocess_median_ms": 1.0645249858498573,
+        "batch_forward_ms_per_window": 0.003037456836965349,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.0332932630201983,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2903845562901965,
+            "predicted": "quick_sit",
+            "confidence": 0.9920966625213623,
+            "entropy_nats": 0.05710703134536743,
+            "fall_probability": 0.0005131923826411366
+          },
+          {
+            "clip_id": "on_floor-validation",
+            "condition": "turn",
+            "time_s": 2.3000000000000003,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.082823471734315,
+            "predicted": "fall",
+            "confidence": 0.9633601903915405,
+            "entropy_nats": 0.19360172748565674,
+            "fall_probability": 0.9633601903915405
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 2.18,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.151189063557168,
+            "predicted": "lie_down",
+            "confidence": 0.9291996359825134,
+            "entropy_nats": 0.3332349359989166,
+            "fall_probability": 0.04496479034423828
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 1.22,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.912940428037512,
+            "predicted": "fall",
+            "confidence": 0.8603465557098389,
+            "entropy_nats": 0.6126153469085693,
+            "fall_probability": 0.8603465557098389
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "walk",
+            "time_s": 2.18,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.5065129765970755,
+            "predicted": "on_floor",
+            "confidence": 0.7951955795288086,
+            "entropy_nats": 0.5356429815292358,
+            "fall_probability": 0.1998346745967865
+          },
+          {
+            "clip_id": "walk-validation",
+            "condition": "turn",
+            "time_s": 1.22,
+            "onset_s": 1.0683029264503354,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0570108723935316,
+            "predicted": "fall",
+            "confidence": 0.7817546129226685,
+            "entropy_nats": 0.8047585487365723,
+            "fall_probability": 0.7817546129226685
+          },
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "turn",
+            "time_s": 2.36,
+            "onset_s": 1.0332932630201983,
+            "expected": "quick_sit",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.367631477541882,
+            "predicted": "walk",
+            "confidence": 0.7301826477050781,
+            "entropy_nats": 0.9260585308074951,
+            "fall_probability": 0.06997707486152649
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0731539878892056,
+            "predicted": "standing",
+            "confidence": 0.7213132977485657,
+            "entropy_nats": 0.9195508360862732,
+            "fall_probability": 0.09553731977939606
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 1.8800000000000001,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.9284822120347775,
+            "predicted": "walk",
+            "confidence": 0.7177146077156067,
+            "entropy_nats": 1.028417706489563,
+            "fall_probability": 0.080036461353302
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "walk",
+            "time_s": 0.92,
+            "onset_s": 1.0907774548116629,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.676404656369064,
+            "predicted": "fall",
+            "confidence": 0.7094689011573792,
+            "entropy_nats": 1.070753812789917,
+            "fall_probability": 0.7094689011573792
+          }
+        ]
+      },
+      "test": {
+        "all": {
+          "macro_f1": 0.5482532715238752,
+          "per_class": {
+            "bend": {
+              "precision": 0.29411764705882354,
+              "recall": 0.1388888888888889,
+              "f1-score": 0.18867924528301888,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.3888888888888889,
+              "recall": 0.6086956521739131,
+              "f1-score": 0.4745762711864407,
+              "support": 69.0
+            },
+            "lie_down": {
+              "precision": 0.5454545454545454,
+              "recall": 0.56,
+              "f1-score": 0.5526315789473685,
+              "support": 75.0
+            },
+            "on_floor": {
+              "precision": 0.9,
+              "recall": 0.5357142857142857,
+              "f1-score": 0.6716417910447762,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.8846153846153846,
+              "recall": 0.9583333333333334,
+              "f1-score": 0.92,
+              "support": 72.0
+            },
+            "standing": {
+              "precision": 0.7241379310344828,
+              "recall": 0.3684210526315789,
+              "f1-score": 0.4883720930232558,
+              "support": 57.0
+            },
+            "walk": {
+              "precision": 0.4296875,
+              "recall": 0.7333333333333333,
+              "f1-score": 0.541871921182266,
+              "support": 75.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              10,
+              7,
+              5,
+              0,
+              0,
+              0,
+              50
+            ],
+            [
+              2,
+              42,
+              18,
+              5,
+              0,
+              0,
+              2
+            ],
+            [
+              8,
+              3,
+              42,
+              0,
+              0,
+              4,
+              18
+            ],
+            [
+              0,
+              39,
+              0,
+              45,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              69,
+              0,
+              3
+            ],
+            [
+              10,
+              11,
+              6,
+              0,
+              9,
+              21,
+              0
+            ],
+            [
+              4,
+              6,
+              6,
+              0,
+              0,
+              4,
+              55
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.4822090949002829,
+            "per_class": {
+              "bend": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.3409090909090909,
+                "recall": 0.6521739130434783,
+                "f1-score": 0.44776119402985076,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.46875,
+                "recall": 0.6,
+                "f1-score": 0.5263157894736842,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.8888888888888888,
+                "recall": 0.2857142857142857,
+                "f1-score": 0.43243243243243246,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.7777777777777778,
+                "recall": 0.3684210526315789,
+                "f1-score": 0.5,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.40425531914893614,
+                "recall": 0.76,
+                "f1-score": 0.5277777777777778,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                21
+              ],
+              [
+                0,
+                15,
+                7,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                15,
+                0,
+                0,
+                1,
+                7
+              ],
+              [
+                0,
+                20,
+                0,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                4,
+                0,
+                3,
+                7,
+                0
+              ],
+              [
+                0,
+                1,
+                4,
+                0,
+                0,
+                1,
+                19
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.4864937669338377,
+            "per_class": {
+              "bend": {
+                "precision": 0.06666666666666667,
+                "recall": 0.041666666666666664,
+                "f1-score": 0.05128205128205128,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.3235294117647059,
+                "recall": 0.4782608695652174,
+                "f1-score": 0.38596491228070173,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.5,
+                "recall": 0.52,
+                "f1-score": 0.5098039215686274,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.9375,
+                "recall": 0.5357142857142857,
+                "f1-score": 0.6818181818181818,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.875,
+                "recall": 0.875,
+                "f1-score": 0.875,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.75,
+                "recall": 0.3157894736842105,
+                "f1-score": 0.4444444444444444,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.35555555555555557,
+                "recall": 0.64,
+                "f1-score": 0.45714285714285713,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                1,
+                4,
+                3,
+                0,
+                0,
+                0,
+                16
+              ],
+              [
+                2,
+                11,
+                7,
+                1,
+                0,
+                0,
+                2
+              ],
+              [
+                3,
+                0,
+                13,
+                0,
+                0,
+                1,
+                8
+              ],
+              [
+                0,
+                13,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                21,
+                0,
+                3
+              ],
+              [
+                8,
+                1,
+                1,
+                0,
+                3,
+                6,
+                0
+              ],
+              [
+                1,
+                5,
+                2,
+                0,
+                0,
+                1,
+                16
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.6574248227773862,
+            "per_class": {
+              "bend": {
+                "precision": 0.47368421052631576,
+                "recall": 0.375,
+                "f1-score": 0.4186046511627907,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.5333333333333333,
+                "recall": 0.6956521739130435,
+                "f1-score": 0.6037735849056604,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.7368421052631579,
+                "recall": 0.56,
+                "f1-score": 0.6363636363636364,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.88,
+                "recall": 0.7857142857142857,
+                "f1-score": 0.8301886792452831,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.6666666666666666,
+                "recall": 0.42105263157894735,
+                "f1-score": 0.5161290322580645,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.5555555555555556,
+                "recall": 0.8,
+                "f1-score": 0.6557377049180327,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                9,
+                2,
+                0,
+                0,
+                0,
+                0,
+                13
+              ],
+              [
+                0,
+                16,
+                4,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                1,
+                14,
+                0,
+                0,
+                2,
+                3
+              ],
+              [
+                0,
+                6,
+                0,
+                22,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                2,
+                5,
+                1,
+                0,
+                3,
+                8,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                2,
+                20
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-test/stand": 0.47705958820535477,
+          "fall-test/walk": 0.05705958820535462,
+          "fall-test/turn": 0.35705958820535466
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.8742881529513629,
+        "preprocess_median_ms": 1.0664630681276321,
+        "batch_forward_ms_per_window": 0.002856610254162834,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "quick_sit-test",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.040863298752509,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2800804610368135,
+            "predicted": "quick_sit",
+            "confidence": 0.9926711320877075,
+            "entropy_nats": 0.0534987673163414,
+            "fall_probability": 0.00047074229223653674
+          },
+          {
+            "clip_id": "on_floor-test",
+            "condition": "turn",
+            "time_s": 2.36,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8960427348199187,
+            "predicted": "fall",
+            "confidence": 0.9838718175888062,
+            "entropy_nats": 0.09953277558088303,
+            "fall_probability": 0.9838718175888062
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "walk",
+            "time_s": 2.42,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.1886024132415227,
+            "predicted": "on_floor",
+            "confidence": 0.9072608351707458,
+            "entropy_nats": 0.32038986682891846,
+            "fall_probability": 0.09073875844478607
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "turn",
+            "time_s": 1.94,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.900890436684361,
+            "predicted": "lie_down",
+            "confidence": 0.8962259888648987,
+            "entropy_nats": 0.4088525176048279,
+            "fall_probability": 0.08264602720737457
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 1.22,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8891203714594584,
+            "predicted": "fall",
+            "confidence": 0.8690893054008484,
+            "entropy_nats": 0.5870233774185181,
+            "fall_probability": 0.8690893054008484
+          },
+          {
+            "clip_id": "walk-test",
+            "condition": "turn",
+            "time_s": 1.22,
+            "onset_s": 1.0091678634294616,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0538423312504523,
+            "predicted": "fall",
+            "confidence": 0.849250078201294,
+            "entropy_nats": 0.6429271101951599,
+            "fall_probability": 0.849250078201294
+          },
+          {
+            "clip_id": "walk-test",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0091678634294616,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.051838073683794,
+            "predicted": "standing",
+            "confidence": 0.7880195379257202,
+            "entropy_nats": 0.7439811825752258,
+            "fall_probability": 0.10887935757637024
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "stand",
+            "time_s": 1.04,
+            "onset_s": 1.0336223929082142,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0143156526295534,
+            "predicted": "standing",
+            "confidence": 0.7820244431495667,
+            "entropy_nats": 0.7559067606925964,
+            "fall_probability": 0.1140730157494545
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "walk",
+            "time_s": 0.92,
+            "onset_s": 1.1029404117946453,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.58340151389787,
+            "predicted": "fall",
+            "confidence": 0.7617483735084534,
+            "entropy_nats": 0.9275691509246826,
+            "fall_probability": 0.7617483735084534
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 2.0,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.911377324283702,
+            "predicted": "walk",
+            "confidence": 0.7165981531143188,
+            "entropy_nats": 0.9952956438064575,
+            "fall_probability": 0.057229332625865936
+          }
+        ]
+      }
+    },
+    "feedback_delayed": {
+      "validation": {
+        "all": {
+          "macro_f1": 0.49099376736029043,
+          "per_class": {
+            "bend": {
+              "precision": 0.23529411764705882,
+              "recall": 0.16666666666666666,
+              "f1-score": 0.1951219512195122,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.28440366972477066,
+              "recall": 0.41333333333333333,
+              "f1-score": 0.33695652173913043,
+              "support": 75.0
+            },
+            "lie_down": {
+              "precision": 0.4691358024691358,
+              "recall": 0.5277777777777778,
+              "f1-score": 0.49673202614379086,
+              "support": 72.0
+            },
+            "on_floor": {
+              "precision": 1.0,
+              "recall": 0.20238095238095238,
+              "f1-score": 0.33663366336633666,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.9459459459459459,
+              "recall": 0.9333333333333333,
+              "f1-score": 0.9395973154362416,
+              "support": 75.0
+            },
+            "standing": {
+              "precision": 0.5892857142857143,
+              "recall": 0.6111111111111112,
+              "f1-score": 0.6,
+              "support": 54.0
+            },
+            "walk": {
+              "precision": 0.43103448275862066,
+              "recall": 0.6944444444444444,
+              "f1-score": 0.5319148936170213,
+              "support": 72.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              12,
+              6,
+              7,
+              0,
+              0,
+              4,
+              43
+            ],
+            [
+              4,
+              31,
+              30,
+              0,
+              0,
+              8,
+              2
+            ],
+            [
+              10,
+              2,
+              38,
+              0,
+              0,
+              6,
+              16
+            ],
+            [
+              0,
+              66,
+              1,
+              17,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              70,
+              0,
+              5
+            ],
+            [
+              17,
+              0,
+              0,
+              0,
+              4,
+              33,
+              0
+            ],
+            [
+              8,
+              4,
+              5,
+              0,
+              0,
+              5,
+              50
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.4742248960353024,
+            "per_class": {
+              "bend": {
+                "precision": 0.2222222222222222,
+                "recall": 0.08333333333333333,
+                "f1-score": 0.12121212121212122,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.25,
+                "recall": 0.44,
+                "f1-score": 0.3188405797101449,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.5277777777777778,
+                "recall": 0.7916666666666666,
+                "f1-score": 0.6333333333333333,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9259259259259259,
+                "recall": 1.0,
+                "f1-score": 0.9615384615384616,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.7272727272727273,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.4594594594594595,
+                "recall": 0.7083333333333334,
+                "f1-score": 0.5573770491803278,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                2,
+                3,
+                3,
+                0,
+                0,
+                0,
+                16
+              ],
+              [
+                1,
+                11,
+                10,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                1,
+                19,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                28,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0,
+                2,
+                12,
+                0
+              ],
+              [
+                1,
+                1,
+                4,
+                0,
+                0,
+                1,
+                17
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.3855782083218365,
+            "per_class": {
+              "bend": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.08,
+                "recall": 0.08,
+                "f1-score": 0.08,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.29411764705882354,
+                "recall": 0.4166666666666667,
+                "f1-score": 0.3448275862068966,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.2857142857142857,
+                "f1-score": 0.4444444444444444,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9523809523809523,
+                "recall": 0.8,
+                "f1-score": 0.8695652173913043,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.42105263157894735,
+                "recall": 0.4444444444444444,
+                "f1-score": 0.43243243243243246,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.3958333333333333,
+                "recall": 0.7916666666666666,
+                "f1-score": 0.5277777777777778,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                4,
+                0,
+                0,
+                2,
+                16
+              ],
+              [
+                1,
+                2,
+                18,
+                0,
+                0,
+                4,
+                0
+              ],
+              [
+                3,
+                0,
+                10,
+                0,
+                0,
+                3,
+                8
+              ],
+              [
+                0,
+                19,
+                1,
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                20,
+                0,
+                5
+              ],
+              [
+                9,
+                0,
+                0,
+                0,
+                1,
+                8,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0,
+                2,
+                19
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.5816371301625781,
+            "per_class": {
+              "bend": {
+                "precision": 0.3448275862068966,
+                "recall": 0.4166666666666667,
+                "f1-score": 0.37735849056603776,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.45,
+                "recall": 0.72,
+                "f1-score": 0.5538461538461539,
+                "support": 25.0
+              },
+              "lie_down": {
+                "precision": 0.8181818181818182,
+                "recall": 0.375,
+                "f1-score": 0.5142857142857142,
+                "support": 24.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.32142857142857145,
+                "f1-score": 0.4864864864864865,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9615384615384616,
+                "recall": 1.0,
+                "f1-score": 0.9803921568627451,
+                "support": 25.0
+              },
+              "standing": {
+                "precision": 0.5909090909090909,
+                "recall": 0.7222222222222222,
+                "f1-score": 0.65,
+                "support": 18.0
+              },
+              "walk": {
+                "precision": 0.45161290322580644,
+                "recall": 0.5833333333333334,
+                "f1-score": 0.509090909090909,
+                "support": 24.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                10,
+                1,
+                0,
+                0,
+                0,
+                2,
+                11
+              ],
+              [
+                2,
+                18,
+                2,
+                0,
+                0,
+                3,
+                0
+              ],
+              [
+                6,
+                1,
+                9,
+                0,
+                0,
+                2,
+                6
+              ],
+              [
+                0,
+                19,
+                0,
+                9,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                25,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                0,
+                1,
+                13,
+                0
+              ],
+              [
+                7,
+                1,
+                0,
+                0,
+                0,
+                2,
+                14
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-validation/stand": 0.07955298481146267,
+          "fall-validation/walk": 0.1395529848114625,
+          "fall-validation/turn": 1.3395529848114625
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.9326702138623371,
+        "preprocess_median_ms": 1.064695417881012,
+        "batch_forward_ms_per_window": 0.002847666600866923,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "on_floor-validation",
+            "condition": "turn",
+            "time_s": 2.42,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 0.9333333333333333,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.091395567882248,
+            "predicted": "fall",
+            "confidence": 0.9769185185432434,
+            "entropy_nats": 0.13303355872631073,
+            "fall_probability": 0.9769185185432434
+          },
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.0332932630201983,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2903845562901965,
+            "predicted": "quick_sit",
+            "confidence": 0.9654982686042786,
+            "entropy_nats": 0.18959222733974457,
+            "fall_probability": 0.0017314011929556727
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "walk",
+            "time_s": 1.04,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8019338360906736,
+            "predicted": "standing",
+            "confidence": 0.92257159948349,
+            "entropy_nats": 0.36163103580474854,
+            "fall_probability": 0.04396240785717964
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 0.98,
+            "onset_s": 1.0204470151885374,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.065476165558606,
+            "predicted": "bend",
+            "confidence": 0.8576337099075317,
+            "entropy_nats": 0.596146285533905,
+            "fall_probability": 0.004174386616796255
+          },
+          {
+            "clip_id": "lie_down-validation",
+            "condition": "turn",
+            "time_s": 1.34,
+            "onset_s": 1.0542160901861442,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.920785850684285,
+            "predicted": "standing",
+            "confidence": 0.8546918034553528,
+            "entropy_nats": 0.6507752537727356,
+            "fall_probability": 0.03153419867157936
+          },
+          {
+            "clip_id": "fall-validation",
+            "condition": "turn",
+            "time_s": 2.3000000000000003,
+            "onset_s": 1.0204470151885374,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.1540948229721284,
+            "predicted": "lie_down",
+            "confidence": 0.8345403671264648,
+            "entropy_nats": 0.6271515488624573,
+            "fall_probability": 0.10285958647727966
+          },
+          {
+            "clip_id": "bend-validation",
+            "condition": "turn",
+            "time_s": 2.06,
+            "onset_s": 1.0907774548116629,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.93431004172973,
+            "predicted": "walk",
+            "confidence": 0.8065369725227356,
+            "entropy_nats": 0.7284497022628784,
+            "fall_probability": 0.05383625626564026
+          },
+          {
+            "clip_id": "walk-validation",
+            "condition": "walk",
+            "time_s": 1.1,
+            "onset_s": 1.0683029264503354,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.762141162822422,
+            "predicted": "standing",
+            "confidence": 0.7668147087097168,
+            "entropy_nats": 0.8450606465339661,
+            "fall_probability": 0.10469076782464981
+          },
+          {
+            "clip_id": "quick_sit-validation",
+            "condition": "turn",
+            "time_s": 2.06,
+            "onset_s": 1.0332932630201983,
+            "expected": "quick_sit",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.3604169185411634,
+            "predicted": "walk",
+            "confidence": 0.7613142728805542,
+            "entropy_nats": 0.7723727226257324,
+            "fall_probability": 0.008827811107039452
+          },
+          {
+            "clip_id": "walk-validation",
+            "condition": "walk",
+            "time_s": 2.0,
+            "onset_s": 1.0683029264503354,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.5114146000803332,
+            "predicted": "bend",
+            "confidence": 0.6818888783454895,
+            "entropy_nats": 0.8718655109405518,
+            "fall_probability": 0.004908052273094654
+          }
+        ]
+      },
+      "test": {
+        "all": {
+          "macro_f1": 0.5610660330748181,
+          "per_class": {
+            "bend": {
+              "precision": 0.2391304347826087,
+              "recall": 0.1527777777777778,
+              "f1-score": 0.1864406779661017,
+              "support": 72.0
+            },
+            "fall": {
+              "precision": 0.44565217391304346,
+              "recall": 0.5942028985507246,
+              "f1-score": 0.5093167701863354,
+              "support": 69.0
+            },
+            "lie_down": {
+              "precision": 0.5714285714285714,
+              "recall": 0.48,
+              "f1-score": 0.5217391304347826,
+              "support": 75.0
+            },
+            "on_floor": {
+              "precision": 0.9259259259259259,
+              "recall": 0.5952380952380952,
+              "f1-score": 0.7246376811594203,
+              "support": 84.0
+            },
+            "quick_sit": {
+              "precision": 0.881578947368421,
+              "recall": 0.9305555555555556,
+              "f1-score": 0.9054054054054054,
+              "support": 72.0
+            },
+            "standing": {
+              "precision": 0.5535714285714286,
+              "recall": 0.543859649122807,
+              "f1-score": 0.5486725663716814,
+              "support": 57.0
+            },
+            "walk": {
+              "precision": 0.4358974358974359,
+              "recall": 0.68,
+              "f1-score": 0.53125,
+              "support": 75.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              11,
+              7,
+              5,
+              0,
+              1,
+              4,
+              44
+            ],
+            [
+              1,
+              41,
+              18,
+              4,
+              0,
+              4,
+              1
+            ],
+            [
+              11,
+              2,
+              36,
+              0,
+              1,
+              9,
+              16
+            ],
+            [
+              0,
+              34,
+              0,
+              50,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              67,
+              0,
+              5
+            ],
+            [
+              15,
+              4,
+              0,
+              0,
+              7,
+              31,
+              0
+            ],
+            [
+              8,
+              4,
+              4,
+              0,
+              0,
+              8,
+              51
+            ]
+          ]
+        },
+        "by_condition": {
+          "stand": {
+            "macro_f1": 0.5689864682136591,
+            "per_class": {
+              "bend": {
+                "precision": 0.25,
+                "recall": 0.08333333333333333,
+                "f1-score": 0.125,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.4146341463414634,
+                "recall": 0.7391304347826086,
+                "f1-score": 0.53125,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.6666666666666666,
+                "recall": 0.64,
+                "f1-score": 0.6530612244897959,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.9166666666666666,
+                "recall": 0.39285714285714285,
+                "f1-score": 0.55,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1-score": 0.9411764705882353,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.6875,
+                "recall": 0.5789473684210527,
+                "f1-score": 0.6285714285714286,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.45,
+                "recall": 0.72,
+                "f1-score": 0.5538461538461539,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                2,
+                3,
+                1,
+                0,
+                0,
+                0,
+                18
+              ],
+              [
+                0,
+                17,
+                4,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                2,
+                16,
+                0,
+                0,
+                2,
+                4
+              ],
+              [
+                0,
+                17,
+                0,
+                11,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                4,
+                1,
+                0,
+                0,
+                3,
+                11,
+                0
+              ],
+              [
+                1,
+                1,
+                3,
+                0,
+                0,
+                2,
+                18
+              ]
+            ]
+          },
+          "turn": {
+            "macro_f1": 0.4596487860449566,
+            "per_class": {
+              "bend": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.32142857142857145,
+                "recall": 0.391304347826087,
+                "f1-score": 0.35294117647058826,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.4074074074074074,
+                "recall": 0.44,
+                "f1-score": 0.4230769230769231,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 1.0,
+                "recall": 0.5357142857142857,
+                "f1-score": 0.6976744186046512,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.8260869565217391,
+                "recall": 0.7916666666666666,
+                "f1-score": 0.8085106382978723,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.42105263157894735,
+                "recall": 0.42105263157894735,
+                "f1-score": 0.42105263157894735,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.4,
+                "recall": 0.72,
+                "f1-score": 0.5142857142857142,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                0,
+                3,
+                4,
+                0,
+                1,
+                2,
+                14
+              ],
+              [
+                0,
+                9,
+                11,
+                0,
+                0,
+                2,
+                1
+              ],
+              [
+                2,
+                0,
+                11,
+                0,
+                1,
+                4,
+                7
+              ],
+              [
+                0,
+                13,
+                0,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                19,
+                0,
+                5
+              ],
+              [
+                9,
+                0,
+                0,
+                0,
+                2,
+                8,
+                0
+              ],
+              [
+                0,
+                3,
+                1,
+                0,
+                0,
+                3,
+                18
+              ]
+            ]
+          },
+          "walk": {
+            "macro_f1": 0.63580637688593,
+            "per_class": {
+              "bend": {
+                "precision": 0.3333333333333333,
+                "recall": 0.375,
+                "f1-score": 0.35294117647058826,
+                "support": 24.0
+              },
+              "fall": {
+                "precision": 0.6521739130434783,
+                "recall": 0.6521739130434783,
+                "f1-score": 0.6521739130434783,
+                "support": 23.0
+              },
+              "lie_down": {
+                "precision": 0.75,
+                "recall": 0.36,
+                "f1-score": 0.4864864864864865,
+                "support": 25.0
+              },
+              "on_floor": {
+                "precision": 0.8888888888888888,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.8727272727272727,
+                "support": 28.0
+              },
+              "quick_sit": {
+                "precision": 0.9230769230769231,
+                "recall": 1.0,
+                "f1-score": 0.96,
+                "support": 24.0
+              },
+              "standing": {
+                "precision": 0.5714285714285714,
+                "recall": 0.631578947368421,
+                "f1-score": 0.6,
+                "support": 19.0
+              },
+              "walk": {
+                "precision": 0.46875,
+                "recall": 0.6,
+                "f1-score": 0.5263157894736842,
+                "support": 25.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                9,
+                1,
+                0,
+                0,
+                0,
+                2,
+                12
+              ],
+              [
+                1,
+                15,
+                3,
+                3,
+                0,
+                1,
+                0
+              ],
+              [
+                8,
+                0,
+                9,
+                0,
+                0,
+                3,
+                5
+              ],
+              [
+                0,
+                4,
+                0,
+                24,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                24,
+                0,
+                0
+              ],
+              [
+                2,
+                3,
+                0,
+                0,
+                2,
+                12,
+                0
+              ],
+              [
+                7,
+                0,
+                0,
+                0,
+                0,
+                3,
+                15
+              ]
+            ]
+          }
+        },
+        "fall_delays_s": {
+          "fall-test/stand": 0.35705958820535466,
+          "fall-test/walk": 0.05705958820535462,
+          "fall-test/turn": 0.35705958820535466
+        },
+        "missed_falls": 0,
+        "mean_entropy_nats": 0.878578304878569,
+        "preprocess_median_ms": 1.0666018351912498,
+        "batch_forward_ms_per_window": 0.002916336857846805,
+        "continuous_ordinary_exposure_hours": null,
+        "error_examples": [
+          {
+            "clip_id": "on_floor-test",
+            "condition": "turn",
+            "time_s": 2.42,
+            "onset_s": null,
+            "expected": "on_floor",
+            "in_frame_joint_fraction": 0.9333333333333333,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.9010983405331436,
+            "predicted": "fall",
+            "confidence": 0.980119526386261,
+            "entropy_nats": 0.11810141056776047,
+            "fall_probability": 0.980119526386261
+          },
+          {
+            "clip_id": "quick_sit-test",
+            "condition": "walk",
+            "time_s": 0.98,
+            "onset_s": 1.040863298752509,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.2800804610368135,
+            "predicted": "quick_sit",
+            "confidence": 0.9682154655456543,
+            "entropy_nats": 0.1773914396762848,
+            "fall_probability": 0.0015751630999147892
+          },
+          {
+            "clip_id": "walk-test",
+            "condition": "walk",
+            "time_s": 1.04,
+            "onset_s": 1.0091678634294616,
+            "expected": "walk",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.783207924168193,
+            "predicted": "standing",
+            "confidence": 0.8999198079109192,
+            "entropy_nats": 0.4320298135280609,
+            "fall_probability": 0.06344720721244812
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "walk",
+            "time_s": 1.04,
+            "onset_s": 1.0336223929082142,
+            "expected": "lie_down",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.7455166691066473,
+            "predicted": "standing",
+            "confidence": 0.8982523679733276,
+            "entropy_nats": 0.43467977643013,
+            "fall_probability": 0.06605961918830872
+          },
+          {
+            "clip_id": "lie_down-test",
+            "condition": "turn",
+            "time_s": 0.98,
+            "onset_s": 1.0336223929082142,
+            "expected": "standing",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.0061384692030884,
+            "predicted": "bend",
+            "confidence": 0.8527309894561768,
+            "entropy_nats": 0.6082192063331604,
+            "fall_probability": 0.004591843578964472
+          },
+          {
+            "clip_id": "bend-test",
+            "condition": "turn",
+            "time_s": 2.06,
+            "onset_s": 1.0877649548640584,
+            "expected": "bend",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.910351935009125,
+            "predicted": "walk",
+            "confidence": 0.8123716115951538,
+            "entropy_nats": 0.7163435220718384,
+            "fall_probability": 0.05758218094706535
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "turn",
+            "time_s": 1.6400000000000001,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8863831010415315,
+            "predicted": "lie_down",
+            "confidence": 0.789438784122467,
+            "entropy_nats": 0.6877907514572144,
+            "fall_probability": 0.16274431347846985
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "turn",
+            "time_s": 1.34,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.8334976939835586,
+            "predicted": "standing",
+            "confidence": 0.7791650891304016,
+            "entropy_nats": 0.8598794341087341,
+            "fall_probability": 0.05815383046865463
+          },
+          {
+            "clip_id": "quick_sit-test",
+            "condition": "turn",
+            "time_s": 2.06,
+            "onset_s": 1.040863298752509,
+            "expected": "quick_sit",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 3.348916584134092,
+            "predicted": "walk",
+            "confidence": 0.7546859383583069,
+            "entropy_nats": 0.7928789258003235,
+            "fall_probability": 0.007122172974050045
+          },
+          {
+            "clip_id": "fall-test",
+            "condition": "walk",
+            "time_s": 2.36,
+            "onset_s": 1.1029404117946453,
+            "expected": "fall",
+            "in_frame_joint_fraction": 1.0,
+            "environment_occluded_joint_fraction": null,
+            "distance_m": 2.2075266093373953,
+            "predicted": "on_floor",
+            "confidence": 0.7472967505455017,
+            "entropy_nats": 0.5988068580627441,
+            "fall_probability": 0.2465556114912033
+          }
+        ]
+      }
+    }
+  }
+}
