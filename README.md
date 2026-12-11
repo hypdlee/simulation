@@ -1,0 +1,14 @@
+# Simulation
+
+## Phase 1 — activity recognition from a moving observer
+
+The pilot tests whether observer motion helps distinguish falls, quick sits and bends. It replays each procedural human motion while a scripted camera stands, walks or turns.
+
+- [Experiment plan](phase1/README.md)
+- [Setup, checkpoint resume and current status](phase1/IMPLEMENTATION.md)
+- [Matched test results](phase1/results/pilot-summary.json)
+- [Local test alert from the stop replay](phase1/results/test-alert.json)
+
+The verified fallback uses MuJoCo EGL and 54 matched RGB episodes. The H100 also passed Newton/MJWarp physics, RGB and depth camera checks, and a Cartpole checkpoint resume in the remote `g1-phase1` tmux session. See the [Newton smoke results](phase1/results/newton-smoke.json) and [scripted stop replay](phase1/results/samples/scripted-stop.gif).
+
+The corrected room keeps the chair clear of the ordinary-motion path and aligns the quick-sit replay with the seat. See the [three G1 views](phase1/results/samples/g1-seated-replay.jpg), [oblique seat contact view](phase1/results/samples/seated-replay-oblique.jpg), and [automated geometry checks](phase1/results/replay-geometry.json). The matched classifier results linked above use the original layout.
